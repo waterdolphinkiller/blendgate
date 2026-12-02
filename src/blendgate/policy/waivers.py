@@ -69,12 +69,31 @@ def _matches_asset(asset_glob: str | None, asset_name: str, asset_rel_posix: str
         return fnmatch.fnmatch(asset_name, pat) or fnmatch.fnmatch(asset_rel_posix, pat)
     rel_clean = asset_rel_posix.lstrip("/")
     p = PurePosixPath(rel_clean)
-    try:
-        if p.full_match(pat) or p.full_match(f"**/{pat.lstrip('/')}"):
+    if hasattr(p, "full_match"):
+        try:
+            if p.full_match(pat) or p.full_match(f"**/{pat.lstrip('/')}"):
+                return True
+        except ValueError:
+            pass
+    for candidate in (pat, f"**/{pat.lstrip('/')}"):
+        if _glob_match_posix(rel_clean, candidate):
             return True
-    except ValueError:
-        pass
     return fnmatch.fnmatch(asset_rel_posix, pat) or fnmatch.fnmatch(asset_rel_posix, f"*/{pat.lstrip('/')}")
+
+
+def _glob_match_posix(path_str: str, pat: str) -> bool:
+    raw_segs = pat.strip("/").split("/")
+    rx = "^"
+    for i, seg in enumerate(raw_segs):
+        is_last = i == len(raw_segs) - 1
+        if seg == "**":
+            rx += ".*" if is_last else "(?:.+/)?"
+        else:
+            rx += re.escape(seg).replace(r"\*", "[^/]*").replace(r"\?", "[^/]")
+            if not is_last:
+                rx += "/"
+    rx += "$"
+    return re.match(rx, path_str.strip("/")) is not None
 
 
 def _matches_rule(waiver_rule: str, finding_rule: str) -> bool:

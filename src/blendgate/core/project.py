@@ -55,11 +55,14 @@ class ProjectConfig:
             matched = False
             if "/" not in pat:
                 matched = fnmatch.fnmatch(resolved.name, pat)
-            else:
+            elif hasattr(rel_path_obj, "full_match"):
                 try:
                     matched = rel_path_obj.full_match(pat)
                 except ValueError:
                     matched = fnmatch.fnmatch(rel_posix, pat)
+            else:
+                from blendgate.policy.waivers import _glob_match_posix
+                matched = _glob_match_posix(rel_posix, pat)
             if matched:
                 return self.resolve_profile_ref(rule.profile)
 
