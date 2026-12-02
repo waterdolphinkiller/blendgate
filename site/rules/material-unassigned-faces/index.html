@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>material.unassigned_faces — Material: Unassigned Faces — BlendGate 3D Quality Rule</title>
+<meta name="description" content="How BlendGate rule material.unassigned_faces prevents 3D pipeline defects across .blend, .fbx, .glb, .gltf, .usd. Includes engine impact, YAML configuration, and CLI commands." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://waterdolphinkiller.github.io/blendgate/rules/material-unassigned-faces/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BlendGate" />
+<meta property="og:title" content="material.unassigned_faces — Material: Unassigned Faces — BlendGate 3D Quality Rule" />
+<meta property="og:description" content="How BlendGate rule material.unassigned_faces prevents 3D pipeline defects across .blend, .fbx, .glb, .gltf, .usd. Includes engine impact, YAML configuration, and CLI commands." />
+<meta property="og:url" content="https://waterdolphinkiller.github.io/blendgate/rules/material-unassigned-faces/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="material.unassigned_faces — Material: Unassigned Faces — BlendGate 3D Quality Rule" />
+<meta name="twitter:description" content="How BlendGate rule material.unassigned_faces prevents 3D pipeline defects across .blend, .fbx, .glb, .gltf, .usd. Includes engine impact, YAML configuration, and CLI commands." />
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0f1216;
+  --surface: #161b22;
+  --surface-2: #1c222b;
+  --border: #2a313c;
+  --text: #e6edf3;
+  --muted: #9aa6b4;
+  --dim: #6e7b8b;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --pass: #2ea043;
+  --warn: #d29922;
+  --fail: #f85149;
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #2f3744 transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #2c3340;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #465064;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+}
+a { color: #79b8ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.88em;
+}
+pre {
+  background: #0b0e12;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 14px 0;
+}
+pre code { background: none; border: none; padding: 0; font-size: inherit; }
+.nav-bar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(15, 18, 22, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-weight: 700; color: var(--text); font-size: 16px; letter-spacing: -0.01em;
+}
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 4px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-family: ui-monospace, monospace; font-size: 12px; color: var(--text);
+}
+.nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); text-decoration: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
+.hero { padding: 12px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.eyebrow {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 12px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+  border: 1px solid var(--border); background: var(--surface);
+  padding: 3px 9px; border-radius: 4px; margin-bottom: 14px;
+}
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 16px; }
+h2 { font-size: 23px; line-height: 1.28; letter-spacing: -0.015em; margin: 36px 0 12px; padding-top: 8px; }
+h3 { font-size: 17px; margin: 22px 0 8px; }
+p { margin: 0 0 14px; color: #d0d7de; }
+.story-lead {
+  font-size: 18px; line-height: 1.6; color: var(--text);
+  border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 0 0 20px;
+}
+.answer-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  padding: 16px 18px; margin: 18px 0 22px;
+}
+.answer-box strong.kicker {
+  display: block; font-size: 12px; font-family: ui-monospace, monospace;
+  text-transform: uppercase; letter-spacing: 0.06em; color: #79b8ff; margin-bottom: 6px;
+}
+.cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.btn {
+  display: inline-block; padding: 9px 15px; border-radius: 5px; font-size: 14px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.btn:hover { background: var(--surface-2); text-decoration: none; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: #2563eb; }
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px; margin: 24px 0;
+}
+.metric {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+}
+.metric .num { font-family: ui-monospace, monospace; font-size: 24px; font-weight: 700; color: var(--text); }
+.metric .lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.story-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px; margin: 18px 0;
+}
+.shot-hero {
+  margin: 22px 0 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+}
+.shot-hero img, .shot-card img { display: block; width: 100%; height: auto; }
+.shot-hero figcaption, .shot-card figcaption {
+  padding: 10px 14px; font-size: 13px; color: var(--muted);
+  border-top: 1px solid var(--border); background: var(--surface-2);
+}
+.shot-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px; margin: 0 0 24px;
+}
+.shot-card {
+  margin: 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px;
+}
+.card h3 { margin-top: 0; }
+.tag {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 11.5px;
+  padding: 2px 7px; border-radius: 3px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); margin-right: 4px;
+}
+.tag-error { color: #ff9492; border-color: rgba(248,81,73,0.4); }
+.tag-warning { color: #f0c05a; border-color: rgba(210,153,34,0.4); }
+.tag-pass { color: #7ee787; border-color: rgba(46,160,67,0.4); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 600; color: var(--text); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+  padding: 15px 18px; margin-bottom: 12px;
+}
+.faq-item h3 { margin: 0 0 8px; font-size: 16px; }
+.faq-item p { margin: 0; }
+.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 14px; font-family: ui-monospace, monospace; }
+footer {
+  border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 20px;
+  color: var(--dim); font-size: 13px;
+}
+.footer-inner {
+  max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Catch and Fix material.unassigned_faces in 3D Assets",
+  "description": "How BlendGate rule material.unassigned_faces prevents 3D pipeline defects across .blend, .fbx, .glb, .gltf, .usd. Includes engine impact, YAML configuration, and CLI commands.",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "BlendGate Contributors"
+  },
+  "url": "https://waterdolphinkiller.github.io/blendgate/rules/material-unassigned-faces/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to validate material.unassigned_faces automatically with BlendGate",
+  "description": "Run BlendGate to catch material.unassigned_faces violations before engine import.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Run BlendGate scan",
+      "text": "Run `blendgate scan ./asset.blend --profile ai-3d-intake`."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Remediate the defect",
+      "text": "Remove empty slots (supported by R2 auto-repair `remove_empty_material_slots`), merge shared PBR materials, and verify every polygon carries a valid material assignment."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav-bar">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark">BG</span>
+      <span>BlendGate</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="../../index.html">Overview</a><a href="../../profiles/index.html">14 Profiles</a><a href="../../rules/index.html" aria-current="page">55 Rules</a><a href="../../compare/index.html">Compare Tools</a><a href="../../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">55 Rules</a> / material.unassigned_faces</div>
+<h1><code>material.unassigned_faces</code></h1>
+<p>
+  <span class="tag tag-error">severity: error</span>
+  <span class="tag">scope: object</span>
+  <span class="tag">family: material</span>
+  <span class="tag">formats: .blend, .fbx, .glb, .gltf, .usd</span>
+</p>
+
+<div class="answer-box">
+  <strong class="kicker">What Does material.unassigned_faces Catch?</strong>
+  <p style="margin:0">
+    Deterministic BlendGate quality rule material.unassigned_faces covering .blend, .fbx, .glb, .gltf, .usd. Empty material slots, unassigned faces, and unbounded material counts multiply GPU draw calls and leave fallback pink/gray patches in engine imports.
+  </p>
+</div>
+
+<h2>Real-World Studio Failure Scenario</h2>
+<p>A single imported prop spawns seven empty material slots and four draw calls on mobile WebGPU, silently doubling draw-call overhead across an instanced environment.</p>
+
+<h2>Rule Specification</h2>
+<div class="table-wrap">
+  <table>
+    <tbody>
+      <tr><th>Rule ID</th><td><code>material.unassigned_faces</code></td></tr>
+      <tr><th>Evaluation Scope</th><td><code>object</code> (MESH)</td></tr>
+      <tr><th>Supported Formats</th><td>.blend, .fbx, .glb, .gltf, .usd</td></tr>
+      <tr><th>Default Severity</th><td><code>error</code> (default enabled: <code>true</code>)</td></tr>
+      <tr><th>Enabled In Profiles</th><td><a class="tag" href="../../profiles/ai-3d-intake/index.html">ai-3d-intake</a> <a class="tag" href="../../profiles/generic-static-prop/index.html">generic-static-prop</a> <a class="tag" href="../../profiles/godot-static-prop/index.html">godot-static-prop</a> <a class="tag" href="../../profiles/spatial-visionos/index.html">spatial-visionos</a> <a class="tag" href="../../profiles/unity-static-prop/index.html">unity-static-prop</a> <a class="tag" href="../../profiles/unreal-nanite-asset/index.html">unreal-nanite-asset</a> <a class="tag" href="../../profiles/unreal-skeletal-mesh/index.html">unreal-skeletal-mesh</a> <a class="tag" href="../../profiles/unreal-static-prop/index.html">unreal-static-prop</a> <a class="tag" href="../../profiles/web-mobile-glb/index.html">web-mobile-glb</a> </td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>How to Run &amp; Configure</h2>
+<pre><code># Run this check via BlendGate CLI
+blendgate scan ./MyAsset.glb --profile ai-3d-intake --format json,html --out ./report/</code></pre>
+<pre><code># Enable or customize in your studio YAML policy
+rules:
+  material.unassigned_faces:
+    enabled: true
+    severity: error
+</code></pre>
+
+<h2>Recommended Fix</h2>
+<p>Remove empty slots (supported by R2 auto-repair `remove_empty_material_slots`), merge shared PBR materials, and verify every polygon carries a valid material assignment.</p>
+
+</main>
+<footer>
+  <div class="footer-inner">
+    <div><strong>BlendGate v0.1.0</strong> — Apache-2.0 Local-First 3D Asset Quality Gate.</div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../sitemap.xml">sitemap.xml</a> ·
+      <a href="../../robots.txt">robots.txt</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

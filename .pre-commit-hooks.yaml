@@ -1,0 +1,17 @@
+# Pre-commit hook definitions for BlendGate (https://pre-commit.com)
+# Usage in your studio repository's `.pre-commit-config.yaml`:
+#
+# repos:
+#   - repo: https://github.com/waterdolphinkiller/blendgate
+#     rev: v0.1.0
+#     hooks:
+#       - id: blendgate-scan
+#
+- id: blendgate-scan
+  name: BlendGate 3D Asset Quality Gate
+  description: Run deterministic BlendGate quality gate checks on staged 3D assets (.blend, .glb, .gltf, .fbx, .usd*, .ply, .spz).
+  entry: blendgate batch . --staged
+  language: python
+  pass_filenames: false
+  types_or: [file]
+  files: \.(blend|glb|gltf|fbx|usd|usda|usdc|usdz|ply|spz)$

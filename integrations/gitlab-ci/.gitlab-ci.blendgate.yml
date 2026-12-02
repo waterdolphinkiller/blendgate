@@ -1,0 +1,28 @@
+# Drop-in GitLab CI Quality Gate for Blender / 3D Asset Repositories
+stages:
+  - asset-qa
+
+blendgate_audit:
+  stage: asset-qa
+  image: python:3.12-slim
+  rules:
+    - changes:
+        - "**/*.blend"
+        - "**/*.glb"
+        - "**/*.gltf"
+        - "**/*.fbx"
+        - "**/unreal-static-prop.yaml"
+  before_script:
+    - pip install --no-cache-dir blendgate
+    - blendgate doctor
+  script:
+    - blendgate batch ./Assets
+        --profile ./unreal-static-prop.yaml
+        --report-dir ./blendgate-report
+        --format json,html,sarif
+        --incremental
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - blendgate-report/

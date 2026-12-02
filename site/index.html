@@ -1,0 +1,4648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>BlendGate v0.1.0 — Deterministic 3D Asset Quality Gate for Blender, Unreal, Unity, glTF, USD &amp; 3DGS</title>
+<meta name="description" content="BlendGate is an Apache-2.0 local-first 3D asset quality gate with 55 deterministic rules across .blend, .fbx, .glb/.gltf, OpenUSD, and 3D Gaussian Splatting (.ply/.spz) for Unreal, Unity, Godot, WebGPU, and visionOS." />
+<meta name="keywords" content="3D asset quality gate, Blender QA, glTF validator, 3D Gaussian Splatting validator, Unreal Nanite asset validation, AI 3D intake QA, OpenUSD validation, Perforce 3D trigger, MCP server 3D" />
+<meta name="author" content="BlendGate Contributors" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="theme-color" content="#0b0b0d" />
+<link rel="canonical" href="https://waterdolphinkiller.github.io/blendgate/" />
+<link rel="alternate" type="text/plain" title="LLMs.txt — BlendGate AI Agent Summary" href="https://waterdolphinkiller.github.io/blendgate/llms.txt" />
+<link rel="alternate" type="text/plain" title="LLMs-Full.txt — BlendGate Complete Knowledge Base" href="https://waterdolphinkiller.github.io/blendgate/llms-full.txt" />
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="BlendGate" />
+<meta property="og:title" content="BlendGate v0.1.0 — Deterministic 3D Asset Quality Gate for Blender, Unreal, Unity, glTF, USD &amp; 3DGS" />
+<meta property="og:description" content="Apache-2.0 local-first 3D asset quality gate with 55 deterministic rules, 14 engine packs, reversible R2 auto-repairs, v1-vs-v2 structural diffing, and zero-Blender glTF &amp; 3DGS inspection." />
+<meta property="og:url" content="https://waterdolphinkiller.github.io/blendgate/" />
+<meta property="og:image" content="https://waterdolphinkiller.github.io/blendgate/assets/workbench-scan.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="BlendGate Studio Workbench inspecting a broken .glb prop in 11.3 ms without Blender" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BlendGate v0.1.0 — Deterministic 3D Asset Quality Gate" />
+<meta name="twitter:description" content="55 deterministic 3D rules across .blend, .fbx, .glb, OpenUSD &amp; 3DGS (.ply/.spz). 100% offline, reversible R2 repairs, strict read-only MCP." />
+<meta name="twitter:image" content="https://waterdolphinkiller.github.io/blendgate/assets/workbench-scan.png" />
+
+<!-- Editorial Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Structured Data (Dec 2026 SEO / GEO / AEO @graph) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://waterdolphinkiller.github.io/blendgate/#website",
+      "url": "https://waterdolphinkiller.github.io/blendgate/",
+      "name": "BlendGate",
+      "description": "Deterministic, local-first Apache-2.0 3D asset quality gate, v1-vs-v2 regression diff engine, and reversible R2 repair workbench.",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://waterdolphinkiller.github.io/blendgate/#software",
+      "name": "BlendGate",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "3D Asset Quality Assurance & Pipeline CI/CD",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareVersion": "0.1.0",
+      "datePublished": "2026-11-15",
+      "dateModified": "2026-12-02",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://waterdolphinkiller.github.io/blendgate/",
+      "codeRepository": "https://github.com/waterdolphinkiller/blendgate",
+      "description": "BlendGate is an Apache-2.0 local-first 3D asset quality gate with 55 deterministic rules across .blend, .fbx, .glb/.gltf, OpenUSD, and 3D Gaussian Splatting (.ply/.spz) for Unreal, Unity, Godot, WebGPU, and visionOS.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "55 deterministic 3D asset quality rules across one unified SceneIR engine",
+        "14 composable YAML engine and pipeline profiles (Unreal Nanite, Unity, Godot, AI-3D, 3DGS, visionOS)",
+        "6 supported formats: .blend, .fbx, .glb/.gltf, .usd/.usdc/.usdz, and 3D Gaussian Splatting .ply/.spz",
+        "Zero-Blender pure-Python adapters for glTF/GLB and 3D Gaussian Splatting",
+        "8 reversible R2 auto-repairs with mandatory timestamped backup and post-repair verification",
+        "3-tier v1-vs-v2 structural and visual overlay regression diffing",
+        "Local-first Studio Workbench UI (blendgate ui) and thin Blender N-Panel addon",
+        "Strict read-only 7-tool MCP server for AI coding agents",
+        "Opt-in Dec 2026 Frontier VLM-as-a-Judge (Gemini 4, GPT-6.2, Claude 5, local qwen3-vl)"
+      ],
+      "screenshot": "https://waterdolphinkiller.github.io/blendgate/assets/workbench-scan.png"
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://waterdolphinkiller.github.io/blendgate/#quickstart",
+      "name": "How to run a deterministic 3D asset quality gate with BlendGate in 30 seconds",
+      "description": "Install BlendGate locally, inspect a 3D asset with zero cloud uploads, and open the local Studio Workbench.",
+      "totalTime": "PT30S",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install BlendGate",
+          "text": "Install BlendGate locally via pip (`pip install blendgate`) or uv (`uv tool install blendgate`)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Scan an asset or folder",
+          "text": "Run `blendgate scan ./SM_Crate.blend --profile unreal-static-prop --format json,html,sarif,badge --out ./out/`."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Launch the local Studio Workbench",
+          "text": "Run `blendgate ui` for offline drag-and-drop auditing, batch folder inspection, safe R2 repairs, and v1-vs-v2 visual diffs."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://waterdolphinkiller.github.io/blendgate/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is BlendGate and how is it different from Khronos glTF-Validator or Unreal DataValidation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BlendGate is an Apache-2.0, local-first 3D asset quality gate that runs 55 deterministic rules across 6 formats (.blend, .fbx, .glb/.gltf, .usd/.usdc/.usdz, and 3D Gaussian Splatting .ply/.spz) from one unified SceneIR engine. Unlike Khronos glTF-Validator (which only checks glTF schema validity) or Unreal DataValidation (which runs after import inside Unreal Editor), BlendGate catches engine-breaking art defects before import, diffs v1 vs v2 baselines, offers reversible R2 auto-repairs with mandatory backups, and works offline on Windows, macOS, and Linux."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BlendGate require Blender to validate .glb, .gltf, .ply, or .spz files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. BlendGate ships zero-Blender pure-Python adapters (accelerated with NumPy when present) for glTF/GLB and 3D Gaussian Splatting (.ply and Niantic .spz). You only need Blender 4.2+ / 5.2 LTS / 5.3+ when auditing native .blend, .fbx, or OpenUSD files or rendering multi-angle thumbnails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can BlendGate validate AI-generated 3D assets from Meshy, Tripo, Rodin, or Hunyuan3D?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. BlendGate includes a built-in ai-3d-intake policy profile specifically engineered for generative 3D intake. It deterministically catches floating disconnected fragments, extreme UV island fragmentation, non-manifold shells, triangle/VRAM bloat, and pairs with an optional pluggable VLM-as-a-Judge (blendgate judge) connecting natively to Gemini 4 (gemini-4-neon / gemini-4-carbon), OpenAI GPT-6.2 (gpt-6.2-sol / gpt-6.2-astra), Claude 5 (claude-sonnet-5-5 / claude-fable-5-2), or self-hosted qwen3-vl via Ollama/vLLM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BlendGate ever overwrite or corrupt artist .blend files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Scanning (blendgate scan and blendgate batch) is strictly read-only, opens Blender with --factory-startup and use_scripts=False, and verifies SHA-256 file hashes before and after inspection. Auto-repair (blendgate repair apply --yes) is strictly opt-in, limited to 8 deterministic low-risk R2 actions, creates a timestamped backup first, skips multi-user/locked/parent objects safely, and runs a mandatory post-repair verification scan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does BlendGate integrate with Git, Perforce, CI/CD, and AI coding agents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BlendGate runs in GitHub Actions, GitLab CI, Perforce shelves, or NAS drop folders (blendgate watch). It supports Git diff-only auditing (--staged and --changed-since), Git LFS pointer detection, SQLite WAL incremental caching, SARIF 2.1.0 for GitHub Code Scanning, PR Markdown comments, a local interactive Studio Workbench (blendgate ui), a thin Blender N-Panel addon, and a strict read-only MCP server (blendgate mcp serve) with zero arbitrary code execution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BlendGate free for commercial game studios and outsourcing teams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. BlendGate is licensed under Apache-2.0 with no telemetry, no cloud upload requirement, and no per-seat fees—making it safe for NDA game productions, defense/industrial digital twins, and studio outsourcing QA pipelines."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://waterdolphinkiller.github.io/blendgate/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BlendGate",
+          "item": "https://waterdolphinkiller.github.io/blendgate/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  color-scheme: dark;
+  /* Obsidian, Warm Alabaster & Burnished Brass Palette */
+  --bg: #0b0b0d;
+  --bg-elevated: #111114;
+  --surface: #151519;
+  --surface-2: #1b1b21;
+  --surface-3: #222229;
+  --line: rgba(244, 239, 230, 0.09);
+  --line-strong: rgba(244, 239, 230, 0.17);
+  --line-brass: rgba(214, 178, 114, 0.34);
+
+  --ink: #f5f1e8;
+  --ink-soft: #d5cfc3;
+  --ink-muted: #989286;
+  --ink-dim: #67635b;
+
+  --brass: #d6b272;
+  --brass-bright: #ecd099;
+  --brass-soft: rgba(214, 178, 114, 0.12);
+  --brass-glow: rgba(214, 178, 114, 0.06);
+
+  --jade: #50c28e;
+  --jade-soft: rgba(80, 194, 142, 0.12);
+  --amber: #e2a94b;
+  --amber-soft: rgba(226, 169, 75, 0.12);
+  --vermilion: #e56256;
+  --vermilion-soft: rgba(229, 98, 86, 0.13);
+
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --max-w: 1240px;
+}
+
+/* Custom Hairline Scrollbar — Zero Native Windows Gray */
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 178, 114, 0.25) transparent;
+}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 239, 230, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 178, 114, 0.52);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Tactile Architectural Grain & Subtle Warm Vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1200px 620px at 50% -10%, rgba(214, 178, 114, 0.075), transparent 65%),
+    radial-gradient(800px 500px at 85% 22%, rgba(80, 194, 142, 0.03), transparent 60%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--brass);
+  color: #111;
+  padding: 10px 16px;
+  font-weight: 600;
+  z-index: 999;
+}
+.skip-link:focus { left: 16px; top: 16px; border-radius: var(--radius-sm); }
+
+a { color: var(--brass-bright); text-decoration: none; transition: color 0.25s var(--ease-luxury); }
+a:hover { color: var(--ink); }
+
+code, pre { font-family: var(--font-mono); }
+code {
+  font-size: 0.86em;
+  color: var(--brass-bright);
+  background: rgba(214, 178, 114, 0.08);
+  border: 1px solid rgba(214, 178, 114, 0.16);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Editorial Sticky Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 11, 13, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.35s var(--ease-luxury), border-color 0.35s var(--ease-luxury);
+}
+
+.header-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: 15.5px;
+  flex-shrink: 0;
+}
+.brand:hover { color: var(--ink); }
+
+.brand-seal {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--line-brass);
+  background: linear-gradient(145deg, rgba(214, 178, 114, 0.16), rgba(21, 21, 25, 0.92));
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(236, 208, 153, 0.28);
+}
+
+.brand-seal svg { width: 16px; height: 16px; }
+
+.brand-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  letter-spacing: 0.04em;
+}
+
+.nav-primary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.nav-primary a {
+  color: var(--ink-muted);
+  position: relative;
+  padding: 4px 0;
+}
+.nav-primary a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-luxury);
+}
+.nav-primary a:hover,
+.nav-primary a.is-active {
+  color: var(--ink);
+}
+.nav-primary a:hover::after,
+.nav-primary a.is-active::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-luxury), background 0.25s var(--ease-luxury), border-color 0.25s var(--ease-luxury), color 0.25s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+}
+.btn:hover {
+  background: var(--surface-2);
+  border-color: rgba(244, 239, 230, 0.28);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.btn:active { transform: translateY(0); }
+
+.btn-brass {
+  background: linear-gradient(180deg, #e5c68a 0%, #c8a05d 100%);
+  border-color: #ecd099;
+  color: #100e0a;
+  box-shadow: 0 8px 26px rgba(214, 178, 114, 0.18), inset 0 1px 0 rgba(255, 250, 240, 0.55);
+}
+.btn-brass:hover {
+  background: linear-gradient(180deg, #eed29c 0%, #d3ab67 100%);
+  border-color: #f4dfb4;
+  color: #0b0a08;
+  box-shadow: 0 12px 32px rgba(214, 178, 114, 0.26), inset 0 1px 0 rgba(255, 250, 240, 0.7);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+.btn-ghost:hover {
+  background: rgba(244, 239, 230, 0.04);
+  border-color: var(--line-brass);
+  color: var(--brass-bright);
+}
+
+.nav-toggle {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   HERO — Full-Bleed Three.js Chronometric 3D Metrology Gate
+   ===================================================================== */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 60px);
+  min-height: clamp(660px, calc(100vh - 60px), 900px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(1200px 720px at 56% 44%, #181c24 0%, #0e1015 58%, #090a0d 100%);
+}
+
+.hero-canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.hero-canvas-layer:active { cursor: grabbing; }
+
+#heroCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle editorial vignette so typography floats with razor 5:1 contrast */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 10, 0.94) 0%, rgba(8, 8, 10, 0.72) 24%, rgba(8, 8, 10, 0.18) 38%, rgba(8, 8, 10, 0.0) 52%, rgba(8, 8, 10, 0.42) 100%),
+    linear-gradient(180deg, rgba(8, 8, 10, 0.42) 0%, rgba(8, 8, 10, 0.0) 22%, rgba(8, 8, 10, 0.0) 78%, rgba(8, 8, 10, 0.88) 100%);
+}
+.vp-zoom-group { display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 900px) { .vp-zoom-group { display: none; } }
+
+.hero-overlay {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 28px 24px;
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.hero-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.edition-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-brass);
+  background: rgba(11, 11, 13, 0.68);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+}
+
+.edition-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jade);
+  box-shadow: 0 0 0 3px rgba(80, 194, 142, 0.2);
+}
+
+.viewport-controls {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(11, 11, 13, 0.68);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong);
+  padding: 4px;
+  border-radius: 9px;
+}
+
+.vp-btn {
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.22s var(--ease-luxury), color 0.22s var(--ease-luxury);
+}
+.vp-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.vp-btn.is-active {
+  color: var(--brass-bright);
+  background: rgba(214, 178, 114, 0.16);
+}
+
+/* Middle Editorial Split: Left Sculptural Copy · Center Open 3D Stage · Right Floating Telemetry */
+.hero-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 370px) 1fr minmax(256px, 292px);
+  gap: 18px;
+  align-items: start;
+  margin-top: 10px;
+  margin-bottom: auto;
+  padding: 4px 0;
+}
+
+.inspector-pane.is-collapsed {
+  opacity: 0;
+  transform: translateX(24px);
+  pointer-events: none;
+}
+
+.hero-loader {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: rgba(11, 11, 14, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-brass);
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease-luxury), transform 0.65s var(--ease-luxury);
+}
+.hero-loader.is-done {
+  opacity: 0;
+  transform: translate(-50%, -56%);
+}
+.hero-loader-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+}
+.hero-loader-track {
+  width: 190px;
+  height: 2px;
+  background: rgba(244, 239, 230, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.hero-loader-fill {
+  height: 100%;
+  width: 18%;
+  background: linear-gradient(90deg, #7fd4ff, #ecd099);
+  transition: width 0.25s var(--ease-luxury);
+}
+
+/* 3D Spatial Hairline Callout Pins (Swiss Metrology Style) */
+.spatial-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.spatial-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-luxury);
+  will-change: transform, opacity;
+}
+.spatial-pin.is-visible { opacity: 1; }
+.spatial-pin-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: rgba(11, 12, 16, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(127, 212, 255, 0.35);
+  color: #a8e2ff;
+  white-space: nowrap;
+  transition: border-color 0.35s var(--ease-luxury), color 0.35s var(--ease-luxury), background 0.35s var(--ease-luxury);
+}
+.spatial-pin.is-pass .spatial-pin-pill {
+  border-color: rgba(80, 194, 142, 0.45);
+  color: #84e4b6;
+  background: rgba(11, 18, 15, 0.78);
+}
+.spatial-pin-stem {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(127, 212, 255, 0.55), rgba(127, 212, 255, 0.12));
+  transition: background 0.35s var(--ease-luxury);
+}
+.spatial-pin.is-pass .spatial-pin-stem {
+  background: linear-gradient(180deg, rgba(80, 194, 142, 0.65), rgba(80, 194, 142, 0.12));
+}
+.spatial-pin-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7fd4ff;
+  box-shadow: 0 0 0 3px rgba(127, 212, 255, 0.2);
+  transition: background 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+}
+.spatial-pin.is-pass .spatial-pin-dot {
+  background: #50c28e;
+  box-shadow: 0 0 0 3px rgba(80, 194, 142, 0.22);
+}
+@media (max-width: 900px) { .spatial-pins { display: none; } }
+
+/* Subtle Architectural Breathing Scroll Cue */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  transition: opacity 0.25s var(--ease-luxury), color 0.25s var(--ease-luxury);
+}
+.scroll-cue:hover { opacity: 1; color: var(--brass-bright); }
+.scroll-cue-line {
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(180deg, var(--brass), transparent);
+  animation: cuePulse 2.4s var(--ease-luxury) infinite;
+}
+@keyframes cuePulse {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.35; transform-origin: top; }
+  50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+}
+@media (max-width: 900px) { .scroll-cue { display: none; } }
+
+.hero-editorial {
+  pointer-events: auto;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--brass-bright);
+  font-weight: 400;
+}
+
+.hero-sub {
+  margin: 0 0 22px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 410px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.install-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: rgba(15, 15, 19, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease-luxury), background 0.25s var(--ease-luxury);
+}
+.install-chip:hover {
+  border-color: var(--line-brass);
+  background: rgba(24, 24, 30, 0.92);
+  color: var(--ink);
+}
+.install-chip .prompt-sign { color: var(--brass); }
+.install-chip .copy-hint {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--line);
+  padding-left: 9px;
+}
+
+/* Floating Glass-Obsidian Metrology Inspector */
+.inspector-pane {
+  pointer-events: auto;
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: rgba(13, 13, 17, 0.76);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 250, 240, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transition: opacity 0.35s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.score-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-ring {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
+.score-ring svg { width: 54px; height: 54px; transform: rotate(-90deg); }
+.score-ring .ring-bg { fill: none; stroke: rgba(244, 239, 230, 0.09); stroke-width: 4; }
+.score-ring .ring-fg {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 95;
+  transition: stroke-dashoffset 0.7s var(--ease-luxury), stroke 0.45s var(--ease-luxury);
+}
+.score-ring-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+.score-ring-val span {
+  font-size: 8px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+.verdict-meta h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.verdict-meta p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.status-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  border: 1px solid;
+  flex-shrink: 0;
+  transition: all 0.35s var(--ease-luxury);
+}
+.status-chip.is-fail { color: #ff9c94; background: var(--vermilion-soft); border-color: rgba(229, 98, 86, 0.38); }
+.status-chip.is-warn { color: #f2c777; background: var(--amber-soft); border-color: rgba(226, 169, 75, 0.38); }
+.status-chip.is-pass { color: #84e4b6; background: var(--jade-soft); border-color: rgba(80, 194, 142, 0.38); }
+
+.findings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.finding-row {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease-luxury), background 0.25s var(--ease-luxury), transform 0.25s var(--ease-luxury);
+}
+.finding-row:hover,
+.finding-row.is-focused {
+  border-color: var(--line-brass);
+  background: rgba(214, 178, 114, 0.08);
+  transform: translateX(2px);
+}
+
+.finding-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.finding-id {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sev-dot {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.sev-error { color: #ff9c94; background: var(--vermilion-soft); }
+.sev-warn { color: #f2c777; background: var(--amber-soft); }
+.sev-pass { color: #84e4b6; background: var(--jade-soft); }
+.sev-r2 { color: var(--brass-bright); background: var(--brass-soft); }
+
+.finding-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.42;
+}
+
+.inspector-footer {
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inspector-action-row {
+  display: flex;
+  gap: 7px;
+}
+
+.inspector-action-row .btn {
+  flex: 1;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.sha-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-dim);
+  gap: 8px;
+}
+
+/* Bottom Floating Architectural Mode Dock */
+.hero-dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stage-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(13, 13, 17, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  flex-wrap: wrap;
+}
+
+.stage-tab-pill {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  height: calc(100% - 10px);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(214, 178, 114, 0.2), rgba(214, 178, 114, 0.09));
+  border: 1px solid var(--line-brass);
+  pointer-events: none;
+  transition: transform 0.42s var(--ease-luxury), width 0.42s var(--ease-luxury);
+  z-index: 0;
+}
+
+.stage-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.25s var(--ease-luxury);
+  white-space: nowrap;
+}
+.stage-tab:hover { color: var(--ink); }
+.stage-tab.is-active { color: var(--brass-bright); }
+.stage-tab .tab-idx {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.65;
+}
+
+.hero-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: rgba(13, 13, 17, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.diff-slider-bar {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(13, 13, 17, 0.88);
+  border: 1px solid var(--line-brass);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.diff-slider-bar.is-visible { display: inline-flex; }
+.diff-slider-bar input[type="range"] {
+  width: 130px;
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+
+/* =====================================================================
+   ANSWER-FIRST GEO / AEO BAND + VERIFIED METRICS
+   ===================================================================== */
+.section {
+  padding: 84px 0 0;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 34px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 12px;
+}
+.kicker::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--brass);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 4.1vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+}
+.section-title em { font-style: italic; color: var(--brass-bright); }
+
+.section-lead {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+/* Editorial Answer-First Manifesto Card */
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.manifesto-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(24, 24, 30, 0.85), rgba(16, 16, 20, 0.94));
+  padding: 28px 30px;
+  overflow: hidden;
+}
+
+.manifesto-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(214, 178, 114, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-luxury);
+  pointer-events: none;
+}
+.manifesto-card:hover::before { opacity: 1; }
+
+.story-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.5vw, 29px);
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+.story-quote em { color: var(--brass-bright); font-style: italic; }
+
+.answer-prose {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* Metrics Architectural Strip */
+.metrics-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.metric-cell {
+  padding: 22px 20px;
+  border-right: 1px solid var(--line);
+  transition: background 0.3s var(--ease-luxury);
+}
+.metric-cell:last-child { border-right: 0; }
+.metric-cell:hover { background: rgba(214, 178, 114, 0.04); }
+
+.metric-num {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--brass-bright);
+  margin-bottom: 6px;
+}
+.metric-lbl {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* =====================================================================
+   REAL WORKBENCH GALLERY (High-Res Product Proof)
+   ===================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.shot-frame {
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.35s var(--ease-luxury), transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury);
+  cursor: zoom-in;
+}
+.shot-frame:hover {
+  border-color: var(--line-brass);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+.shot-frame.span-12 { grid-column: span 12; }
+.shot-frame.span-6 { grid-column: span 6; }
+
+.shot-img-wrap {
+  position: relative;
+  background: #0d0d10;
+  overflow: hidden;
+}
+
+.shot-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.65s var(--ease-luxury);
+}
+.shot-frame:hover .shot-img-wrap img {
+  transform: scale(1.015);
+}
+
+.shot-frame figcaption {
+  padding: 15px 20px;
+  border-top: 1px solid var(--line);
+  background: rgba(15, 15, 19, 0.96);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.shot-frame figcaption strong { color: var(--ink); font-weight: 600; }
+
+.zoom-pill {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass);
+  border: 1px solid var(--line-brass);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* =====================================================================
+   FOUR STUDIO FAILURE MODES (Architectural Editorial Cards)
+   ===================================================================== */
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.editorial-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--surface) 0%, #111115 100%);
+  padding: 28px;
+  overflow: hidden;
+  transition: border-color 0.35s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+}
+.editorial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(214, 178, 114, 0.085), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-luxury);
+  pointer-events: none;
+}
+.editorial-card:hover {
+  border-color: var(--line-brass);
+  transform: translateY(-2px);
+}
+.editorial-card:hover::before { opacity: 1; }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.card-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--brass);
+}
+
+.tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink-muted);
+}
+.tag-jade { color: #84e4b6; border-color: rgba(80, 194, 142, 0.32); background: var(--jade-soft); }
+.tag-brass { color: var(--brass-bright); border-color: var(--line-brass); background: var(--brass-soft); }
+
+.editorial-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.editorial-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+
+/* =====================================================================
+   INTERACTIVE 14 PROFILES & 55 RULES EXPLORER
+   ===================================================================== */
+.explorer-shell {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.explorer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 11, 13, 0.65);
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-luxury);
+}
+.filter-pill:hover { color: var(--ink); border-color: var(--line-strong); }
+.filter-pill.is-active {
+  color: #100e0a;
+  background: var(--brass-bright);
+  border-color: var(--brass-bright);
+  font-weight: 600;
+}
+
+.explorer-search {
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  min-width: 240px;
+  outline: none;
+  transition: border-color 0.25s var(--ease-luxury);
+}
+.explorer-search:focus { border-color: var(--brass); }
+.explorer-search::placeholder { color: var(--ink-dim); }
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+
+.profile-item {
+  background: var(--surface);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background 0.25s var(--ease-luxury);
+}
+.profile-item:hover { background: var(--surface-2); }
+
+.profile-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.profile-slug {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brass-bright);
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.profile-cmd-btn {
+  align-self: flex-start;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.profile-cmd-btn:hover { color: var(--brass-bright); }
+
+/* =====================================================================
+   ARCHITECTURAL COMPARISON TABLE (SEO Crawl-Ready)
+   ===================================================================== */
+.table-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 15px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: rgba(11, 11, 13, 0.72);
+  white-space: nowrap;
+}
+
+thead th.col-bg {
+  color: var(--brass-bright);
+  background: rgba(214, 178, 114, 0.08);
+}
+
+tbody tr {
+  transition: background 0.2s var(--ease-luxury);
+}
+tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody td.col-bg {
+  background: rgba(214, 178, 114, 0.035);
+  font-weight: 500;
+  color: var(--ink);
+}
+tbody td { color: var(--ink-muted); }
+tbody td:first-child { color: var(--ink-soft); font-weight: 500; }
+
+/* =====================================================================
+   QUICKSTART & CI/CD CODE CONSOLE
+   ===================================================================== */
+.code-console {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #0d0d10;
+  overflow: hidden;
+}
+
+.console-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(21, 21, 26, 0.9);
+  flex-wrap: wrap;
+}
+
+.console-tab-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.console-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-luxury);
+}
+.console-tab:hover { color: var(--ink); }
+.console-tab.is-active {
+  color: var(--brass-bright);
+  background: rgba(214, 178, 114, 0.1);
+  border-color: var(--line-brass);
+}
+
+.code-panel { display: none; margin: 0; }
+.code-panel.is-active { display: block; }
+
+.code-console pre {
+  margin: 0;
+  padding: 22px 24px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+.code-console pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.tok-c { color: #6d6a63; }
+.tok-k { color: var(--brass-bright); }
+.tok-f { color: #84e4b6; }
+.tok-s { color: #d8c29d; }
+
+/* Exit Codes Compact Strip */
+.exit-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.exit-pill {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+}
+.exit-pill strong {
+  display: block;
+  font-size: 12px;
+  color: var(--brass-bright);
+  margin-bottom: 3px;
+}
+.exit-pill span {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+  display: block;
+}
+
+/* =====================================================================
+   FAQ ACCORDION (Native Crawl-Ready <details>)
+   ===================================================================== */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color 0.3s var(--ease-luxury), background 0.3s var(--ease-luxury);
+}
+.faq-item[open] {
+  border-color: var(--line-brass);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+}
+
+.faq-item summary {
+  list-style: none;
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-plus {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  transition: transform 0.35s var(--ease-luxury), border-color 0.3s;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  border-color: var(--brass);
+}
+
+.faq-body {
+  padding: 0 24px 22px;
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  line-height: 1.72;
+  max-width: 88ch;
+}
+.faq-body p { margin: 0; }
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.site-footer {
+  margin-top: 92px;
+  border-top: 1px solid var(--line);
+  background: rgba(11, 11, 13, 0.92);
+  padding: 36px 0 44px;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.footer-links a { color: var(--ink-muted); }
+.footer-links a:hover { color: var(--brass-bright); }
+
+/* =====================================================================
+   LIGHTBOX MODAL & TOAST
+   ===================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(7, 7, 9, 0.9);
+  backdrop-filter: blur(16px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-luxury);
+}
+.lightbox.is-open { display: flex; opacity: 1; }
+.lightbox-inner {
+  max-width: 1120px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-brass);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+}
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.lightbox-inner img {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #0b0b0d;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 120;
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: rgba(21, 21, 26, 0.96);
+  border: 1px solid var(--line-brass);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-luxury), opacity 0.35s var(--ease-luxury);
+}
+.toast.is-show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .hero-middle {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px 0;
+  }
+  .hero-middle-spacer { display: none; }
+  .section-head,
+  .manifesto-grid {
+    grid-template-columns: 1fr;
+  }
+  .metrics-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric-cell { border-bottom: 1px solid var(--line); }
+  .exit-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .container, .header-inner { padding-left: 18px; padding-right: 18px; }
+  .nav-primary {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(11, 11, 13, 0.98);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+    gap: 14px;
+  }
+  .nav-primary.is-open { display: flex; }
+  .nav-toggle { display: inline-flex; }
+  .header-actions .btn-ghost { display: none; }
+  .scenarios-grid,
+  .gallery-grid { grid-template-columns: 1fr; }
+  .shot-frame.span-12, .shot-frame.span-6 { grid-column: span 1; }
+  .exit-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-telemetry { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#gate" aria-label="BlendGate Home">
+      <span class="brand-seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ecd099" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2.5 20.5 7.4 20.5 16.6 12 21.5 3.5 16.6 3.5 7.4 12 2.5"></polygon>
+          <polyline points="12 2.5 12 12 20.5 7.4"></polyline>
+          <line x1="12" y1="12" x2="3.5" y2="7.4"></line>
+          <line x1="12" y1="12" x2="12" y2="21.5"></line>
+        </svg>
+      </span>
+      <span>BlendGate</span>
+      <span class="brand-meta">v0.1.0 · Apache-2.0</span>
+    </a>
+
+    <nav id="primaryNav" class="nav-primary" aria-label="Primary navigation">
+      <a href="#gate" class="is-active">Live Gate</a>
+      <a href="#workbench">Workbench</a>
+      <a href="#scenarios">Use Cases</a>
+      <a href="#profiles">14 Profiles</a>
+      <a href="#compare">Compare</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="./rules/index.html">55 Rules</a>
+      <a class="btn btn-brass" href="#quickstart">Install CLI</a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- =================================================================
+       HERO — Full-Bleed Three.js Chronometric 3D Metrology Gate
+       ================================================================= -->
+  <section id="gate" class="hero" aria-label="BlendGate Interactive 3D Quality Gate">
+    <div id="viewportPane" class="hero-canvas-layer">
+      <canvas id="heroCanvas" aria-label="Interactive Three.js 3D asset metrology gate"></canvas>
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div id="heroLoader" class="hero-loader" aria-live="polite">
+      <span id="heroLoaderLabel" class="hero-loader-label">Initializing 3D Quality Gate…</span>
+      <div class="hero-loader-track"><div id="heroLoaderFill" class="hero-loader-fill"></div></div>
+    </div>
+    <div id="spatialPins" class="spatial-pins" aria-hidden="true">
+      <div id="pinRear" class="spatial-pin">
+        <span class="spatial-pin-pill">scale [-1, 1, 1] · FAIL</span>
+        <span class="spatial-pin-stem"></span>
+        <span class="spatial-pin-dot"></span>
+      </div>
+      <div id="pinFront" class="spatial-pin">
+        <span class="spatial-pin-pill">✓ PBR · VERIFIED</span>
+        <span class="spatial-pin-stem"></span>
+        <span class="spatial-pin-dot"></span>
+      </div>
+    </div>
+
+    <div class="hero-overlay">
+      <div class="hero-overlay-top">
+        <div class="edition-pill">
+          <span class="edition-dot" aria-hidden="true"></span>
+          <span>Apache-2.0 · Local-First · Dec 2026</span>
+        </div>
+
+        <div class="viewport-controls" role="group" aria-label="3D Viewport shading and camera zoom">
+          <button class="vp-btn is-active" data-shade="shaded" type="button">Studio PBR</button>
+          <button class="vp-btn" data-shade="wire" type="button">Topology</button>
+          <button class="vp-btn" data-shade="normals" type="button">Normals</button>
+          <span class="vp-zoom-group">
+            <span style="width:1px;height:14px;background:var(--line);margin:0 2px;" aria-hidden="true"></span>
+            <button id="zoomInBtn" class="vp-btn" type="button" title="Zoom in">＋</button>
+            <button id="zoomOutBtn" class="vp-btn" type="button" title="Zoom out">－</button>
+            <button id="camResetBtn" class="vp-btn" type="button" title="Reset camera">Reset</button>
+          </span>
+          <span style="width:1px;height:14px;background:var(--line);margin:0 2px;" aria-hidden="true"></span>
+          <button id="hudToggleBtn" class="vp-btn" type="button" title="Open Quality Gate Inspector">42 FAIL · Inspector ▸</button>
+        </div>
+      </div>
+
+      <div class="hero-middle">
+        <div class="hero-editorial">
+          <h1>Stop Broken 3D Assets <em>Before They Hit Production.</em></h1>
+          <p class="hero-sub">
+            A strictly read-only <strong>3D asset quality gate</strong>, <strong>v1-vs-v2 regression diff engine</strong>,
+            and <strong>reversible R2 repair workbench</strong> across <code>.blend</code>, <code>.fbx</code>,
+            <code>.glb/.gltf</code>, OpenUSD, and 3D Gaussian Splatting—100% offline.
+          </p>
+          <div class="hero-cta-row">
+            <button id="copyInstallBtn" class="install-chip" type="button" aria-label="Copy pip install blendgate">
+              <span class="prompt-sign">$</span>
+              <span>pip install blendgate</span>
+              <span class="copy-hint">Copy</span>
+            </button>
+            <a class="btn btn-brass" href="#quickstart">30-Sec Quickstart</a>
+          </div>
+        </div>
+
+        <div class="hero-middle-spacer" aria-hidden="true"></div>
+
+        <!-- Floating Metrology Inspector -->
+        <aside id="inspectorPane" class="inspector-pane is-collapsed" aria-label="Deterministic gate results">
+          <div class="inspector-header">
+            <div class="score-ring-wrap">
+              <div class="score-ring" aria-hidden="true">
+                <svg viewBox="0 0 60 60">
+                  <circle class="ring-bg" cx="30" cy="30" r="26"></circle>
+                  <circle id="scoreRingFg" class="ring-fg" cx="30" cy="30" r="26"></circle>
+                </svg>
+                <div class="score-ring-val">
+                  <b id="scoreNum">42</b>
+                  <span id="scoreGrade">GRADE F</span>
+                </div>
+              </div>
+              <div class="verdict-meta">
+                <h2 id="inspectorTitle">Blocking Defects Caught</h2>
+                <p id="inspectorSub">4 findings · exit code 1 (FAIL)</p>
+              </div>
+            </div>
+            <span id="statusChip" class="status-chip is-fail">FAIL</span>
+          </div>
+
+          <div id="findingsList" class="findings-list" aria-live="polite"></div>
+
+          <div class="inspector-footer">
+            <div class="inspector-action-row">
+              <button id="primaryStageAction" class="btn btn-brass" type="button">Trigger Safe R2 Repair →</button>
+              <button id="copyCliAction" class="btn btn-ghost" type="button">Copy CLI</button>
+            </div>
+            <div class="sha-strip">
+              <span id="shaReadout">SHA-256 verified · 0 bytes mutated</span>
+              <span id="hudAssetName">SM_Outsourced_Crate.glb</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Floating Mode Dock -->
+      <div class="hero-dock">
+        <div id="stageTabs" class="stage-tabs" role="tablist" aria-label="Core BlendGate capabilities">
+          <span id="stageTabPill" class="stage-tab-pill" aria-hidden="true"></span>
+          <button class="stage-tab is-active" role="tab" aria-selected="true" data-mode="scan" type="button">
+            <span class="tab-idx">01</span> Quality Gate
+          </button>
+          <button class="stage-tab" role="tab" aria-selected="false" data-mode="repair" type="button">
+            <span class="tab-idx">02</span> Safe R2 Repair
+          </button>
+          <button class="stage-tab" role="tab" aria-selected="false" data-mode="diff" type="button">
+            <span class="tab-idx">03</span> v1 vs v2 Diff
+          </button>
+          <button class="stage-tab" role="tab" aria-selected="false" data-mode="splat" type="button">
+            <span class="tab-idx">04</span> 3DGS &amp; AI-3D
+          </button>
+        </div>
+
+        <div class="hero-dock-right">
+          <button id="dockQuickAction" class="btn btn-brass" type="button" style="display:none;padding:7px 14px;font-size:12px;">Apply Safe R2 Repair →</button>
+          <div id="diffSliderBar" class="diff-slider-bar">
+            <span>v1 Approved</span>
+            <input id="diffSlider" type="range" min="0" max="100" value="52" aria-label="v1 vs v2 regression split" />
+            <span>v2 Vendor</span>
+          </div>
+          <span id="telemetryRuntime" class="telemetry-pill">11.3 ms · Zero Blender</span>
+          <span id="hudProfileTag" class="telemetry-pill">unreal-static-prop</span>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#workbench" aria-label="Scroll to Workbench">
+      <span>Scroll</span>
+      <span class="scroll-cue-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- =================================================================
+       ANSWER-FIRST GEO/AEO MANIFESTO + VERIFIED METRICS
+       ================================================================= -->
+  <section class="section reveal" aria-label="What is BlendGate and verified architecture metrics">
+    <div class="container">
+      <div class="manifesto-grid">
+        <article class="manifesto-card" data-sheen>
+          <span class="kicker">The 11:40 PM Failure Mode</span>
+          <p class="story-quote">
+            Twelve vendor props land in Perforce before milestone lock. One carries <em>scale = [-1, 1, 1]</em>,
+            silently inverting its collision normals. Another packs a 4K normal map tagged <em>sRGB</em>.
+          </p>
+          <p class="answer-prose">
+            Nobody catches it in viewport screenshots—until lighting bakes fail at 2 AM.
+            BlendGate stops that exact failure locally, deterministically, in milliseconds.
+          </p>
+        </article>
+
+        <article class="manifesto-card" data-sheen>
+          <span class="kicker">What Is BlendGate?</span>
+          <p class="answer-prose">
+            <strong>BlendGate</strong> is an open-source (Apache-2.0), strictly read-only 3D asset quality gate,
+            v1-vs-v2 structural diff engine, and reversible R2 repair workbench. It evaluates
+            <strong>55 deterministic rules</strong> across <strong>6 formats</strong>
+            (<code>.blend</code>, <code>.fbx</code>, <code>.glb/.gltf</code>, <code>.usd/.usdc/.usdz</code>,
+            and 3D Gaussian Splatting <code>.ply/.spz</code>) using <strong>14 composable YAML profiles</strong>—with
+            zero cloud uploads, zero per-seat fees, and zero telemetry.
+          </p>
+        </article>
+      </div>
+
+      <div class="metrics-rail" aria-label="Verified architecture metrics">
+        <div class="metric-cell">
+          <div class="metric-num">55</div>
+          <div class="metric-lbl">Unified deterministic rules across one SceneIR engine</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">14</div>
+          <div class="metric-lbl">Composable YAML packs for Unreal, Unity, AI-3D &amp; 3DGS</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">6</div>
+          <div class="metric-lbl">3D formats incl. zero-Blender glTF &amp; 3DGS adapters</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">8</div>
+          <div class="metric-lbl">Reversible R2 auto-repairs with mandatory backup</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">100%</div>
+          <div class="metric-lbl">Offline &amp; read-only by default (Apache-2.0)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       REAL STUDIO WORKBENCH GALLERY (Captured Product Screenshots)
+       ================================================================= -->
+  <section id="workbench" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">01 // Real Local Interface</span>
+          <h2 class="section-title">Inside BlendGate <em>Studio Workbench</em></h2>
+        </div>
+        <p class="section-lead">
+          Run <code>blendgate ui</code> for a zero-CDN local matte workbench with drag-and-drop auditing,
+          batch folder scanning, reversible R2 repairs, v1-vs-v2 visual diffs, and opt-in frontier VLM grading.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="shot-frame span-12" data-lightbox-caption="Single-Asset Quality Gate (11.3 ms, zero Blender): catches negative scale, degenerate faces, missing UV layers, and Unreal naming violations with one-click JSON, HTML, SARIF, PR Markdown, and SVG Badge exports.">
+          <div class="shot-img-wrap">
+            <img src="./assets/workbench-scan.png" alt="BlendGate Studio Workbench catching negative scale, missing UV, degenerate faces, and naming violations on a .glb prop in 11.3 ms" loading="eager" width="1280" height="900" />
+          </div>
+          <figcaption>
+            <span><strong>Single-Asset Quality Gate (11.3 ms, zero Blender):</strong> Built-in broken <code>.glb</code> demo catching negative scale, degenerate faces, missing UV layers, and Unreal naming violations.</span>
+            <span class="zoom-pill">Inspect Full</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-frame span-6" data-lightbox-caption="Safe R2 Repair Studio: separates low-risk R2 auto-fixes (normals, scale, empty slots) from R3 manual work, saves a timestamped backup, and verifies the repaired .blend back to PASS.">
+          <div class="shot-img-wrap">
+            <img src="./assets/workbench-repair.png" alt="BlendGate Safe R2 Repair Studio separating R2 auto-repairs from R3 manual fixes with automatic backup and post-repair PASS score" loading="lazy" width="1280" height="900" />
+          </div>
+          <figcaption>
+            <span><strong>Safe R2 Repair Studio:</strong> Automatic backup + mandatory post-repair re-scan back to <code>PASS</code>.</span>
+            <span class="zoom-pill">Inspect</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-frame span-6" data-lightbox-caption="Opt-In Frontier VLM Judge (Dec 2026 Models): zero-SDK native REST connector for Gemini 4 Neon/Carbon, OpenAI GPT-6.2 Sol/Astra, Claude Sonnet 5.5/Fable 5.2, and local Ollama qwen3-vl with full --dry-run inspection.">
+          <div class="shot-img-wrap">
+            <img src="./assets/workbench-vlm.png" alt="BlendGate Opt-In Frontier VLM Visual Judge configured for Gemini 4 Neon with reasoning effort control and dry-run rubric preview" loading="lazy" width="1280" height="900" />
+          </div>
+          <figcaption>
+            <span><strong>Opt-In Frontier VLM Judge:</strong> Native REST for Gemini 4, GPT-6.2, Claude 5 &amp; local <code>qwen3-vl</code>.</span>
+            <span class="zoom-pill">Inspect</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       FOUR STUDIO FAILURE MODES
+       ================================================================= -->
+  <section id="scenarios" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 // Production Failure Modes</span>
+          <h2 class="section-title">Four Studio Bottlenecks <em>Built to End</em></h2>
+        </div>
+        <p class="section-lead">
+          Engineered for AAA outsourcing handoffs, generative AI-3D triage, mobile WebGPU Gaussian splats,
+          and Blender 5.3 character rigging regressions.
+        </p>
+      </div>
+
+      <div class="scenarios-grid">
+        <article class="editorial-card" data-sheen>
+          <div class="card-meta">
+            <span class="card-num">01</span>
+            <div class="tag-row">
+              <span class="tag tag-brass">Unreal 5.5+ Nanite</span>
+              <span class="tag">Unity / Godot</span>
+            </div>
+          </div>
+          <h3>The Midnight Vendor Drop</h3>
+          <p>
+            Outsourced props look fine in a viewport screenshot, then blow VRAM budgets, break lightmap UV2,
+            or carry unapplied negative scales. BlendGate audits entire folders with SQLite incremental caching,
+            Git <code>--staged</code> / <code>--changed-since</code> diffing, and generates a single-file HTML
+            acceptance sheet ready for Slack, Jira, or a GitHub PR.
+          </p>
+        </article>
+
+        <article class="editorial-card" data-sheen>
+          <div class="card-meta">
+            <span class="card-num">02</span>
+            <div class="tag-row">
+              <span class="tag tag-brass">Meshy / Tripo / Hunyuan3D</span>
+              <span class="tag">ai-3d-intake</span>
+            </div>
+          </div>
+          <h3>The AI-3D Triage Bottleneck</h3>
+          <p>
+            Generative 3D tools produce 50 candidate meshes an hour—half full of floating micro-shells,
+            2,000 tiny UV islands, and non-manifold holes. BlendGate's <code>ai-3d-intake</code> pack filters
+            broken topology deterministically in pure Python, and optionally runs a 4-angle turntable
+            VLM-as-a-Judge (<code>blendgate judge</code>) for visual fidelity.
+          </p>
+        </article>
+
+        <article class="editorial-card" data-sheen>
+          <div class="card-meta">
+            <span class="card-num">03</span>
+            <div class="tag-row">
+              <span class="tag tag-brass">3D Gaussian Splatting</span>
+              <span class="tag">.ply / .spz</span>
+            </div>
+          </div>
+          <h3>The WebGPU Splat Crash</h3>
+          <p>
+            Raw 3DGS captures from Postshot, Nerfstudio, or Scaniverse crash mobile browsers when NaN splats,
+            oversized floater Gaussians, or unpruned transparent points overload GPU radix sorting. BlendGate
+            validates binary/ASCII <code>.ply</code> and Niantic <code>.spz</code> without installing Blender.
+          </p>
+        </article>
+
+        <article class="editorial-card" data-sheen>
+          <div class="card-meta">
+            <span class="card-num">04</span>
+            <div class="tag-row">
+              <span class="tag tag-brass">Blender 5.3 Slotted Actions</span>
+              <span class="tag">Blendshapes</span>
+            </div>
+          </div>
+          <h3>The Silent Rig &amp; Animation Regression</h3>
+          <p>
+            A v2 character revision accidentally deletes UV2, pushes a shoulder vertex to 6 bone weights, or
+            leaves an empty Blender 5.3 Action slot. BlendGate's 3-tier structural diff compares v1 vs v2
+            without false-failing on benign binary hash changes—and highlights exact offending faces or vertices
+            inside Blender Edit Mode.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       INTERACTIVE 14 COMPOSABLE PROFILES EXPLORER
+       ================================================================= -->
+  <section id="profiles" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">03 // Composable YAML Packs</span>
+          <h2 class="section-title">14 Built-In Engine &amp; <em>Pipeline Profiles</em></h2>
+        </div>
+        <p class="section-lead">
+          Filter by target engine or workflow and copy the exact deterministic gate command.
+          All 14 packs compose cleanly in <code>.blendgate.yaml</code> with glob <code>path_profiles</code> routing.
+        </p>
+      </div>
+
+      <div class="explorer-shell">
+        <div class="explorer-toolbar">
+          <div id="profileFilterPills" class="filter-pills" role="group" aria-label="Filter profiles by engine">
+            <button class="filter-pill is-active" data-filter="all" type="button">All (14)</button>
+            <button class="filter-pill" data-filter="unreal" type="button">Unreal</button>
+            <button class="filter-pill" data-filter="realtime" type="button">Unity / Godot</button>
+            <button class="filter-pill" data-filter="web" type="button">WebGPU / 3DGS / visionOS</button>
+            <button class="filter-pill" data-filter="ai" type="button">AI-3D &amp; Packs</button>
+          </div>
+          <input id="profileSearch" class="explorer-search" type="search" placeholder="Filter profiles (e.g. nanite, 3dgs, uv2)..." aria-label="Filter profiles" />
+        </div>
+        <div id="profilesGrid" class="profiles-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       DIRECT TECHNICAL COMPARISON TABLE
+       ================================================================= -->
+  <section id="compare" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">04 // Architectural Comparison</span>
+          <h2 class="section-title">What BlendGate Does That <em>Validators Do Not</em></h2>
+        </div>
+        <p class="section-lead">
+          Most studios stitch together fragile Blender Python scripts, Khronos glTF-Validator, and post-import
+          Unreal DataValidation checks. Here is the direct architectural breakdown.
+        </p>
+      </div>
+
+      <div class="table-frame">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th class="col-bg">BlendGate (Apache-2.0)</th>
+              <th>Khronos glTF-Validator</th>
+              <th>Unreal DataValidation</th>
+              <th>Custom Blender Scripts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Unified IR across 6 formats (<code>.blend</code>, <code>.fbx</code>, <code>.glb</code>, <code>.usd*</code>, <code>.ply/.spz</code>)</td>
+              <td class="col-bg"><span class="tag tag-jade">Yes · 55 rules, 14 packs</span></td>
+              <td>glTF / GLB only</td>
+              <td>Post-import Unreal assets only</td>
+              <td>Usually <code>.blend</code> only</td>
+            </tr>
+            <tr>
+              <td>Zero-Blender pure-Python glTF &amp; 3DGS scanning</td>
+              <td class="col-bg"><span class="tag tag-jade">Yes · Pure Python + NumPy</span></td>
+              <td>glTF only (no 3DGS)</td>
+              <td>No (requires Unreal Editor)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>v1 vs v2 structural + visual overlay regression diff</td>
+              <td class="col-bg"><span class="tag tag-jade">Yes · 3-tier matching</span></td>
+              <td>No</td>
+              <td>No</td>
+              <td>Rarely maintained</td>
+            </tr>
+            <tr>
+              <td>Reversible R2 auto-repair + mandatory backup + re-scan</td>
+              <td class="col-bg"><span class="tag tag-jade">Yes · 8 safe R2 actions</span></td>
+              <td>No</td>
+              <td>Manual editor fixes</td>
+              <td>Often destructive</td>
+            </tr>
+            <tr>
+              <td>Auditable time-bound waivers + Git LFS pointer guard</td>
+              <td class="col-bg"><span class="tag tag-jade">Yes</span></td>
+              <td>No</td>
+              <td>No</td>
+              <td>Ad-hoc</td>
+            </tr>
+            <tr>
+              <td>Local Studio Workbench UI + Blender N-Panel + Read-only MCP</td>
+              <td class="col-bg"><span class="tag tag-jade">Yes · Zero cloud</span></td>
+              <td>CLI / Web</td>
+              <td>Unreal Editor only</td>
+              <td>CLI only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       30-SECOND QUICKSTART, CI/CD, PERFORCE & MCP CONSOLE
+       ================================================================= -->
+  <section id="quickstart" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">05 // 30-Second Quickstart</span>
+          <h2 class="section-title">CLI, CI/CD, Perforce &amp; <em>Read-Only MCP</em></h2>
+        </div>
+        <p class="section-lead">
+          Drop BlendGate into local artist workstations, Git pre-commit hooks, GitHub Actions,
+          Perforce Helix Core triggers, or AI coding agents with stable exit codes <code>0–5</code>.
+        </p>
+      </div>
+
+      <div class="code-console">
+        <div class="console-tabs">
+          <div class="console-tab-group" role="tablist" aria-label="Quickstart integration tabs">
+            <button class="console-tab is-active" role="tab" aria-selected="true" data-code="cli" type="button">Local CLI &amp; Workbench</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-code="gha" type="button">GitHub Actions</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-code="p4" type="button">Perforce (P4V)</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-code="mcp" type="button">Read-Only MCP</button>
+          </div>
+          <button id="copyCodeBtn" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:12px;">Copy Snippet</button>
+        </div>
+
+        <div class="code-panel is-active" data-panel="cli">
+<pre><code><span class="tok-c"># 1. Install locally (Python 3.11+, zero telemetry)</span>
+<span class="tok-k">pip install</span> blendgate
+
+<span class="tok-c"># 2. Launch the offline drag-and-drop Studio Workbench UI</span>
+<span class="tok-k">blendgate</span> ui
+
+<span class="tok-c"># 3. Deterministic CI quality gate + shareable HTML report + SARIF + SVG badge</span>
+<span class="tok-k">blendgate</span> scan ./SM_Crate.blend <span class="tok-f">--profile</span> unreal-static-prop <span class="tok-f">--format</span> json,html,sarif,badge <span class="tok-f">--out</span> ./out/
+
+<span class="tok-c"># 4. Audit only Git-staged 3D assets with SQLite WAL incremental caching</span>
+<span class="tok-k">blendgate</span> batch . <span class="tok-f">--staged --incremental</span></code></pre>
+        </div>
+
+        <div class="code-panel" data-panel="gha">
+<pre><code><span class="tok-c"># .github/workflows/blendgate.yml — Diff-only 3D quality gate + Code Scanning SARIF</span>
+<span class="tok-k">- uses:</span> blendgate/blendgate@v1
+  <span class="tok-k">with:</span>
+    <span class="tok-f">path:</span> ./assets
+    <span class="tok-f">changed-since:</span> origin/main
+    <span class="tok-f">formats:</span> <span class="tok-s">'json,html,sarif,badge'</span>
+    <span class="tok-f">upload-sarif:</span> <span class="tok-s">'true'</span></code></pre>
+        </div>
+
+        <div class="code-panel" data-panel="p4">
+<pre><code><span class="tok-c"># Perforce Helix Core (p4 triggers — templates/perforce/p4_blendgate_trigger.py)</span>
+<span class="tok-c"># Zero-dependency server-side change-content / shelve-commit quality gate</span>
+<span class="tok-k">blendgate_art_gate</span> change-content //depot/Game/Art/... \
+  <span class="tok-s">"python3 /opt/p4/triggers/p4_blendgate_trigger.py %changelist% %serverport% %user%"</span></code></pre>
+        </div>
+
+        <div class="code-panel" data-panel="mcp">
+<pre><code><span class="tok-c"># Strict read-only stdio MCP server (7 whitelisted tools, zero arbitrary bpy execution)</span>
+<span class="tok-k">blendgate</span> mcp serve
+
+<span class="tok-c"># Preview opt-in R2 repair plan safely before any artist confirmation</span>
+<span class="tok-k">blendgate</span> repair plan ./SM_Crate.blend <span class="tok-f">--profile</span> unreal-static-prop
+<span class="tok-k">blendgate</span> repair apply ./SM_Crate.blend <span class="tok-f">--profile</span> unreal-static-prop <span class="tok-f">--yes</span></code></pre>
+        </div>
+      </div>
+
+      <div class="exit-strip" aria-label="Stable CI/CD Exit Codes">
+        <div class="exit-pill"><strong>0 · PASS</strong><span>Quality gate passed</span></div>
+        <div class="exit-pill"><strong>1 · FAIL</strong><span>Blocking rule triggered</span></div>
+        <div class="exit-pill"><strong>2 · CONFIG</strong><span>Invalid YAML or flags</span></div>
+        <div class="exit-pill"><strong>3 · BLENDER</strong><span>Missing, corrupt, or LFS</span></div>
+        <div class="exit-pill"><strong>4 · INCOMPLETE</strong><span>Strict check skipped</span></div>
+        <div class="exit-pill"><strong>5 · REGRESSION</strong><span>v1-vs-v2 diff failed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       FREQUENTLY ASKED QUESTIONS (Crawlable Native <details>)
+       ================================================================= -->
+  <section id="faq" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">06 // Technical FAQ</span>
+          <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+        </div>
+        <p class="section-lead">
+          Direct answers for technical artists, studio pipeline engineers, outsourcing leads,
+          and AI-agent builders evaluating BlendGate.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>What is BlendGate and how is it different from Khronos glTF-Validator or Unreal DataValidation?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>BlendGate is an Apache-2.0, local-first 3D asset quality gate that runs 55 deterministic rules across 6 formats (<code>.blend</code>, <code>.fbx</code>, <code>.glb/.gltf</code>, <code>.usd/.usdc/.usdz</code>, and 3D Gaussian Splatting <code>.ply/.spz</code>) from one unified SceneIR engine. Unlike Khronos glTF-Validator (which only checks glTF schema validity) or Unreal DataValidation (which runs after import inside Unreal Editor), BlendGate catches engine-breaking art defects before import, diffs v1 vs v2 baselines, offers reversible R2 auto-repairs with mandatory backups, and works offline on Windows, macOS, and Linux.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Does BlendGate require Blender to validate .glb, .gltf, .ply, or .spz files?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>No. BlendGate ships zero-Blender pure-Python adapters (accelerated with NumPy when present) for glTF/GLB and 3D Gaussian Splatting (<code>.ply</code> and Niantic <code>.spz</code>). You only need Blender 4.2+ / 5.2 LTS / 5.3+ when auditing native <code>.blend</code>, <code>.fbx</code>, or OpenUSD files or rendering multi-angle thumbnails.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Can BlendGate validate AI-generated 3D assets from Meshy, Tripo, Rodin, or Hunyuan3D?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>Yes. BlendGate includes a built-in <code>ai-3d-intake</code> policy profile specifically engineered for generative 3D intake. It deterministically catches floating disconnected fragments, extreme UV island fragmentation, non-manifold shells, triangle/VRAM bloat, and pairs with an optional pluggable VLM-as-a-Judge (<code>blendgate judge</code>) connecting natively to Gemini 4 (<code>gemini-4-neon</code> / <code>gemini-4-carbon</code>), OpenAI GPT-6.2 (<code>gpt-6.2-sol</code> / <code>gpt-6.2-astra</code>), Claude 5 (<code>claude-sonnet-5-5</code> / <code>claude-fable-5-2</code>), or self-hosted <code>qwen3-vl</code> via Ollama/vLLM.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Does BlendGate ever overwrite or corrupt artist .blend files?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>No. Scanning (<code>blendgate scan</code> and <code>blendgate batch</code>) is strictly read-only, opens Blender with <code>--factory-startup</code> and <code>use_scripts=False</code>, and verifies SHA-256 file hashes before and after inspection. Auto-repair (<code>blendgate repair apply --yes</code>) is strictly opt-in, limited to 8 deterministic low-risk R2 actions, creates a timestamped backup first, skips multi-user/locked/parent objects safely, and runs a mandatory post-repair verification scan.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How does BlendGate integrate with Git, Perforce, CI/CD, and AI coding agents?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>BlendGate runs in GitHub Actions, GitLab CI, Perforce shelves, or NAS drop folders (<code>blendgate watch</code>). It supports Git diff-only auditing (<code>--staged</code> and <code>--changed-since</code>), Git LFS pointer detection, SQLite WAL incremental caching, SARIF 2.1.0 for GitHub Code Scanning, PR Markdown comments, a local interactive Studio Workbench (<code>blendgate ui</code>), a thin Blender N-Panel addon, and a strict read-only MCP server (<code>blendgate mcp serve</code>) with zero arbitrary code execution.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Is BlendGate free for commercial game studios and outsourcing teams?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>Yes. BlendGate is licensed under Apache-2.0 with no telemetry, no cloud upload requirement, and no per-seat fees—making it safe for NDA game productions, defense/industrial digital twins, and studio outsourcing QA pipelines.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink);">BlendGate v0.1.0</strong> — Apache-2.0 Local-First 3D Asset Quality Gate · Updated 2026-12-02
+      </div>
+      <div class="footer-links">
+        <a href="./profiles/index.html">14 Profiles</a>
+        <a href="./rules/index.html">55 Rules</a>
+        <a href="./compare/index.html">Compare</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./llms-full.txt">llms-full.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+        <a href="https://github.com/waterdolphinkiller/blendgate" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption"></span>
+      <button id="lightboxClose" class="btn btn-ghost" type="button" style="padding:5px 11px;font-size:12px;">Close (Esc)</button>
+    </div>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+</div>
+
+<!-- Toast Feedback -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+(function () {
+  'use strict';
+
+  /* =================================================================
+     GROUNDED DOMAIN DATA (100% from BlendGate Repo)
+     ================================================================= */
+  const PROFILES = [
+    { slug: 'unreal-static-prop', title: 'Unreal Engine Static Prop', cat: 'unreal', tag: 'Unreal' },
+    { slug: 'unreal-nanite-asset', title: 'Unreal Engine 5.5+ Nanite Static Mesh', cat: 'unreal', tag: 'Unreal 5.5+' },
+    { slug: 'unreal-skeletal-mesh', title: 'Unreal Engine Skeletal Mesh & Character Rig', cat: 'unreal', tag: 'Unreal Rig' },
+    { slug: 'unity-static-prop', title: 'Unity Static Prop', cat: 'realtime', tag: 'Unity' },
+    { slug: 'godot-static-prop', title: 'Godot 4 Static Prop', cat: 'realtime', tag: 'Godot 4' },
+    { slug: 'web-mobile-glb', title: 'WebGPU / <model-viewer> & Mobile GLB Delivery', cat: 'web', tag: 'WebGPU' },
+    { slug: 'gaussian-splat-3dgs', title: '3D Gaussian Splatting (.ply / .spz -> WebGPU / UE)', cat: 'web', tag: '3DGS' },
+    { slug: 'spatial-visionos', title: 'Spatial Computing (Apple visionOS / RealityKit / USDZ)', cat: 'web', tag: 'visionOS' },
+    { slug: 'ai-3d-intake', title: 'AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D)', cat: 'ai', tag: 'AI-3D' },
+    { slug: 'generic-static-prop', title: 'Generic Static Prop Baseline', cat: 'realtime', tag: 'Generic' },
+    { slug: 'pack-ai-3d-qa', title: 'Composable Pack — AI 3D Asset Intake QA', cat: 'ai', tag: 'Pack' },
+    { slug: 'pack-lightmap-uv2', title: 'Composable Pack — Lightmap UV2 Strict', cat: 'ai', tag: 'Pack' },
+    { slug: 'pack-lods-strict', title: 'Composable Pack — Strict LOD Chain', cat: 'ai', tag: 'Pack' },
+    { slug: 'pack-skeletal-rig', title: 'Composable Pack — Skeletal Mesh & Skinning QA', cat: 'ai', tag: 'Pack' }
+  ];
+
+  const MODES = {
+    scan: {
+      asset: 'SM_Outsourced_Crate.glb',
+      profile: 'unreal-static-prop',
+      runtime: '11.3 ms · Zero Blender',
+      engine: 'SceneIR · Read-Only',
+      score: 42,
+      grade: 'GRADE F',
+      status: 'FAIL',
+      statusClass: 'is-fail',
+      title: 'Blocking Defects Caught',
+      sub: '4 findings · exit code 1 (FAIL)',
+      caption: '<strong>Defect Overlay Active:</strong> Click any finding on the right to isolate negative scale, degenerate faces, or missing UV layers on the 3D mesh.',
+      actionLabel: 'Switch to Safe R2 Repair →',
+      cli: 'blendgate scan ./SM_Outsourced_Crate.glb --profile unreal-static-prop --format json,html,sarif,badge --out ./out/',
+      sha: 'SHA-256 verified · 0 bytes mutated',
+      exports: 'JSON · HTML · SARIF · Badge',
+      findings: [
+        { id: 'transform.negative_scale', sev: 'ERROR', sevClass: 'sev-error', desc: 'Axis X scale [-1.0, 1.0, 1.0] silently inverts Unreal collision normals.', focus: 'scale' },
+        { id: 'geometry.degenerate_faces', sev: 'ERROR', sevClass: 'sev-error', desc: '14 zero-area / collapsed triangles detected along bevel seam.', focus: 'faces' },
+        { id: 'uv.active_layer', sev: 'ERROR', sevClass: 'sev-error', desc: 'Missing UVMap_Lightmap channel (UV2) required for static lighting.', focus: 'uv' },
+        { id: 'naming.object_regex', sev: 'WARN', sevClass: 'sev-warn', desc: 'Mesh "Cube_Final_v3" violates ^SM_[A-Z][A-Za-z0-9_]+$ policy.', focus: 'name' }
+      ]
+    },
+    repair: {
+      asset: 'SM_Outsourced_Crate.blend',
+      profile: 'unreal-static-prop',
+      runtime: 'R2 Plan · 8 Safe Actions',
+      engine: 'Backup + Post Re-Scan',
+      score: 42,
+      grade: 'GRADE F',
+      status: 'READY',
+      statusClass: 'is-warn',
+      title: 'Reversible R2 Repair Plan',
+      sub: '3 safe R2 auto-fixes · 1 R3 manual',
+      caption: '<strong>Opt-In R2 Repair:</strong> Click "Apply Safe R2 Repair" to normalize scale, recalculate inverted normals, prune empty slots, and verify back to PASS.',
+      actionLabel: 'Apply Safe R2 Repair (with Backup)',
+      cli: 'blendgate repair apply ./SM_Outsourced_Crate.blend --profile unreal-static-prop --yes',
+      sha: 'Timestamped .bak.blend created before write',
+      exports: 'Dry-Run Plan · Backup · Re-Scan',
+      findings: [
+        { id: 'transform.negative_scale', sev: 'R2 AUTO', sevClass: 'sev-r2', desc: 'Apply scale + recalculate outside normals cleanly (non-linked mesh).', focus: 'scale' },
+        { id: 'geometry.inverted_normals', sev: 'R2 AUTO', sevClass: 'sev-r2', desc: 'Flip 38 inward-facing polygons to consistent outward winding.', focus: 'faces' },
+        { id: 'material.empty_slots', sev: 'R2 AUTO', sevClass: 'sev-r2', desc: 'Remove 2 unused material slots safely before export.', focus: 'uv' },
+        { id: 'uv.lightmap_channel', sev: 'R3 MANUAL', sevClass: 'sev-warn', desc: 'Isolated for artist review — never silently auto-unwrapped.', focus: 'name' }
+      ]
+    },
+    diff: {
+      asset: 'SK_Hero_v1.blend  vs  v2.blend',
+      profile: 'unreal-skeletal-mesh',
+      runtime: '3-Tier Structural Diff',
+      engine: 'Zero Hash Noise',
+      score: 68,
+      grade: 'REGRESS',
+      status: 'EXIT 5',
+      statusClass: 'is-fail',
+      title: 'v1 → v2 Structural Regression',
+      sub: '3 blocking regressions · exit code 5',
+      caption: '<strong>3-Tier Diff Curtain:</strong> Drag the split slider to inspect v1 Approved (jade) against v2 Vendor (vermilion) without false binary hash alarms.',
+      actionLabel: 'Reset Diff Curtain (50 / 50)',
+      cli: 'blendgate compare ./SK_Hero_v2.blend --against hero_v1.baseline.json --format json,html,badge -o ./diff/',
+      sha: 'Benign binary hash delta ignored · Topology matched',
+      exports: 'Visual Overlay · PR Comment',
+      findings: [
+        { id: 'rig.max_bone_influences', sev: 'REGRESS', sevClass: 'sev-error', desc: 'Left shoulder vertex #4821 jumped from 4 → 6 bone weights.', focus: 'faces' },
+        { id: 'uv.lightmap_channel', sev: 'REGRESS', sevClass: 'sev-error', desc: 'UV2 channel present in v1 baseline was deleted in v2 export.', focus: 'uv' },
+        { id: 'geometry.triangle_budget', sev: 'WARN', sevClass: 'sev-warn', desc: 'LOD0 triangle count rose +18,420 tris (+24.6% over v1 baseline).', focus: 'scale' },
+        { id: 'animation.clip_hygiene', sev: 'PASS', sevClass: 'sev-pass', desc: 'Blender 5.3 Slotted Actions verified intact across 12 clips.', focus: 'name' }
+      ]
+    },
+    splat: {
+      asset: 'Courtyard_Scan.spz',
+      profile: 'gaussian-splat-3dgs',
+      runtime: '14.8 ms · Pure Python',
+      engine: '3DGS + Frontier VLM',
+      score: 56,
+      grade: 'GRADE D',
+      status: 'WARN',
+      statusClass: 'is-warn',
+      title: '3DGS & AI-3D Triage Gate',
+      sub: 'NaN floaters + opt-in VLM rubric',
+      caption: '<strong>Zero-Blender 3DGS &amp; AI-3D:</strong> Audits .ply/.spz splat VRAM, needle/floater Gaussians, and pairs with opt-in Gemini 4 / GPT-6.2 / Claude 5 visual review.',
+      actionLabel: 'Simulate Pruned Splat Pass',
+      cli: 'blendgate scan ./Courtyard_Scan.spz --profile gaussian-splat-3dgs && blendgate judge ./Courtyard_Scan.spz --model gemini-4-neon --dry-run',
+      sha: 'Zero-SDK REST · --dry-run rubric inspectable',
+      exports: '3DGS Report · VLM Rubric',
+      findings: [
+        { id: 'splat.scale_anomalies', sev: 'ERROR', sevClass: 'sev-error', desc: '412 exploding needle / floater Gaussians exceed 12x median radius.', focus: 'faces' },
+        { id: 'splat.opacity_bloat', sev: 'WARN', sevClass: 'sev-warn', desc: '28.4% near-transparent splats (<0.02 alpha) wasting WebGPU sort budget.', focus: 'scale' },
+        { id: 'geometry.floating_fragments', sev: 'WARN', sevClass: 'sev-warn', desc: 'AI-3D intake detected 19 disconnected micro-shells around silhouette.', focus: 'uv' },
+        { id: 'vlm.judge.rubric', sev: 'OPT-IN', sevClass: 'sev-r2', desc: 'Ready for gemini-4-neon / gpt-6.2-sol / claude-sonnet-5-5 / qwen3-vl.', focus: 'name' }
+      ]
+    }
+  };
+
+  /* =================================================================
+     STATE & DOM REFERENCES
+     ================================================================= */
+  let activeMode = 'scan';
+  let activeShade = 'shaded';
+  let activeFocus = 'scale';
+  let isRepaired = false;
+  let isSplatPruned = false;
+  let diffRatio = 0.54;
+
+  const stageTabs = document.getElementById('stageTabs');
+  const stageTabPill = document.getElementById('stageTabPill');
+  const tabButtons = Array.from(document.querySelectorAll('.stage-tab'));
+  const vpBtns = Array.from(document.querySelectorAll('.vp-btn'));
+  const diffSliderBar = document.getElementById('diffSliderBar');
+  const diffSlider = document.getElementById('diffSlider');
+
+  const hudAssetName = document.getElementById('hudAssetName');
+  const hudProfileTag = document.getElementById('hudProfileTag');
+  const telemetryRuntime = document.getElementById('telemetryRuntime');
+
+  const scoreRingFg = document.getElementById('scoreRingFg');
+  const scoreNum = document.getElementById('scoreNum');
+  const scoreGrade = document.getElementById('scoreGrade');
+  const inspectorTitle = document.getElementById('inspectorTitle');
+  const inspectorSub = document.getElementById('inspectorSub');
+  const statusChip = document.getElementById('statusChip');
+  const findingsList = document.getElementById('findingsList');
+  const primaryStageAction = document.getElementById('primaryStageAction');
+  const copyCliAction = document.getElementById('copyCliAction');
+  const shaReadout = document.getElementById('shaReadout');
+
+  /* Toast Helper */
+  let toastTimer = null;
+  const toastEl = document.getElementById('toast');
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2300);
+  }
+
+  /* Clipboard Helper (Sandbox-Safe Fallback) */
+  function copyText(text, label) {
+    const done = () => showToast(label || 'Copied to clipboard');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  /* Liquid Sliding Tab Pill */
+  function positionTabPill(btn) {
+    if (!btn || !stageTabPill || !stageTabs) return;
+    const parentRect = stageTabs.getBoundingClientRect();
+    const rect = btn.getBoundingClientRect();
+    stageTabPill.style.width = rect.width + 'px';
+    stageTabPill.style.transform = 'translateX(' + (rect.left - parentRect.left - 5) + 'px)';
+  }
+
+  /* Animated Score Ring */
+  let displayedScore = 42;
+  let scoreAnimFrame = null;
+  function animateScoreTo(target, colorVar) {
+    cancelAnimationFrame(scoreAnimFrame);
+    const start = displayedScore;
+    const startTime = performance.now();
+    const duration = 560;
+    const circ = 163.36;
+    scoreRingFg.style.stroke = colorVar;
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = Math.round(start + (target - start) * eased);
+      displayedScore = cur;
+      scoreNum.textContent = cur;
+      scoreRingFg.style.strokeDashoffset = (circ * (1 - cur / 100)).toFixed(2);
+      if (t < 1) scoreAnimFrame = requestAnimationFrame(step);
+    }
+    scoreAnimFrame = requestAnimationFrame(step);
+  }
+
+  /* Render Hero Inspector State */
+  function renderInspector() {
+    const m = MODES[activeMode];
+    hudAssetName.textContent = m.asset;
+    hudProfileTag.textContent = m.profile;
+    telemetryRuntime.textContent = m.runtime;
+    shaReadout.textContent = m.sha;
+
+    diffSliderBar.classList.toggle('is-visible', activeMode === 'diff');
+
+    let targetScore = m.score;
+    let grade = m.grade;
+    let status = m.status;
+    let statusClass = m.statusClass;
+    let title = m.title;
+    let sub = m.sub;
+    let actionLabel = m.actionLabel;
+    let findings = m.findings;
+
+    if (activeMode === 'repair' && isRepaired) {
+      targetScore = 100;
+      grade = 'GRADE A';
+      status = 'PASS';
+      statusClass = 'is-pass';
+      title = 'Repaired & Re-Verified';
+      sub = 'Backup saved · exit code 0 (PASS)';
+      actionLabel = 'Restore Unrepaired State';
+      shaReadout.textContent = 'Backup: SM_Crate.20261202.bak.blend';
+      findings = [
+        { id: 'transform.negative_scale', sev: 'FIXED', sevClass: 'sev-pass', desc: 'Normalized to [1.0, 1.0, 1.0] with verified determinant +1.', focus: 'scale' },
+        { id: 'geometry.inverted_normals', sev: 'FIXED', sevClass: 'sev-pass', desc: 'All 38 faces recalculated to consistent outward winding.', focus: 'faces' },
+        { id: 'material.empty_slots', sev: 'FIXED', sevClass: 'sev-pass', desc: '2 empty slots pruned cleanly without altering material indices.', focus: 'uv' },
+        { id: 'post_repair.rescan', sev: 'PASS', sevClass: 'sev-pass', desc: 'Mandatory post-repair SceneIR scan passed 55/55 checks.', focus: 'name' }
+      ];
+    } else if (activeMode === 'splat' && isSplatPruned) {
+      targetScore = 96;
+      grade = 'GRADE A';
+      status = 'PASS';
+      statusClass = 'is-pass';
+      title = 'WebGPU Splat Budget Ready';
+      sub = 'Floaters pruned · 60fps mobile target';
+      actionLabel = 'Show Raw Capture Anomalies';
+      findings = [
+        { id: 'splat.scale_anomalies', sev: 'PASS', sevClass: 'sev-pass', desc: '0 exploding Gaussians · max radius within 3.2x median.', focus: 'faces' },
+        { id: 'splat.opacity_bloat', sev: 'PASS', sevClass: 'sev-pass', desc: 'Transparent splats pruned to 2.1% · VRAM reduced 31%.', focus: 'scale' },
+        { id: 'splat.sh_degree_budget', sev: 'PASS', sevClass: 'sev-pass', desc: 'SH degree 2 verified for mobile WebGPU radix sorting.', focus: 'uv' },
+        { id: 'vlm.judge.rubric', sev: '9.4/10', sevClass: 'sev-pass', desc: 'Gemini 4 Neon 4-angle turntable fidelity check passed.', focus: 'name' }
+      ];
+    }
+
+    const ringColor = targetScore >= 90 ? '#50c28e' : targetScore >= 60 ? '#e2a94b' : '#e56256';
+    animateScoreTo(targetScore, ringColor);
+    scoreGrade.textContent = grade;
+    inspectorTitle.textContent = title;
+    inspectorSub.textContent = sub;
+    statusChip.textContent = status;
+    statusChip.className = 'status-chip ' + statusClass;
+    const hudBtnSync = document.getElementById('hudToggleBtn');
+    const inspSync = document.getElementById('inspectorPane');
+    if (hudBtnSync && inspSync && inspSync.classList.contains('is-collapsed')) {
+      hudBtnSync.textContent = targetScore + ' ' + status + ' · Inspector ▸';
+    }
+    primaryStageAction.textContent = actionLabel;
+    const dockBtn = document.getElementById('dockQuickAction');
+    if (dockBtn) {
+      const showDockBtn = (activeMode === 'repair' || activeMode === 'splat');
+      dockBtn.style.display = showDockBtn ? 'inline-flex' : 'none';
+      dockBtn.textContent = actionLabel;
+    }
+
+    findingsList.innerHTML = findings.map((f, idx) => `
+      <div class="finding-row ${f.focus === activeFocus ? 'is-focused' : ''}" data-focus="${f.focus}" data-idx="${idx}">
+        <div class="finding-top">
+          <span class="finding-id">${f.id}</span>
+          <span class="sev-dot ${f.sevClass}">${f.sev}</span>
+        </div>
+        <p class="finding-desc">${f.desc}</p>
+      </div>
+    `).join('');
+  }
+
+  function setMode(mode) {
+    activeMode = mode;
+    tabButtons.forEach((b) => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) positionTabPill(b);
+    });
+    renderInspector();
+  }
+
+  let modeCameraHandler = null;
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setMode(btn.dataset.mode);
+      if (modeCameraHandler) modeCameraHandler(btn.dataset.mode);
+    });
+  });
+
+  vpBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeShade = btn.dataset.shade;
+      vpBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+    });
+  });
+
+  let focusCameraHandler = null;
+  findingsList.addEventListener('click', (e) => {
+    const row = e.target.closest('.finding-row');
+    if (!row) return;
+    activeFocus = row.dataset.focus;
+    findingsList.querySelectorAll('.finding-row').forEach((r) => r.classList.toggle('is-focused', r === row));
+    if (focusCameraHandler) focusCameraHandler(activeFocus);
+  });
+
+  primaryStageAction.addEventListener('click', () => {
+    if (activeMode === 'scan') {
+      isRepaired = false;
+      setMode('repair');
+    } else if (activeMode === 'repair') {
+      isRepaired = !isRepaired;
+      repairSweepTarget = isRepaired ? 1.0 : 0.0;
+      renderInspector();
+      showToast(isRepaired ? 'Safe R2 Repair sweep complete · PASS 100/100' : 'Restored original unrepaired mesh state');
+    } else if (activeMode === 'diff') {
+      diffRatio = 0.5;
+      diffSlider.value = '50';
+      showToast('Diff plane centered at 50 / 50');
+    } else if (activeMode === 'splat') {
+      isSplatPruned = !isSplatPruned;
+      renderInspector();
+      showToast(isSplatPruned ? 'Pruned 412 floater Gaussians · WebGPU PASS' : 'Showing raw unpruned .spz capture');
+    }
+  });
+
+  const dockQuickAction = document.getElementById('dockQuickAction');
+  if (dockQuickAction) {
+    dockQuickAction.addEventListener('click', () => primaryStageAction.click());
+  }
+
+  copyCliAction.addEventListener('click', () => {
+    copyText(MODES[activeMode].cli, 'Copied CLI command for ' + MODES[activeMode].profile);
+  });
+
+  diffSlider.addEventListener('input', (e) => {
+    diffRatio = Number(e.target.value) / 100;
+  });
+
+  document.getElementById('copyInstallBtn').addEventListener('click', () => {
+    copyText('pip install blendgate', 'Copied: pip install blendgate');
+  });
+
+  /* =================================================================
+     ULTRA-DETAILED THREE.JS FERRARI 458 ITALIA (.GLB) × LASER GATE
+     - Official high-poly Ferrari 458 Italia (.glb) via GLTFLoader + DRACO
+     - Metallic-flake Rosso Corsa clearcoat + 2x2 twill carbon-fiber weave
+     - Custom GLSL molten-gold laser contour rim hugging every 3D curve
+       right at the WebGL clipping plane seam
+     - Ignited cold-white LED headlight volumetric cones & floor projection
+     - Grounded underbody AO contact shadow + real-time mirrored Ferrari
+       reflection beneath smoked obsidian showroom glass floor
+     ================================================================= */
+  let repairSweepTarget = 0.0;
+  let repairSweepValue = 0.0;
+  let resizeCanvas = function () {};
+
+  (function initThreeHero() {
+    const canvas = document.getElementById('heroCanvas');
+    const viewportPane = document.getElementById('viewportPane');
+    if (!canvas || !viewportPane || typeof THREE === 'undefined') return;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.localClippingEnabled = true;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 100);
+
+    scene.background = new THREE.Color(0x0b0c10);
+    scene.fog = new THREE.FogExp2(0x0b0c10, 0.038);
+
+    /* HalfFloatType HDR Selective Bloom — Ultra-Restrained (only laser core & sparks whisper-glow, zero flashy wheels!) */
+    const initRect = viewportPane.getBoundingClientRect();
+    const initW = Math.max(320, initRect.width);
+    const initH = Math.max(460, initRect.height);
+    const hdrTarget = new THREE.WebGLRenderTarget(initW, initH, {
+      type: THREE.HalfFloatType,
+      samples: 4
+    });
+    const composer = new EffectComposer(renderer, hdrTarget);
+    const renderPass = new RenderPass(scene, camera);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(initW, initH), 0.11, 0.36, 2.05);
+    const outputPass = new OutputPass();
+    composer.addPass(renderPass);
+    composer.addPass(bloomPass);
+    composer.addPass(outputPass);
+
+    /* 1. Natural Feathered-Softbox Automotive Cyclorama IBL (Zero Harsh Glare!) */
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x0c0e13);
+
+    // Feathered softbox gradient texture so specular reflections glide like silk across curves
+    const softC = document.createElement('canvas');
+    softC.width = 256; softC.height = 256;
+    const sctx = softC.getContext('2d');
+    const sg = sctx.createRadialGradient(128, 128, 18, 128, 128, 128);
+    sg.addColorStop(0, 'rgba(255,255,255,1)');
+    sg.addColorStop(0.55, 'rgba(255,255,255,0.72)');
+    sg.addColorStop(0.85, 'rgba(255,255,255,0.18)');
+    sg.addColorStop(1, 'rgba(255,255,255,0)');
+    sctx.fillStyle = sg;
+    sctx.fillRect(0, 0, 256, 256);
+    const softMaskTex = new THREE.CanvasTexture(softC);
+
+    const addFeatheredSoftbox = (w, h, r, g, b, pos, rot) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color(r, g, b),
+          alphaMap: softMaskTex,
+          transparent: true,
+          toneMapped: false,
+          side: THREE.DoubleSide
+        })
+      );
+      m.position.set(pos[0], pos[1], pos[2]);
+      m.rotation.set(rot[0], rot[1], rot[2]);
+      envScene.add(m);
+    };
+    // Architectural multi-bay feathered skylight ceiling + cool limestone cyclorama bounce + subtle champagne edge fill
+    addFeatheredSoftbox(26, 4.2,  4.8, 4.65, 4.4, [0, 8.9, -2.4], [1.52, 0, 0]);
+    addFeatheredSoftbox(26, 4.2,  4.2, 4.05, 3.8, [0, 8.9,  2.8], [1.52, 0, 0]);
+    addFeatheredSoftbox(22, 5.5,  2.4, 2.2,  1.95, [1.5, 4.2, 9.4], [0.34, -0.08, 0]);
+    addFeatheredSoftbox(24, 9.5,  0.92, 1.10, 1.38, [0, 3.2, -10.5], [0, 0, 0]);
+    addFeatheredSoftbox(14, 5.5,  1.50, 1.62, 1.85, [-10.0, 3.0, 2.0], [0, 1.4, 0]);
+    addFeatheredSoftbox(14, 5.5,  1.72, 1.52, 1.28, [10.0, 2.6, 2.5], [0, -1.4, 0]);
+    const envRT = pmrem.fromScene(envScene, 0.028);
+    scene.environment = envRT.texture;
+    pmrem.dispose();
+
+    /* 2. Restrained Natural Studio Key / Cool Fill Lighting (Let Softbox IBL Lead!) */
+    const hemiLight = new THREE.HemisphereLight(0xd8e2f0, 0x161418, 0.55);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff6ea, 0.92);
+    keyLight.position.set(4.5, 8.8, 5.2);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x9ab8dc, 0.58);
+    rimLight.position.set(-6.0, 3.6, -5.5);
+    scene.add(rimLight);
+
+    const portalLight = new THREE.PointLight(0xe6c88a, 1.45, 8.0, 1.9);
+    portalLight.position.set(0, 0.65, 1.15);
+    scene.add(portalLight);
+
+    const stageGroup = new THREE.Group();
+    scene.add(stageGroup);
+
+    /* 3. PROCEDURAL METALLIC FLAKE & 2x2 TWILL CARBON FIBER TEXTURES */
+    const flakeC = document.createElement('canvas');
+    flakeC.width = 256; flakeC.height = 256;
+    const flk = flakeC.getContext('2d');
+    flk.fillStyle = '#808080';
+    flk.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 6500; i++) {
+      const x = Math.random() * 256;
+      const y = Math.random() * 256;
+      const v = 96 + Math.floor(Math.random() * 68);
+      flk.fillStyle = `rgb(${v},${v},${v})`;
+      flk.fillRect(x, y, 1.4, 1.4);
+    }
+    const flakeTex = new THREE.CanvasTexture(flakeC);
+    flakeTex.wrapS = flakeTex.wrapT = THREE.RepeatWrapping;
+    flakeTex.repeat.set(16, 16);
+
+    const carbC = document.createElement('canvas');
+    carbC.width = 64; carbC.height = 64;
+    const cb = carbC.getContext('2d');
+    cb.fillStyle = '#14151a';
+    cb.fillRect(0, 0, 64, 64);
+    for (let y = 0; y < 64; y += 8) {
+      for (let x = 0; x < 64; x += 8) {
+        const shift = ((x + y) / 8) % 2 === 0;
+        cb.fillStyle = shift ? '#252730' : '#101116';
+        cb.fillRect(x, y, 7, 4);
+        cb.fillStyle = shift ? '#181a20' : '#2d303a';
+        cb.fillRect(x, y + 4, 7, 4);
+      }
+    }
+    const carbonTex = new THREE.CanvasTexture(carbC);
+    carbonTex.wrapS = carbonTex.wrapT = THREE.RepeatWrapping;
+    carbonTex.repeat.set(22, 22);
+
+    /* 3B. MICRO ORANGE-PEEL CLEARCOAT NORMAL MAP (breaks sterile CG perfection!) */
+    const opSize = 128;
+    const opH = new Float32Array(opSize * opSize);
+    for (let y = 0; y < opSize; y++) {
+      for (let x = 0; x < opSize; x++) {
+        const u = (x / opSize) * Math.PI * 2;
+        const v = (y / opSize) * Math.PI * 2;
+        // Seamless multi-octave organic lacquer orange-peel wave
+        opH[y * opSize + x] =
+          Math.sin(u * 3 + Math.cos(v * 4)) * 0.35 +
+          Math.cos(v * 5 - Math.sin(u * 6)) * 0.28 +
+          Math.sin((u + v) * 7) * 0.20 +
+          Math.cos((u - v) * 9) * 0.17;
+      }
+    }
+    const opC = document.createElement('canvas');
+    opC.width = opSize; opC.height = opSize;
+    const opCtx = opC.getContext('2d');
+    const opImg = opCtx.createImageData(opSize, opSize);
+    for (let y = 0; y < opSize; y++) {
+      for (let x = 0; x < opSize; x++) {
+        const xm = (x - 1 + opSize) % opSize, xp = (x + 1) % opSize;
+        const ym = (y - 1 + opSize) % opSize, yp = (y + 1) % opSize;
+        const dx = (opH[y * opSize + xp] - opH[y * opSize + xm]) * 1.4;
+        const dy = (opH[yp * opSize + x] - opH[ym * opSize + x]) * 1.4;
+        const len = Math.hypot(dx, dy, 1.0);
+        const idx = (y * opSize + x) * 4;
+        opImg.data[idx]     = Math.round(((-dx / len) * 0.5 + 0.5) * 255);
+        opImg.data[idx + 1] = Math.round(((-dy / len) * 0.5 + 0.5) * 255);
+        opImg.data[idx + 2] = Math.round(((1.0 / len) * 0.5 + 0.5) * 255);
+        opImg.data[idx + 3] = 255;
+      }
+    }
+    opCtx.putImageData(opImg, 0, 0);
+    const orangePeelNormalTex = new THREE.CanvasTexture(opC);
+    orangePeelNormalTex.wrapS = orangePeelNormalTex.wrapT = THREE.RepeatWrapping;
+    orangePeelNormalTex.repeat.set(20, 20);
+
+    /* 3C. HEAT-BLUED TITANIUM EXHAUST TEXTURE (Titanium -> Straw Gold -> Violet -> Anodized Blue) */
+    const exhC = document.createElement('canvas');
+    exhC.width = 256; exhC.height = 64;
+    const ectx = exhC.getContext('2d');
+    const eg = ectx.createLinearGradient(0, 0, 256, 0);
+    eg.addColorStop(0.0, '#c8d0da');
+    eg.addColorStop(0.55, '#c9b48a');
+    eg.addColorStop(0.76, '#6e528a');
+    eg.addColorStop(0.92, '#2d5ca8');
+    eg.addColorStop(1.0, '#1f365c');
+    ectx.fillStyle = eg;
+    ectx.fillRect(0, 0, 256, 64);
+    const heatBluedTex = new THREE.CanvasTexture(exhC);
+    heatBluedTex.colorSpace = THREE.SRGBColorSpace;
+
+    /* 3D. SATIN TIRE SIDEWALL MICRO-STIPPLE TEXTURE */
+    const tireC = document.createElement('canvas');
+    tireC.width = 256; tireC.height = 256;
+    const tctx = tireC.getContext('2d');
+    tctx.fillStyle = '#707070';
+    tctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 8000; i++) {
+      const v = 90 + Math.floor(Math.random() * 64);
+      tctx.fillStyle = `rgb(${v},${v},${v})`;
+      tctx.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 1.5);
+    }
+    const tireMicroTex = new THREE.CanvasTexture(tireC);
+    tireMicroTex.wrapS = tireMicroTex.wrapT = THREE.RepeatWrapping;
+    tireMicroTex.repeat.set(8, 8);
+
+    /* 4. REAL-TIME WORLD-SPACE CLIPPING PLANES + LASER SEAM SHADER UNIFORMS */
+    const clipPure = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+    const clipRaw  = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+
+    const seamUniforms = {
+      uGateX: { value: 0.0 },
+      uBeamCol: { value: new THREE.Color(0xf5d69b) },
+      uSeamOn: { value: 1.0 },
+      uFloorY: { value: -0.82 }
+    };
+
+    function attachLaserContourSeam(mat, isCandyBody) {
+      mat.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, seamUniforms);
+        shader.uniforms.uIsBody = { value: isCandyBody ? 1.0 : 0.0 };
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', `#include <common>\nvarying vec3 vSeamWorld;\nvarying vec3 vSeamNrm;`)
+          .replace('#include <begin_vertex>', `#include <begin_vertex>\nvSeamWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvSeamNrm = normalize(mat3(modelMatrix) * normal);`);
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', `#include <common>\nuniform float uGateX;\nuniform vec3 uBeamCol;\nuniform float uSeamOn;\nuniform float uIsBody;\nuniform float uFloorY;\nvarying vec3 vSeamWorld;\nvarying vec3 vSeamNrm;`)
+          .replace(
+            '#include <dithering_fragment>',
+            `// Physically-Grounded 3-Layer Soul Red Crystal Metallic (Zero Flat Additive Plastic Wash!):
+             // True metallic-flake depth: multiplicative Takuminuri darkening in grazing curves + pure HDR clearcoat ribbons
+             if (uIsBody > 0.5) {
+               vec3 vDir = normalize(cameraPosition - vSeamWorld);
+               float ndv = clamp(dot(normalize(vSeamNrm), vDir), 0.0, 1.0);
+               float flop = smoothstep(0.08, 0.72, ndv);
+               // Deepen shadow folds into velvety black-cherry while boosting mid-tone ruby saturation
+               vec3 deepShadow = gl_FragColor.rgb * vec3(0.34, 0.05, 0.09);
+               vec3 richRuby   = gl_FragColor.rgb * vec3(1.22, 0.86, 0.90);
+               gl_FragColor.rgb = mix(deepShadow, richRuby, flop);
+             }
+             // Physical Ground-Proximity & Cavity AO (deepens wheel arches, lower sills & recessed coves cleanly!)
+             float hAbove = vSeamWorld.y - uFloorY;
+             if (hAbove >= -0.02) {
+               float groundAO = mix(0.62, 1.0, smoothstep(0.0, 0.42, hAbove));
+               float cavityAO = mix(0.76, 1.0, smoothstep(-0.75, 0.28, normalize(vSeamNrm).y));
+               gl_FragColor.rgb *= groundAO * cavityAO;
+             } else {
+               // Real-Time Honed-Stone Reflection Height Falloff: sharp near tire contact, fades organically with depth!
+               float depthBelow = max(0.0, -hAbove);
+               float reflFade = exp(-depthBelow * 1.55) * 0.72;
+               gl_FragColor.rgb *= reflFade;
+             }
+             float dSeam = abs(vSeamWorld.x - uGateX);
+             float rimOuter = smoothstep(0.14, 0.0, dSeam) * uSeamOn;
+             float rimCore  = smoothstep(0.024, 0.0, dSeam) * uSeamOn;
+             gl_FragColor.rgb += uBeamCol * rimOuter * 0.28 + vec3(1.0, 0.95, 0.84) * rimCore * 0.85;
+             #include <dithering_fragment>`
+          );
+      };
+      return mat;
+    }
+
+    /* 5. MUSEUM-GRADE FERRARI MATERIALS */
+    const rossoBodyMat = attachLaserContourSeam(new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0xc20416),
+      metalness: 0.78,
+      roughness: 0.20,
+      roughnessMap: flakeTex,
+      bumpMap: flakeTex,
+      bumpScale: 0.0032,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.014,
+      clearcoatNormalMap: orangePeelNormalTex,
+      clearcoatNormalScale: new THREE.Vector2(0.032, 0.032),
+      ior: 1.62,
+      reflectivity: 1.0,
+      envMapIntensity: 1.85,
+      clippingPlanes: [clipPure],
+      clipShadows: true
+    }), true);
+
+    const forgedRimMat = attachLaserContourSeam(new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0x282c36),
+      metalness: 0.95,
+      roughness: 0.20,
+      clearcoat: 0.75,
+      clearcoatRoughness: 0.12,
+      envMapIntensity: 1.05,
+      clippingPlanes: [clipPure]
+    }));
+
+    const chromeTrimMat = attachLaserContourSeam(new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0xdce2ea),
+      metalness: 0.99,
+      roughness: 0.08,
+      envMapIntensity: 1.15,
+      clippingPlanes: [clipPure]
+    }));
+
+    const leatherMat = attachLaserContourSeam(new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0x181619),
+      metalness: 0.04,
+      roughness: 0.74,
+      envMapIntensity: 0.65,
+      clippingPlanes: [clipPure]
+    }));
+
+    const rubyTailMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0xff1a28),
+      clippingPlanes: [clipPure]
+    });
+
+    const heatBluedExhaustMat = attachLaserContourSeam(new THREE.MeshStandardMaterial({
+      map: heatBluedTex,
+      metalness: 0.96,
+      roughness: 0.16,
+      envMapIntensity: 1.25,
+      clippingPlanes: [clipPure]
+    }));
+
+    const satinTireMat = attachLaserContourSeam(new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0x16171b),
+      metalness: 0.05,
+      roughness: 0.62,
+      roughnessMap: tireMicroTex,
+      bumpMap: tireMicroTex,
+      bumpScale: 0.004,
+      sheen: 0.25,
+      sheenRoughness: 0.65,
+      sheenColor: new THREE.Color(0x2d3038),
+      envMapIntensity: 0.65,
+      clippingPlanes: [clipPure]
+    }));
+
+    const carbonTrimMat = attachLaserContourSeam(new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0x1f2128),
+      map: carbonTex,
+      bumpMap: carbonTex,
+      bumpScale: 0.006,
+      metalness: 0.48,
+      roughness: 0.24,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: 0.95,
+      clippingPlanes: [clipPure]
+    }));
+
+    const detailsMat = attachLaserContourSeam(new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0xe6c178),
+      metalness: 0.97,
+      roughness: 0.15,
+      envMapIntensity: 1.15,
+      clippingPlanes: [clipPure]
+    }));
+
+    const glassMat = attachLaserContourSeam(new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0x090c12),
+      metalness: 0.25,
+      roughness: 0.025,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      transparent: true,
+      opacity: 0.78,
+      envMapIntensity: 1.25,
+      clippingPlanes: [clipPure]
+    }));
+
+    const clayBaseMat = attachLaserContourSeam(new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0x1f2733),
+      metalness: 0.14,
+      roughness: 0.84,
+      envMapIntensity: 0.42,
+      clippingPlanes: [clipRaw],
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1
+    }));
+
+    const clayDefectMat = attachLaserContourSeam(new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0xd9922b),
+      emissive: new THREE.Color(0x9a5d0e),
+      emissiveIntensity: 0.68,
+      metalness: 0.18,
+      roughness: 0.68,
+      clippingPlanes: [clipRaw],
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1
+    }));
+
+    const wireOverlayMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0x8bd8ff),
+      wireframe: true,
+      transparent: true,
+      opacity: 0.20,
+      depthWrite: false,
+      clippingPlanes: [clipRaw]
+    });
+
+    const wireDefectMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0xffbe55),
+      wireframe: true,
+      transparent: true,
+      opacity: 0.68,
+      clippingPlanes: [clipRaw]
+    });
+
+    const normalsDiagMat = new THREE.MeshNormalMaterial({
+      clippingPlanes: [clipPure]
+    });
+
+    /* Car Containers (Real Car + Real-Time Mirrored Floor Reflection!) */
+    const floorY = -0.82;
+    const carRig = new THREE.Group();
+    carRig.position.y = floorY;
+    stageGroup.add(carRig);
+
+    const renderedCarHolder = new THREE.Group();
+    const rawCarHolder = new THREE.Group();
+    carRig.add(renderedCarHolder);
+    carRig.add(rawCarHolder);
+
+    const mirrorRig = new THREE.Group();
+    mirrorRig.position.y = floorY - 0.01;
+    mirrorRig.scale.y = -1.0;
+    stageGroup.add(mirrorRig);
+
+    /* Procedural Soft Underbody AO Contact Shadow glued under Ferrari wheelbase */
+    const aoC = document.createElement('canvas');
+    aoC.width = 512; aoC.height = 256;
+    const actx = aoC.getContext('2d');
+    const aoGrad = actx.createRadialGradient(256, 128, 35, 256, 128, 235);
+    aoGrad.addColorStop(0, 'rgba(0, 0, 0, 0.92)');
+    aoGrad.addColorStop(0.62, 'rgba(0, 0, 0, 0.62)');
+    aoGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    actx.fillStyle = aoGrad;
+    actx.fillRect(0, 0, 512, 256);
+    const aoShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.8, 2.35),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(aoC), transparent: true, depthWrite: false })
+    );
+    aoShadow.rotation.x = -Math.PI / 2;
+    aoShadow.position.y = 0.006;
+    carRig.add(aoShadow);
+
+    // 4 Precision Tire Contact Shadows (grounds every tire with authentic 1.5-ton physical weight!)
+    const tireShadC = document.createElement('canvas');
+    tireShadC.width = 128; tireShadC.height = 128;
+    const tsx = tireShadC.getContext('2d');
+    const tsg = tsx.createRadialGradient(64, 64, 8, 64, 64, 60);
+    tsg.addColorStop(0, 'rgba(0, 0, 0, 0.96)');
+    tsg.addColorStop(0.55, 'rgba(0, 0, 0, 0.65)');
+    tsg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    tsx.fillStyle = tsg;
+    tsx.fillRect(0, 0, 128, 128);
+    const tireShadMat = new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(tireShadC),
+      transparent: true,
+      depthWrite: false
+    });
+    const tireContacts = new THREE.Group();
+    [
+      [ 1.20,  0.76], [ 1.20, -0.76],
+      [-1.16,  0.78], [-1.16, -0.78]
+    ].forEach(([tx, tz]) => {
+      const patch = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.56), tireShadMat);
+      patch.rotation.x = -Math.PI / 2;
+      patch.position.set(tx, 0.009, tz);
+      tireContacts.add(patch);
+    });
+    carRig.add(tireContacts);
+
+    /* Ignited Cold-White LED Headlight Volumetric Beams + Floor Glow (Clipped to Purified Side!) */
+    const beamC = document.createElement('canvas');
+    beamC.width = 256; beamC.height = 128;
+    const bctx = beamC.getContext('2d');
+    const bGrad = bctx.createLinearGradient(0, 64, 256, 64);
+    bGrad.addColorStop(0, 'rgba(235, 246, 255, 0.36)');
+    bGrad.addColorStop(0.35, 'rgba(210, 232, 255, 0.12)');
+    bGrad.addColorStop(1, 'rgba(200, 225, 255, 0)');
+    bctx.fillStyle = bGrad;
+    bctx.beginPath();
+    bctx.moveTo(0, 52); bctx.lineTo(256, 4); bctx.lineTo(256, 124); bctx.lineTo(0, 76);
+    bctx.closePath();
+    bctx.fill();
+    const beamTex = new THREE.CanvasTexture(beamC);
+    const headlightBeamMat = new THREE.MeshBasicMaterial({
+      map: beamTex,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      clippingPlanes: [clipPure]
+    });
+    const headlightGroup = new THREE.Group();
+    [-0.64, 0.64].forEach((hz) => {
+      const cone = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.85), headlightBeamMat);
+      cone.rotation.x = -Math.PI / 2;
+      cone.position.set(3.15, 0.02, hz);
+      headlightGroup.add(cone);
+
+      // Soft floor-projected headlight reflection only (no floating fake spheres!)
+    });
+    carRig.add(headlightGroup);
+
+    const renderedWheels = [];
+    const rawWheels = [];
+    const mirrorWheels = [];
+    const renderedMeshes = [];
+    let splatPoints = null;
+    let splatUniforms = {
+      uGateX: { value: 0.0 },
+      uPrune: { value: 0.0 },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
+    };
+
+    function buildFerrariSplatCloud(modelRoot) {
+      const sampled = [];
+      modelRoot.updateMatrixWorld(true);
+      const vTmp = new THREE.Vector3();
+      modelRoot.traverse((child) => {
+        if (!child.isMesh || !child.geometry || !child.geometry.attributes.position) return;
+        const pos = child.geometry.attributes.position;
+        const step = Math.max(1, Math.floor(pos.count / 150));
+        for (let i = 0; i < pos.count; i += step) {
+          vTmp.fromBufferAttribute(pos, i).applyMatrix4(child.matrixWorld);
+          sampled.push([vTmp.x, vTmp.y, vTmp.z]);
+        }
+      });
+      if (!sampled.length) return;
+
+      const count = Math.min(3600, sampled.length);
+      const sPos = new Float32Array(count * 3);
+      const sCol = new Float32Array(count * 3);
+      const sSize = new Float32Array(count);
+      const sFloater = new Float32Array(count);
+
+      for (let i = 0; i < count; i++) {
+        const pt = sampled[Math.floor((i / count) * sampled.length)];
+        const isFloater = (i % 11 === 0);
+        const j = isFloater ? 0.55 : 0.015;
+        sPos[i * 3]     = pt[0] + (Math.sin(i * 17.3) * j);
+        sPos[i * 3 + 1] = pt[1] + (isFloater ? Math.abs(Math.cos(i * 9.1)) * 0.65 : 0);
+        sPos[i * 3 + 2] = pt[2] + (Math.cos(i * 23.7) * j);
+        sFloater[i] = isFloater ? 1.0 : 0.0;
+        sSize[i] = isFloater ? 25.0 : (8.5 + (i % 6) * 2.0);
+        if (isFloater) {
+          sCol[i * 3] = 0.98; sCol[i * 3 + 1] = 0.28; sCol[i * 3 + 2] = 0.24;
+        } else if (i % 4 === 0) {
+          sCol[i * 3] = 0.94; sCol[i * 3 + 1] = 0.80; sCol[i * 3 + 2] = 0.55;
+        } else {
+          sCol[i * 3] = 0.92; sCol[i * 3 + 1] = 0.11; sCol[i * 3 + 2] = 0.16;
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      geo.setAttribute('aColor', new THREE.BufferAttribute(sCol, 3));
+      geo.setAttribute('aSize', new THREE.BufferAttribute(sSize, 1));
+      geo.setAttribute('aFloater', new THREE.BufferAttribute(sFloater, 1));
+
+      const mat = new THREE.ShaderMaterial({
+        uniforms: splatUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute vec3 aColor;
+          attribute float aSize;
+          attribute float aFloater;
+          uniform float uGateX;
+          uniform float uPrune;
+          uniform float uPixelRatio;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            float passed = smoothstep(uGateX - 0.04, uGateX + 0.16, wp.x);
+            float keep = 1.0 - aFloater * max(uPrune, passed);
+            vColor = aColor;
+            vAlpha = keep * (aFloater > 0.5 ? 0.95 : 0.78);
+            vec4 mvPos = viewMatrix * wp;
+            gl_PointSize = max(0.0, aSize * keep * uPixelRatio * (3.9 / -mvPos.z));
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            vec2 d = gl_PointCoord - vec2(0.5);
+            float g = exp(-(d.x * d.x * 11.0 + d.y * d.y * 17.0));
+            if (g < 0.04 || vAlpha < 0.02) discard;
+            gl_FragColor = vec4(vColor, g * vAlpha);
+          }
+        `
+      });
+      splatPoints = new THREE.Points(geo, mat);
+      splatPoints.visible = false;
+      carRig.add(splatPoints);
+    }
+
+    /* 6. LOAD OFFICIAL THREE.JS FERRARI 458 ITALIA .GLB + REAL-TIME MIRROR CLONE */
+    function isTrademarkBadge(mesh) {
+      const n = (mesh.name || '').toLowerCase();
+      const mn = (mesh.material && mesh.material.name ? mesh.material.name : '').toLowerCase();
+      const keywords = [
+        'logo', 'badge', 'emblem', 'ferrari', 'cavallino', 'shield', 'scuderia',
+        'horse', 'crest', 'decal', 'plate', 'yellow', 'text', 'letter', 'sign',
+        'branding', 'mark', 'cap', 'script', '458', 'italia', 'pininfarina', 'gtb'
+      ];
+      if (keywords.some((k) => n.includes(k) || mn.includes(k))) return true;
+
+      // Catch any yellow shield / emblem material even if unnamed
+      if (mesh.material && mesh.material.color) {
+        const c = mesh.material.color;
+        if (c.r > 0.70 && c.g > 0.52 && c.b < 0.28 && !n.includes('brake') && !n.includes('caliper')) return true;
+      }
+
+      // Geometric spatial detection in car-space (after rotation.y = -PI/2, scale = 0.89):
+      // Catches unnamed chrome rear prancing-horse emblem, rear script, front nose badge & side fender shields!
+      if (mesh.geometry) {
+        mesh.geometry.computeBoundingBox();
+        const box = mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
+        const center = new THREE.Vector3();
+        const size = new THREE.Vector3();
+        box.getCenter(center);
+        box.getSize(size);
+        const maxDim = Math.max(size.x, size.y, size.z);
+
+        // 1) Rear tail centerline emblem / horse / script (avoids low exhausts y<0.42 & wide grille/bumper size.z>0.65)
+        if (center.x < -1.45 && Math.abs(center.z) < 0.42 && center.y > 0.42 && center.y < 1.18 && maxDim < 0.52) {
+          return true;
+        }
+        // 2) Front nose centerline emblem
+        if (center.x > 1.40 && Math.abs(center.z) < 0.30 && center.y > 0.35 && center.y < 0.88 && maxDim < 0.34) {
+          return true;
+        }
+        // 3) Side fender small shield badges
+        if (center.x > 0.35 && center.x < 1.35 && Math.abs(center.z) > 0.65 && center.y > 0.48 && center.y < 0.92 && maxDim < 0.24) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function setupFerrariScene(gltf) {
+      const baseCar = gltf.scene;
+      baseCar.rotation.y = -Math.PI / 2;
+      baseCar.scale.setScalar(0.89);
+      baseCar.updateMatrixWorld(true);
+
+      // 1) Hide dedicated badge/logo/yellow-shield meshes
+      // 2) Surgically excise front-nose, rear-tail & side-fender badge triangles merged into shared chrome/trim meshes!
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      function inBadgeZone(cx, cy, cz) {
+        // Rear center prancing-horse & script (above low exhausts y<0.42, inside taillights |z|<0.42)
+        if (cx < -1.68 && Math.abs(cz) < 0.40 && cy > 0.44 && cy < 0.98) return true;
+        // Front grille center horse (y=0.14..0.46) & nose crest (y=0.46..0.78)
+        if (cx > 1.58 && Math.abs(cz) < 0.20 && cy > 0.14 && cy < 0.78) return true;
+        // Side fender shield emblems
+        if (cx > 0.48 && cx < 1.38 && Math.abs(cz) > 0.70 && cy > 0.48 && cy < 0.88) return true;
+        return false;
+      }
+
+      baseCar.traverse((child) => {
+        if (!child.isMesh) return;
+        if (isTrademarkBadge(child)) {
+          child.visible = false;
+          return;
+        }
+        const n = (child.name || '').toLowerCase();
+        const mn = (child.material && child.material.name ? child.material.name : '').toLowerCase();
+        // NEVER cut body, glass, tires, wheels, brakes, OR dark honeycomb grille/carbon/black plastic!
+        const isProtected = (
+          n === 'body' || n === 'glass' ||
+          n.includes('wheel') || n.includes('tire') || n.includes('rim') || n.includes('brake') ||
+          n.includes('grille') || n.includes('carbon') || n.includes('plastic') || n.includes('black') || n.includes('interior') ||
+          mn.includes('grille') || mn.includes('carbon') || mn.includes('plastic') || mn.includes('black') || mn.includes('dark')
+        );
+        if (isProtected) return;
+
+        // Only excise triangles from bright metallic/chrome/silver emblem meshes (prevents punching holes in dark grilles!)
+        let isBrightEmblemMat = mn.includes('chrome') || mn.includes('silver') || mn.includes('metal') || mn.includes('white') || n.includes('chrome') || n.includes('metal') || n.includes('silver');
+        if (!isBrightEmblemMat && child.material && child.material.color) {
+          const c = child.material.color;
+          const lum = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+          if (lum > 0.32 || (child.material.metalness && child.material.metalness > 0.55 && lum > 0.18)) {
+            isBrightEmblemMat = true;
+          }
+        }
+        if (!isBrightEmblemMat) return;
+        if (!child.geometry || !child.geometry.attributes.position) return;
+
+        const geo = child.geometry.clone();
+        const pos = geo.attributes.position;
+        const idx = geo.index;
+        const mWorld = child.matrixWorld;
+        let removed = 0;
+
+        if (idx) {
+          const arr = idx.array;
+          const kept = [];
+          for (let i = 0; i < arr.length; i += 3) {
+            vA.fromBufferAttribute(pos, arr[i]).applyMatrix4(mWorld);
+            vB.fromBufferAttribute(pos, arr[i + 1]).applyMatrix4(mWorld);
+            vC.fromBufferAttribute(pos, arr[i + 2]).applyMatrix4(mWorld);
+            const cx = (vA.x + vB.x + vC.x) / 3;
+            const cy = (vA.y + vB.y + vC.y) / 3;
+            const cz = (vA.z + vB.z + vC.z) / 3;
+            if (inBadgeZone(cx, cy, cz)) {
+              removed++;
+            } else {
+              kept.push(arr[i], arr[i + 1], arr[i + 2]);
+            }
+          }
+          if (removed > 0) {
+            geo.setIndex(kept);
+            child.geometry = geo;
+          }
+        } else {
+          // Non-indexed mesh fallback: collapse badge triangles to degenerate zero-area
+          for (let i = 0; i < pos.count; i += 3) {
+            vA.fromBufferAttribute(pos, i).applyMatrix4(mWorld);
+            vB.fromBufferAttribute(pos, i + 1).applyMatrix4(mWorld);
+            vC.fromBufferAttribute(pos, i + 2).applyMatrix4(mWorld);
+            const cx = (vA.x + vB.x + vC.x) / 3;
+            const cy = (vA.y + vB.y + vC.y) / 3;
+            const cz = (vA.z + vB.z + vC.z) / 3;
+            if (inBadgeZone(cx, cy, cz)) {
+              pos.setXYZ(i + 1, pos.getX(i), pos.getY(i), pos.getZ(i));
+              pos.setXYZ(i + 2, pos.getX(i), pos.getY(i), pos.getZ(i));
+              removed++;
+            }
+          }
+          if (removed > 0) {
+            pos.needsUpdate = true;
+            child.geometry = geo;
+          }
+        }
+      });
+
+      const rawCar = baseCar.clone(true);
+
+      baseCar.traverse((child) => {
+        if (!child.isMesh || !child.visible) return;
+        const name = (child.name || '').toLowerCase();
+        const matName = (child.material && child.material.name ? child.material.name : '').toLowerCase();
+
+        if (name.includes('wheel_')) renderedWheels.push(child);
+
+        if (name === 'body' || matName.includes('body') || matName.includes('paint') || matName.includes('red')) {
+          child.material = rossoBodyMat;
+        } else if (name === 'glass' || matName.includes('glass') || name.includes('windshield') || name.includes('window')) {
+          child.material = glassMat;
+        } else if (name.includes('trim') || name.includes('carbon') || name.includes('grille') || name.includes('diffuser') || matName.includes('carbon')) {
+          child.material = carbonTrimMat;
+        } else if (name.includes('brake') || name.includes('caliper')) {
+          child.material = detailsMat;
+        } else if (name.includes('rim') || matName.includes('rim') || matName.includes('alloy')) {
+          child.material = forgedRimMat;
+        } else if (name.includes('exhaust') || name.includes('pipe') || name.includes('muffler')) {
+          child.material = heatBluedExhaustMat;
+        } else if (name.includes('tire') || name.includes('tyre') || matName.includes('tire') || matName.includes('rubber')) {
+          child.material = satinTireMat;
+        } else if (name.includes('chrome') || matName.includes('chrome') || matName.includes('metal')) {
+          child.material = chromeTrimMat;
+        } else if (name.includes('leather') || name.includes('seat') || name.includes('interior') || name.includes('steer') || matName.includes('leather')) {
+          child.material = leatherMat;
+        } else if (name.includes('taillight') || matName.includes('tail') || matName.includes('rear_light')) {
+          child.material = rubyTailMat;
+        } else if (child.material) {
+          const clonedMat = child.material.clone();
+          clonedMat.clippingPlanes = [clipPure];
+          clonedMat.clipShadows = true;
+          if (clonedMat.envMapIntensity !== undefined) clonedMat.envMapIntensity = 1.85;
+          child.material = attachLaserContourSeam(clonedMat);
+        }
+        renderedMeshes.push({ mesh: child, pbrMat: child.material });
+      });
+
+      // Unrendered Raw Blender Clay + Crisp Ice-Cyan Wireframe + Amber Defect clone
+      let meshIdx = 0;
+      const wireOverlays = [];
+      rawCar.traverse((child) => {
+        if (!child.isMesh || !child.visible) return;
+        meshIdx++;
+        const name = (child.name || '').toLowerCase();
+        if (name.includes('wheel_')) rawWheels.push(child);
+
+        const isDefectPart = (meshIdx % 7 === 0) || name.includes('trim') || name.includes('spoiler');
+        child.material = isDefectPart ? clayDefectMat : clayBaseMat;
+
+        const wireMesh = new THREE.Mesh(child.geometry, isDefectPart ? wireDefectMat : wireOverlayMat);
+        wireMesh.scale.setScalar(1.002);
+        wireOverlays.push({ parent: child, wire: wireMesh });
+      });
+      wireOverlays.forEach((o) => o.parent.add(o.wire));
+
+      // Complete DUAL-SIDED real-time mirror reflections underneath smoked-obsidian floor!
+      const mirrorCar = baseCar.clone(true);
+      mirrorCar.traverse((child) => {
+        if (child.isMesh && (child.name || '').toLowerCase().includes('wheel_')) {
+          mirrorWheels.push(child);
+        }
+      });
+      mirrorRig.add(mirrorCar);
+
+      const mirrorRawCar = rawCar.clone(true);
+      mirrorRawCar.traverse((child) => {
+        if (child.isMesh && (child.name || '').toLowerCase().includes('wheel_')) {
+          mirrorWheels.push(child);
+        }
+      });
+      mirrorRig.add(mirrorRawCar);
+
+      // Sample 3DGS vertices BEFORE parenting under carRig/stageGroup to prevent double world-offset!
+      buildFerrariSplatCloud(baseCar);
+      renderedCarHolder.add(baseCar);
+      rawCarHolder.add(rawCar);
+    }
+
+    const heroLoader = document.getElementById('heroLoader');
+    const heroLoaderFill = document.getElementById('heroLoaderFill');
+    const heroLoaderLabel = document.getElementById('heroLoaderLabel');
+    let carLoaded = false;
+    let carIntroT = 0.0;
+
+    function onCarReady(gltf) {
+      setupFerrariScene(gltf);
+      carLoaded = true;
+      if (heroLoaderFill) heroLoaderFill.style.width = '100%';
+      if (heroLoader) setTimeout(() => heroLoader.classList.add('is-done'), 180);
+    }
+
+    function onCarProgress(xhr) {
+      if (xhr && xhr.total && heroLoaderFill) {
+        const pct = Math.min(96, Math.round((xhr.loaded / xhr.total) * 100));
+        heroLoaderFill.style.width = pct + '%';
+        if (heroLoaderLabel) heroLoaderLabel.textContent = 'Streaming 3D Asset Gate · ' + pct + '%';
+      }
+    }
+
+    {
+      const dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/libs/draco/gltf/');
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.setDRACOLoader(dracoLoader);
+
+      const primaryUrl = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r183/examples/models/gltf/ferrari.glb';
+      const fallbackUrl = 'https://threejs.org/examples/models/gltf/ferrari.glb';
+      gltfLoader.load(primaryUrl, onCarReady, onCarProgress, () => {
+        gltfLoader.load(fallbackUrl, onCarReady, onCarProgress, () => {
+          if (heroLoader) heroLoader.classList.add('is-done');
+        });
+      });
+    }
+
+    /* Detached Crimson AI-3D Micro-Fragments trailing ONLY behind the Gate! */
+    const debrisGroup = new THREE.Group();
+    const debrisMat = new THREE.MeshStandardMaterial({
+      color: 0x7fd4ff,
+      emissive: 0x26658c,
+      emissiveIntensity: 0.9,
+      metalness: 0.45,
+      roughness: 0.3
+    });
+    const debrisGeo = new THREE.TetrahedronGeometry(0.048, 0);
+    const debrisList = [];
+    for (let i = 0; i < 28; i++) {
+      const m = new THREE.Mesh(debrisGeo, debrisMat);
+      const ang = (i / 28) * Math.PI * 2;
+      const lx = -2.1 + (i % 10) * 0.36;
+      const ly = 0.25 + (i % 5) * 0.24;
+      const lz = Math.sin(ang) * (1.02 + (i % 3) * 0.18);
+      debrisGroup.add(m);
+      debrisList.push({ mesh: m, ang: ang, lx: lx, ly: ly, lz: lz, spd: 0.55 + (i % 5) * 0.14 });
+    }
+    carRig.add(debrisGroup);
+
+    /* 7. MONUMENTAL VERTICAL BRASS LASER GATE ARCH + FLOOR LASER PROJECTION */
+    const gateGroup = new THREE.Group();
+    gateGroup.position.y = floorY;
+    stageGroup.add(gateGroup);
+
+    const portalBrassMat = new THREE.MeshStandardMaterial({
+      color: 0xe6c178,
+      metalness: 0.97,
+      roughness: 0.14,
+      envMapIntensity: 2.1
+    });
+    const portalDarkMat = new THREE.MeshStandardMaterial({
+      color: 0x121217,
+      metalness: 0.90,
+      roughness: 0.24,
+      envMapIntensity: 1.5
+    });
+
+    const archW = 2.96;
+    const archH = 2.02;
+    // Sculpted Chamfered Architectural Stanchions (Octagonal Tapered Pillars + Angled Shoulders!)
+    [-archW / 2, archW / 2].forEach((zPos) => {
+      const sgn = zPos > 0 ? 1 : -1;
+      const stanchion = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.115, archH - 0.12, 8), portalDarkMat);
+      stanchion.position.set(0, (archH - 0.12) / 2 + 0.06, zPos);
+      gateGroup.add(stanchion);
+
+      // Chamfered architectural plinth foot with brass collar
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.07, 8), portalDarkMat);
+      plinth.position.set(0, 0.035, zPos);
+      gateGroup.add(plinth);
+      const footCollar = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.014, 12, 24), portalBrassMat);
+      footCollar.rotation.x = Math.PI / 2;
+      footCollar.position.set(0, 0.072, zPos);
+      gateGroup.add(footCollar);
+
+      // Swept 45-degree cantilevered upper shoulder gusset
+      const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.078, 0.42, 8), portalDarkMat);
+      shoulder.position.set(0, archH - 0.12, zPos - sgn * 0.14);
+      shoulder.rotation.x = sgn * 0.72;
+      gateGroup.add(shoulder);
+
+      // Recessed burnished brass optical guide rail + Vernier calibration ticks
+      const brassGuide = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, archH - 0.18, 12), portalBrassMat);
+      brassGuide.position.set(0, archH / 2, zPos - sgn * 0.09);
+      gateGroup.add(brassGuide);
+
+      for (let t = 1; t <= 12; t++) {
+        const major = t % 4 === 0;
+        const tick = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.010, major ? 0.055 : 0.028), portalBrassMat);
+        tick.position.set(0, t * 0.145, zPos - sgn * 0.12);
+        gateGroup.add(tick);
+      }
+    });
+
+    // Sleek Aerodynamic Tapered Overhead Laser Bridge + Twin Optical Emitter Pods
+    const topBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, archW - 0.14, 8), portalDarkMat);
+    topBridge.rotation.x = Math.PI / 2;
+    topBridge.position.set(0, archH + 0.02, 0);
+    gateGroup.add(topBridge);
+
+    [-0.75, 0.75].forEach((ez) => {
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.065, 0.16, 16), portalDarkMat);
+      pod.position.set(0, archH - 0.01, ez);
+      gateGroup.add(pod);
+      const podRing = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.012, 12, 24), portalBrassMat);
+      podRing.rotation.x = Math.PI / 2;
+      podRing.position.set(0, archH - 0.08, ez);
+      gateGroup.add(podRing);
+    });
+
+    const topBrass = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, archW - 0.24, 12), portalBrassMat);
+    topBrass.rotation.x = Math.PI / 2;
+    topBrass.position.set(0, archH - 0.055, 0);
+    gateGroup.add(topBrass);
+
+    const apexMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.0, 1.3), toneMapped: false });
+    const laserBar = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.024, archW - 0.14), apexMat);
+    laserBar.position.set(0, archH - 0.072, 0);
+    gateGroup.add(laserBar);
+
+    // Crisp HDR glowing laser line projected directly onto the obsidian showroom floor!
+    const floorLaserLine = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.055, archW - 0.12),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.75, 1.45, 0.92), toneMapped: false, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending, depthWrite: false })
+    );
+    floorLaserLine.rotation.x = -Math.PI / 2;
+    floorLaserLine.position.y = 0.008;
+    gateGroup.add(floorLaserLine);
+
+    const curtainUniforms = {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(0xf4d498) }
+    };
+    const curtainMat = new THREE.ShaderMaterial({
+      uniforms: curtainUniforms,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor;
+        varying vec2 vUv;
+        void main() {
+          float edgeX = smoothstep(0.0, 0.07, vUv.x) * smoothstep(1.0, 0.93, vUv.x);
+          float edgeY = smoothstep(0.0, 0.07, vUv.y) * smoothstep(1.0, 0.93, vUv.y);
+          float border = 1.0 - edgeX * edgeY;
+          float scan = 0.5 + 0.5 * sin(vUv.y * 48.0 - uTime * 5.0);
+          float alpha = border * 0.22 + scan * 0.025 + 0.008;
+          gl_FragColor = vec4(uColor, alpha);
+        }
+      `
+    });
+    const laserCurtain = new THREE.Mesh(new THREE.PlaneGeometry(archW - 0.16, archH - 0.06), curtainMat);
+    laserCurtain.rotation.y = Math.PI / 2;
+    laserCurtain.position.y = archH / 2;
+    gateGroup.add(laserCurtain);
+
+    // Crystal-clear single optical laser membrane (zero hazy lightbox fog!)
+
+    /* 8. 650 PHYSICAL FLOOR-BOUNCING HDR MOLTEN GOLD SPARKS AT INTERSECTION */
+    const sparkCount = 650;
+    const spSeed = new Float32Array(sparkCount * 3);
+    const spPos = new Float32Array(sparkCount * 3);
+    for (let i = 0; i < sparkCount; i++) {
+      spSeed[i * 3]     = (Math.random() - 0.5) * 1.98; // Z spread
+      spSeed[i * 3 + 1] = Math.random();                // phase
+      spSeed[i * 3 + 2] = 0.22 + Math.random() * 0.98;  // spawn height Y
+    }
+    const sparkGeo = new THREE.BufferGeometry();
+    sparkGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+    sparkGeo.setAttribute('aSeed', new THREE.BufferAttribute(spSeed, 3));
+
+    const sparkUniforms = {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(2.2, 1.85, 1.15) },
+      uIntensity: { value: 1.0 },
+      uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
+    };
+    const sparkMat = new THREE.ShaderMaterial({
+      uniforms: sparkUniforms,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        attribute vec3 aSeed;
+        uniform float uTime;
+        uniform float uIntensity;
+        uniform float uPixelRatio;
+        varying float vLife;
+        void main() {
+          float life = fract(aSeed.y + uTime * (0.48 + aSeed.z * 0.34));
+          vLife = life;
+          // Parabolic fall with physical floor bounce at local y = 0.02!
+          float yRaw = aSeed.z + life * 0.42 - life * life * 1.65;
+          float yPos = yRaw < 0.02 ? (0.02 + abs(yRaw - 0.02) * 0.42) : yRaw;
+          vec3 p = vec3(
+            life * (0.58 + aSeed.z * 0.45),
+            yPos,
+            aSeed.x * (1.0 + life * 0.24)
+          );
+          vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+          float fade = sin(life * 3.14159);
+          gl_PointSize = max(0.0, (2.8 + 6.4 * fade) * uIntensity * uPixelRatio * (3.6 / -mvPos.z));
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        varying float vLife;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          float glow = exp(-d * d * 24.0);
+          float alpha = glow * sin(vLife * 3.14159) * 0.95;
+          if (alpha < 0.03) discard;
+          vec3 col = mix(vec3(2.8, 2.6, 2.2), uColor, vLife);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+    const gateSparks = new THREE.Points(sparkGeo, sparkMat);
+    gateGroup.add(gateSparks);
+
+    /* 9. STATIC SMOKED OBSIDIAN GLASS FLOOR + INDEPENDENT SCROLLING METROLOGY TRACK (ZERO RADIAL SEAM!) */
+    const floorC = document.createElement('canvas');
+    floorC.width = 512; floorC.height = 512;
+    const fctx = floorC.getContext('2d');
+    const bgGrad = fctx.createRadialGradient(256, 256, 20, 256, 256, 250);
+    bgGrad.addColorStop(0, 'rgba(13, 12, 16, 0.64)');
+    bgGrad.addColorStop(0.58, 'rgba(9, 9, 12, 0.87)');
+    bgGrad.addColorStop(1, 'rgba(7, 7, 9, 0.99)');
+    fctx.fillStyle = bgGrad;
+    fctx.fillRect(0, 0, 512, 512);
+    // Subtle honed dark-basalt micro-stone grain so the floor reads as real architectural stone, not flat glass
+    for (let i = 0; i < 6000; i++) {
+      const gx = Math.random() * 512;
+      const gy = Math.random() * 512;
+      const a = 0.015 + Math.random() * 0.03;
+      fctx.fillStyle = `rgba(195, 210, 230, ${a})`;
+      fctx.fillRect(gx, gy, 1.4, 1.4);
+    }
+    const obsidianFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(16.5, 9.0),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(floorC), transparent: true, depthWrite: false })
+    );
+    obsidianFloor.rotation.x = -Math.PI / 2;
+    obsidianFloor.position.y = floorY;
+    stageGroup.add(obsidianFloor);
+
+    // Independent seamlessly-tiling brass metrology conveyor ticks (scrolls cleanly with zero dark seam!)
+    const trackC = document.createElement('canvas');
+    trackC.width = 256; trackC.height = 512;
+    const trk = trackC.getContext('2d');
+    trk.clearRect(0, 0, 256, 512);
+    trk.strokeStyle = 'rgba(205, 174, 118, 0.24)';
+    trk.lineWidth = 2;
+    trk.beginPath();
+    trk.moveTo(0, 154); trk.lineTo(256, 154);
+    trk.moveTo(0, 358); trk.lineTo(256, 358);
+    trk.stroke();
+    trk.strokeStyle = 'rgba(205, 174, 118, 0.14)';
+    trk.lineWidth = 1.5;
+    for (let x = 0; x < 256; x += 32) {
+      const major = (x % 128 === 0);
+      trk.beginPath();
+      trk.moveTo(x, 154); trk.lineTo(x, major ? 182 : 168);
+      trk.moveTo(x, 358); trk.lineTo(x, major ? 330 : 344);
+      trk.stroke();
+    }
+    const trackTex = new THREE.CanvasTexture(trackC);
+    trackTex.wrapS = THREE.RepeatWrapping;
+    trackTex.wrapT = THREE.ClampToEdgeWrapping;
+    trackTex.repeat.set(6, 1);
+    const trackPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(11.6, 5.2),
+      new THREE.MeshBasicMaterial({ map: trackTex, transparent: true, depthWrite: false })
+    );
+    trackPlane.rotation.x = -Math.PI / 2;
+    trackPlane.position.y = floorY + 0.004;
+    stageGroup.add(trackPlane);
+
+    /* 9B. TADAO ANDO-GRADE DARK ARCHITECTURAL LIMESTONE CYCLORAMA & VISIBLE SKYLIGHT */
+    // Procedural matte architectural board-formed dark limestone / concrete texture (cool slate #1a1e26)
+    const wallC = document.createElement('canvas');
+    wallC.width = 1024; wallC.height = 512;
+    const wctx = wallC.getContext('2d');
+    const wg = wctx.createLinearGradient(0, 0, 0, 512);
+    wg.addColorStop(0, '#0d0f14');
+    wg.addColorStop(0.42, '#1a1e27');
+    wg.addColorStop(0.84, '#13161d');
+    wg.addColorStop(1, '#0b0c10');
+    wctx.fillStyle = wg;
+    wctx.fillRect(0, 0, 1024, 512);
+    // Subtle architectural concrete micro-texture & vertical shadow-gap expansion joints
+    for (let i = 0; i < 4800; i++) {
+      const rx = Math.random() * 1024;
+      const ry = Math.random() * 512;
+      const a = 0.015 + Math.random() * 0.025;
+      wctx.fillStyle = `rgba(210, 224, 242, ${a})`;
+      wctx.fillRect(rx, ry, 2, 1.5);
+    }
+    wctx.strokeStyle = 'rgba(5, 6, 9, 0.55)';
+    wctx.lineWidth = 2;
+    for (let x = 0; x <= 1024; x += 128) {
+      wctx.beginPath(); wctx.moveTo(x, 0); wctx.lineTo(x, 512); wctx.stroke();
+    }
+    wctx.strokeStyle = 'rgba(210, 224, 245, 0.06)';
+    wctx.lineWidth = 1;
+    for (let y = 128; y < 512; y += 128) {
+      wctx.beginPath(); wctx.moveTo(0, y); wctx.lineTo(1024, y); wctx.stroke();
+    }
+    const wallTex = new THREE.CanvasTexture(wallC);
+    wallTex.wrapS = THREE.RepeatWrapping;
+    wallTex.repeat.set(2, 1);
+
+    // Seamless curved studio cyclorama wall embracing the rear of the showroom (cool slate complements Soul Red!)
+    const cycGeo = new THREE.CylinderGeometry(11.8, 11.8, 7.6, 72, 1, true, Math.PI * 0.62, Math.PI * 0.76);
+    const cycMat = new THREE.MeshStandardMaterial({
+      map: wallTex,
+      roughness: 0.92,
+      metalness: 0.06,
+      side: THREE.BackSide,
+      envMapIntensity: 0.35
+    });
+    const cycloramaWall = new THREE.Mesh(cycGeo, cycMat);
+    cycloramaWall.position.set(0, floorY + 3.7, 0.5);
+    stageGroup.add(cycloramaWall);
+
+    // 6 Monolithic Minimalist Architectural Slate Columns along the back arc for museum scale & depth
+    const colMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0x161920),
+      roughness: 0.85,
+      metalness: 0.14,
+      envMapIntensity: 0.45
+    });
+    const colTrimMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0x8e7954),
+      roughness: 0.42,
+      metalness: 0.82
+    });
+    for (let i = 0; i < 6; i++) {
+      const ang = Math.PI * (0.72 + (i / 5) * 0.56);
+      const rad = 9.4;
+      const cx = Math.sin(ang) * rad;
+      const cz = Math.cos(ang) * rad + 0.4;
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.42, 7.2, 0.62), colMat);
+      col.position.set(cx, floorY + 3.6, cz);
+      col.lookAt(0, floorY + 3.6, 0);
+      stageGroup.add(col);
+
+      // Hairline warm architectural bronze reveal strip on inner column edge
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(0.015, 7.2, 0.02), colTrimMat);
+      strip.position.set(cx * 0.965, floorY + 3.6, cz * 0.965);
+      strip.lookAt(0, floorY + 3.6, 0);
+      stageGroup.add(strip);
+    }
+
+    // Visible 3D Suspended Architectural Overhead Skylight Softbox (Source of the silky hood reflection!)
+    const skylightGroup = new THREE.Group();
+    skylightGroup.position.set(0, floorY + 3.85, 0);
+    const skyFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(7.2, 0.09, 3.1),
+      new THREE.MeshStandardMaterial({ color: 0x111318, metalness: 0.78, roughness: 0.35 })
+    );
+    skylightGroup.add(skyFrame);
+
+    const skyMembrane = new THREE.Mesh(
+      new THREE.PlaneGeometry(6.8, 2.75),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(1.22, 1.18, 1.12),
+        alphaMap: softMaskTex,
+        transparent: true,
+        opacity: 0.92,
+        toneMapped: false
+      })
+    );
+    skyMembrane.rotation.x = Math.PI / 2;
+    skyMembrane.position.y = -0.05;
+    skylightGroup.add(skyMembrane);
+
+    // Subtle dark architectural louver baffles across the overhead skylight
+    const baffleMat = new THREE.MeshStandardMaterial({ color: 0x0e1015, roughness: 0.6, metalness: 0.4 });
+    for (let b = -3; b <= 3; b++) {
+      const baf = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.08, 2.85), baffleMat);
+      baf.position.set(b * 0.95, -0.04, 0);
+      skylightGroup.add(baf);
+    }
+    stageGroup.add(skylightGroup);
+
+    /* 10. Full 360° Smooth Inertial 3D Camera Orbit + Zoom Buttons */
+    let camYaw = 0.60;
+    let camPitch = 0.19;
+    let camDist = 6.35;
+    let targetYaw = 0.60;
+    let targetPitch = 0.19;
+    let targetDist = 6.35;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    viewportPane.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, input, a')) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    let hoverPX = 0;
+    let hoverPY = 0;
+    let smoothHoverX = 0;
+    let smoothHoverY = 0;
+
+    window.addEventListener('pointermove', (e) => {
+      const r = viewportPane.getBoundingClientRect();
+      hoverPX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2.0;
+      hoverPY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2.0;
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      targetYaw += dx * 0.006;
+      targetPitch = Math.max(0.05, Math.min(0.72, targetPitch + dy * 0.0045));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const camResetBtn = document.getElementById('camResetBtn');
+    if (zoomInBtn) zoomInBtn.addEventListener('click', () => { targetDist = Math.max(3.8, targetDist - 0.85); });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => { targetDist = Math.min(8.4, targetDist + 0.85); });
+    let isLaserPaused = false;
+    let pausedTimeOffset = 0;
+    let lastTickElapsed = 0;
+
+    function resetHeroCamera() {
+      const mobile = viewportPane.clientWidth < 760;
+      targetYaw = 0.60;
+      targetPitch = 0.19;
+      targetDist = mobile ? 7.65 : 6.35;
+    }
+
+    if (camResetBtn) camResetBtn.addEventListener('click', () => { resetHeroCamera(); showToast('Camera view reset'); });
+    viewportPane.addEventListener('dblclick', (e) => {
+      if (e.target.closest('button, input, a')) return;
+      resetHeroCamera();
+      showToast('Camera view reset');
+    });
+
+    // Keyboard shortcuts: 1-4 switch Hero modes, Space pauses/resumes Laser Gate sweep!
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
+      if (e.code === 'Space' && isHeroVisible) {
+        e.preventDefault();
+        isLaserPaused = !isLaserPaused;
+        showToast(isLaserPaused ? 'Laser Gate paused (press Space to resume)' : 'Laser Gate resumed');
+      } else if (e.key === '1') {
+        tabButtons[0] && tabButtons[0].click();
+      } else if (e.key === '2') {
+        tabButtons[1] && tabButtons[1].click();
+      } else if (e.key === '3') {
+        tabButtons[2] && tabButtons[2].click();
+      } else if (e.key === '4') {
+        tabButtons[3] && tabButtons[3].click();
+      }
+    });
+    const hudToggleBtn = document.getElementById('hudToggleBtn');
+    const inspectorPane = document.getElementById('inspectorPane');
+    if (hudToggleBtn && inspectorPane) {
+      hudToggleBtn.addEventListener('click', () => {
+        const collapsed = inspectorPane.classList.toggle('is-collapsed');
+        hudToggleBtn.classList.toggle('is-active', !collapsed);
+        hudToggleBtn.textContent = collapsed ? (scoreNum.textContent + ' ' + statusChip.textContent + ' · Inspector ▸') : 'Hide Inspector ✕';
+      });
+    }
+
+    // Rule-Card -> 3D Camera Focus Choreography!
+    focusCameraHandler = function (focusKey) {
+      const presets = {
+        scale: { yaw: 0.78, pitch: 0.13, dist: 5.05 }, // Low front-axle / wheel-arch inspection
+        faces: { yaw: 0.14, pitch: 0.16, dist: 4.65 }, // Close side-profile door & haunch seam
+        uv:    { yaw: 0.44, pitch: 0.48, dist: 5.35 }, // Elevated roof / hood UV flow overview
+        name:  { yaw: 0.60, pitch: 0.19, dist: 6.05 }  // Full showroom master frame
+      };
+      const p = presets[focusKey] || presets.name;
+      targetYaw = p.yaw;
+      targetPitch = p.pitch;
+      targetDist = p.dist;
+    };
+
+    // Cinematic Mode-Switch Camera Choreography!
+    modeCameraHandler = function (modeKey) {
+      const modeViews = {
+        scan:   { yaw: 0.60, pitch: 0.19, dist: 6.35 },
+        repair: { yaw: 0.46, pitch: 0.11, dist: 5.75 }, // Dramatic low-angle sweep
+        diff:   { yaw: 0.05, pitch: 0.14, dist: 6.15 }, // Clean architectural side elevation
+        splat:  { yaw: 0.70, pitch: 0.27, dist: 6.15 }  // Sculptural 3/4 volumetric cloud angle
+      };
+      const v = modeViews[modeKey];
+      if (v) {
+        targetYaw = v.yaw;
+        targetPitch = v.pitch;
+        targetDist = v.dist;
+      }
+    };
+
+    resizeCanvas = function () {
+      const rect = viewportPane.getBoundingClientRect();
+      const w = Math.max(320, rect.width);
+      const h = Math.max(460, rect.height);
+      const maxDpr = w < 760 ? 1.5 : 2.0;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+      renderer.setSize(w, h, false);
+      composer.setSize(w, h);
+      bloomPass.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      stageGroup.position.x = w > 1080 ? 0.54 : 0.0;
+      stageGroup.position.y = w > 1080 ? 0.04 : 0.12;
+      seamUniforms.uFloorY.value = floorY + stageGroup.position.y;
+      if (w < 760 && targetDist < 7.2) targetDist = 7.65;
+    };
+    resizeCanvas();
+
+    /* 11. 60FPS ULTRA-DETAILED FERRARI 458 PURIFICATION GATE LOOP */
+    const clock = new THREE.Clock();
+    const tmpWorld = new THREE.Vector3();
+    const nPosX = new THREE.Vector3(1, 0, 0);
+    const nNegX = new THREE.Vector3(-1, 0, 0);
+    let appliedShade = 'shaded';
+    let isHeroVisible = true;
+    let isTabVisible = !document.hidden;
+    let rafId = null;
+
+    if ('IntersectionObserver' in window) {
+      const visObs = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0] ? entries[0].isIntersecting : true;
+        if (isHeroVisible && isTabVisible && !rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        }
+      }, { threshold: 0.05 });
+      visObs.observe(viewportPane);
+    }
+    document.addEventListener('visibilitychange', () => {
+      isTabVisible = !document.hidden;
+      if (isHeroVisible && isTabVisible && !rafId) {
+        clock.getDelta();
+        rafId = requestAnimationFrame(animate);
+      }
+    });
+
+    function animate() {
+      if (!isHeroVisible || !isTabVisible) {
+        rafId = null;
+        return;
+      }
+      const elapsed = clock.getElapsedTime();
+      curtainUniforms.uTime.value = elapsed;
+      sparkUniforms.uTime.value = elapsed;
+
+      if (appliedShade !== activeShade && renderedMeshes.length) {
+        appliedShade = activeShade;
+        renderedMeshes.forEach((item) => {
+          item.mesh.material = (activeShade === 'normals') ? normalsDiagMat : item.pbrMat;
+        });
+      }
+
+      const targetR = (activeMode === 'repair' && isRepaired) ? 1.0 : 0.0;
+      repairSweepValue += (targetR - repairSweepValue) * 0.045;
+
+      const targetPrune = isSplatPruned ? 1.0 : 0.0;
+      splatUniforms.uPrune.value += (targetPrune - splatUniforms.uPrune.value) * 0.08;
+
+      let gateLocalX = 0.0;
+      let carLocalX = 0.0;
+
+      // Silky entrance glide when GLB finishes loading (zero pop-in!)
+      if (carLoaded && carIntroT < 1.0) {
+        carIntroT = Math.min(1.0, carIntroT + 0.028);
+      }
+      const introEase = 1.0 - Math.pow(1.0 - carIntroT, 3);
+      const introOffset = (1.0 - introEase) * -1.45;
+
+      if (isLaserPaused) {
+        pausedTimeOffset += Math.max(0, elapsed - lastTickElapsed);
+      }
+      lastTickElapsed = elapsed;
+      const simTime = elapsed - pausedTimeOffset;
+
+      if (activeMode === 'scan' || activeMode === 'splat') {
+        // Golden-ratio unobstructed center showcase: car cruises smoothly on rolling metrology conveyor
+        // while the Brass Laser Gate sweeps gracefully across it — press Space to freeze & inspect!
+        carLocalX = introOffset;
+        gateLocalX = Math.sin(simTime * 0.44 + 0.15) * 1.65;
+        trackTex.offset.x = -(simTime * 0.22) % 1;
+      } else if (activeMode === 'repair') {
+        carLocalX = introOffset;
+        gateLocalX = 2.28 - repairSweepValue * 4.56;
+      } else if (activeMode === 'diff') {
+        carLocalX = introOffset;
+        gateLocalX = (diffRatio - 0.5) * 4.2;
+      }
+
+      // Smooth physical wheel rolling synced with conveyor track!
+      const wheelDelta = (!isLaserPaused && (activeMode === 'scan' || activeMode === 'splat')) ? 0.022 : 0.0;
+      renderedWheels.forEach((w) => { w.rotation.x -= wheelDelta; });
+      rawWheels.forEach((w) => { w.rotation.x -= wheelDelta; });
+      mirrorWheels.forEach((w) => { w.rotation.x -= wheelDelta; });
+
+      gateGroup.position.x = gateLocalX;
+      carRig.position.x = carLocalX;
+      mirrorRig.position.x = carLocalX;
+
+      gateGroup.getWorldPosition(tmpWorld);
+      const gx = tmpWorld.x;
+      portalLight.position.x = gx;
+      splatUniforms.uGateX.value = gx;
+      seamUniforms.uGateX.value = gx;
+      seamUniforms.uSeamOn.value = (activeShade === 'wire') ? 0.0 : 1.0;
+
+      if (activeShade === 'wire') {
+        clipPure.set(nPosX, -99);
+        clipRaw.set(nNegX, 99);
+      } else if (activeMode === 'diff') {
+        clipPure.set(nNegX, gx);
+        clipRaw.set(nPosX, -gx);
+      } else {
+        clipPure.set(nPosX, -gx);
+        clipRaw.set(nNegX, gx);
+      }
+
+      clayDefectMat.emissiveIntensity = 0.45 + 0.35 * Math.sin(elapsed * 4.2);
+
+      const intersectFactor = Math.max(0.14, 1.0 - Math.min(1.0, Math.abs(carLocalX - gateLocalX) / 2.25));
+      sparkUniforms.uIntensity.value = (activeMode === 'splat') ? 0.35 : intersectFactor;
+
+      if (activeMode === 'repair' && isRepaired) {
+        curtainUniforms.uColor.value.setRGB(0.45, 1.55, 1.05);
+        sparkUniforms.uColor.value.setRGB(0.65, 2.3, 1.55);
+        seamUniforms.uBeamCol.value.setRGB(0.55, 1.85, 1.25);
+        apexMat.color.setRGB(0.65, 2.35, 1.55);
+        floorLaserLine.material.color.setRGB(0.55, 2.1, 1.35);
+        portalLight.color.setHex(0x50c28e);
+      } else if (activeMode === 'diff') {
+        curtainUniforms.uColor.value.setRGB(1.65, 0.55, 0.45);
+        sparkUniforms.uColor.value.setRGB(2.4, 0.85, 0.72);
+        seamUniforms.uBeamCol.value.setRGB(1.9, 0.62, 0.52);
+        apexMat.color.setRGB(2.45, 0.82, 0.68);
+        floorLaserLine.material.color.setRGB(2.1, 0.72, 0.60);
+        portalLight.color.setHex(0xe56256);
+      } else {
+        curtainUniforms.uColor.value.setRGB(1.45, 1.20, 0.75);
+        sparkUniforms.uColor.value.setRGB(2.35, 1.92, 1.18);
+        seamUniforms.uBeamCol.value.setRGB(1.95, 1.62, 1.02);
+        apexMat.color.setRGB(2.45, 2.02, 1.28);
+        floorLaserLine.material.color.setRGB(2.15, 1.78, 1.12);
+        portalLight.color.setHex(0xf2cf8a);
+      }
+
+      const isSplat = (activeMode === 'splat');
+      renderedCarHolder.visible = !isSplat;
+      rawCarHolder.visible = !isSplat;
+      mirrorRig.visible = !isSplat && (activeShade !== 'wire');
+      headlightGroup.visible = !isSplat && (activeShade === 'shaded');
+      aoShadow.visible = !isSplat;
+      tireContacts.visible = !isSplat;
+      if (splatPoints) splatPoints.visible = isSplat;
+
+      if (!isSplat) {
+        debrisList.forEach((d, i) => {
+          const a = d.ang + elapsed * d.spd;
+          d.mesh.position.set(d.lx, d.ly + Math.sin(a) * 0.14, d.lz + Math.cos(a) * 0.12);
+          d.mesh.rotation.x += 0.022;
+          d.mesh.rotation.y += 0.017;
+          const worldFragX = stageGroup.position.x + carLocalX + d.lx;
+          const isRaw = (activeMode === 'diff') ? (worldFragX > gx) : (worldFragX < gx);
+          const distFade = Math.max(0, Math.min(1, Math.abs(worldFragX - gx) * 2.2));
+          d.mesh.visible = isRaw && distFade > 0.05;
+          d.mesh.scale.setScalar((0.55 + (i % 3) * 0.28) * distFade);
+        });
+      }
+
+      camYaw += (targetYaw - camYaw) * 0.055;
+      camPitch += (targetPitch - camPitch) * 0.055;
+      camDist += (targetDist - camDist) * 0.075;
+      smoothHoverX += (hoverPX - smoothHoverX) * 0.04;
+      smoothHoverY += (hoverPY - smoothHoverY) * 0.04;
+      const pYaw = dragging ? 0 : (Math.sin(elapsed * 0.20) * 0.045 + smoothHoverX * 0.042);
+      const pPitch = dragging ? 0 : (-smoothHoverY * 0.022);
+      const finalPitch = Math.max(0.05, Math.min(0.72, camPitch + pPitch));
+
+      camera.position.x = Math.sin(camYaw + pYaw) * Math.cos(finalPitch) * camDist + 0.12;
+      camera.position.y = Math.sin(finalPitch) * camDist + 0.14;
+      camera.position.z = Math.cos(camYaw + pYaw) * Math.cos(finalPitch) * camDist;
+      camera.lookAt(stageGroup.position.x, -0.22, 0);
+
+      // Project 2 Swiss-Metrology 3D Spatial Callout Pins & flip FAIL -> PASS live as Laser Gate crosses!
+      const pinRearEl = document.getElementById('pinRear');
+      const pinFrontEl = document.getElementById('pinFront');
+      if (pinRearEl && pinFrontEl) {
+        const showPins = carLoaded && !isSplat && activeShade === 'shaded';
+        const vpW = viewportPane.clientWidth;
+        const vpH = viewportPane.clientHeight;
+        const anchors = [
+          { el: pinRearEl,  lx: -1.15, ly: 0.96, lz: 0.25, rawTxt: 'scale [-1, 1, 1] · FAIL', passTxt: '✓ scale [1, 1, 1] · PASS' },
+          { el: pinFrontEl, lx:  1.10, ly: 0.78, lz: 0.25, rawTxt: 'normals · INVERTED',      passTxt: '✓ PBR · CERTIFIED' }
+        ];
+        anchors.forEach((a) => {
+          if (!showPins) { a.el.classList.remove('is-visible'); return; }
+          tmpWorld.set(stageGroup.position.x + carLocalX + a.lx, floorY + a.ly, a.lz);
+          const isPassed = (activeMode === 'diff') ? (tmpWorld.x < gx) : (tmpWorld.x >= gx);
+          a.el.classList.toggle('is-pass', isPassed);
+          const pill = a.el.firstElementChild;
+          if (pill) pill.textContent = isPassed ? a.passTxt : a.rawTxt;
+          tmpWorld.project(camera);
+          const sx = (tmpWorld.x * 0.5 + 0.5) * vpW;
+          const sy = (-tmpWorld.y * 0.5 + 0.5) * vpH;
+          const inView = tmpWorld.z < 1 && sx > 180 && sx < vpW - 90 && sy > 90 && sy < vpH - 110;
+          a.el.classList.toggle('is-visible', inView);
+          if (inView) a.el.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) translate(-50%, -100%)`;
+        });
+      }
+
+      composer.render();
+      rafId = requestAnimationFrame(animate);
+    }
+    rafId = requestAnimationFrame(animate);
+  })();
+
+  /* =================================================================
+     INTERACTIVE 14 PROFILES EXPLORER
+     ================================================================= */
+  const profilesGrid = document.getElementById('profilesGrid');
+  const profileFilterPills = Array.from(document.querySelectorAll('#profileFilterPills .filter-pill'));
+  const profileSearch = document.getElementById('profileSearch');
+  let profileFilter = 'all';
+
+  function renderProfiles() {
+    const q = profileSearch.value.trim().toLowerCase();
+    const list = PROFILES.filter((p) => {
+      const catOk = profileFilter === 'all' || p.cat === profileFilter;
+      const qOk = !q || p.slug.includes(q) || p.title.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    if (!list.length) {
+      profilesGrid.innerHTML = '<div class="profile-item" style="grid-column:1/-1;color:var(--ink-muted);">No matching profiles. Try "unreal", "3dgs", or "ai".</div>';
+      return;
+    }
+
+    profilesGrid.innerHTML = list.map((p) => `
+      <article class="profile-item">
+        <div>
+          <div class="profile-item-head">
+            <span class="profile-slug">${p.slug}</span>
+            <span class="tag">${p.tag}</span>
+          </div>
+          <p class="profile-name">${p.title}</p>
+        </div>
+        <button class="profile-cmd-btn" type="button" data-copy-profile="${p.slug}">Copy scan command →</button>
+      </article>
+    `).join('');
+  }
+
+  profileFilterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      profileFilter = pill.dataset.filter;
+      profileFilterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+      renderProfiles();
+    });
+  });
+  profileSearch.addEventListener('input', renderProfiles);
+
+  profilesGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy-profile]');
+    if (!btn) return;
+    const slug = btn.dataset.copyProfile;
+    copyText(`blendgate scan ./asset.glb --profile ${slug}`, `Copied command for ${slug}`);
+  });
+
+  /* =================================================================
+     QUICKSTART / CI CONSOLE TABS
+     ================================================================= */
+  const consoleTabs = Array.from(document.querySelectorAll('.console-tab'));
+  const codePanels = Array.from(document.querySelectorAll('.code-panel'));
+  consoleTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.code;
+      consoleTabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      codePanels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === key));
+    });
+  });
+
+  document.getElementById('copyCodeBtn').addEventListener('click', () => {
+    const active = document.querySelector('.code-panel.is-active code');
+    if (active) copyText(active.textContent.trim(), 'Copied integration snippet');
+  });
+
+  /* =================================================================
+     LIGHTBOX FOR WORKBENCH SCREENSHOTS
+     ================================================================= */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  document.querySelectorAll('.shot-frame').forEach((fig) => {
+    fig.addEventListener('click', () => {
+      const img = fig.querySelector('img');
+      if (!img) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = fig.dataset.lightboxCaption || img.alt;
+      lightbox.classList.add('is-open');
+    });
+  });
+
+  function closeLightbox() { lightbox.classList.remove('is-open'); }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* =================================================================
+     MOBILE NAV, SUBTLE BRASS SHEEN & SCROLL REVEAL
+     ================================================================= */
+  const navToggle = document.getElementById('navToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', () => {
+    const open = primaryNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  primaryNav.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => primaryNav.classList.remove('is-open'));
+  });
+
+  document.querySelectorAll('[data-sheen]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+  }
+
+  /* Init */
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    const cur = document.querySelector('.stage-tab.is-active');
+    if (cur) positionTabPill(cur);
+  });
+
+  renderInspector();
+  renderProfiles();
+  requestAnimationFrame(() => {
+    positionTabPill(tabButtons[0]);
+  });
+})();
+</script>
+</body>
+</html>

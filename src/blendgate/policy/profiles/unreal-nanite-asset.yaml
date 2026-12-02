@@ -1,0 +1,174 @@
+schema_version: 1
+profile:
+  id: unreal-nanite-asset
+  name: Unreal Engine 5.5+ Nanite Static Mesh
+  description: High-density UE 5.5–5.7 Nanite virtualized geometry quality gate emphasizing clean manifold topology, strict low material slot / shading-bin counts, Po2 textures, and VRAM hygiene.
+  asset_type: nanite_static_mesh
+  target_engine: unreal
+
+scope:
+  include_objects:
+    object_types: [MESH]
+    collections: [Export]
+  exclude_objects:
+    name_patterns: ["^_REF_", "^_TEMP_", "^_WIP_", "^Helper_"]
+    collections: ["Reference", "Guides", "Helpers"]
+  allow_uninspected_object_types: [CAMERA, LIGHT, EMPTY]
+
+rules:
+  scene.unit_system:
+    enabled: true
+    severity: warning
+    expected_system: METRIC
+    expected_scale_length: 1.0
+
+  scene.missing_linked_libraries:
+    enabled: true
+    severity: error
+
+  naming.object_regex:
+    enabled: true
+    severity: error
+    pattern: "^(SM_|UCX_|UBX_|USP_|UCP_)[A-Z][A-Za-z0-9_]*$"
+    message: "Nanite mesh name must start with SM_ or collision prefix (UCX_/UBX_/USP_/UCP_)"
+
+  naming.duplicate_names_in_scope:
+    enabled: true
+    severity: error
+    case_insensitive: true
+    detect_blender_numeric_suffix: true
+
+  geometry.empty_mesh:
+    enabled: true
+    severity: error
+
+  geometry.triangle_budget:
+    enabled: true
+    severity: warning
+    max_triangles: 2000000
+    check_evaluated: true
+
+  geometry.degenerate_faces:
+    enabled: true
+    severity: error
+    area_epsilon: 1.0e-7
+
+  geometry.ngons:
+    enabled: true
+    severity: warning
+    max_ngons: 0
+
+  geometry.loose_elements:
+    enabled: true
+    severity: error
+    check_vertices: true
+    check_edges: true
+
+  geometry.non_manifold_edges:
+    enabled: true
+    severity: error
+    include_wire_edges: true
+    include_multi_face_edges: true
+    include_boundary_edges: false
+
+  geometry.inverted_normals:
+    enabled: true
+    severity: error
+
+  collision.convex_hull:
+    enabled: true
+    severity: error
+    max_vertices: 256
+    max_triangles: 512
+
+  transform.unapplied_scale:
+    enabled: true
+    severity: error
+    expected_scale: [1.0, 1.0, 1.0]
+    tolerance: 0.0001
+
+  transform.negative_scale:
+    enabled: true
+    severity: error
+
+  transform.unapplied_rotation:
+    enabled: true
+    severity: warning
+    tolerance_deg: 0.05
+
+  uv.active_layer:
+    enabled: true
+    severity: error
+    exclude_name_patterns: ["^(UCX|UBX|USP|UCP)_"]
+
+  uv.out_of_bounds:
+    enabled: true
+    severity: warning
+    allow_udims: true
+
+  uv.zero_area_faces:
+    enabled: true
+    severity: warning
+    exclude_name_patterns: ["^(UCX|UBX|USP|UCP)_"]
+
+  material.empty_slots:
+    enabled: true
+    severity: error
+
+  material.unassigned_faces:
+    enabled: true
+    severity: error
+    exclude_collision_proxies: true
+
+  material.max_slots:
+    enabled: true
+    severity: error
+    max_slots: 4
+    exclude_collision_proxies: true
+
+  material.naming_regex:
+    enabled: true
+    severity: warning
+    pattern: "^(M|MI)_[A-Za-z0-9_]+$"
+    forbid_default_names: true
+
+  texture.missing_files:
+    enabled: true
+    severity: error
+
+  texture.max_dimension:
+    enabled: true
+    severity: warning
+    max_dimension: 4096
+
+  texture.power_of_two:
+    enabled: true
+    severity: error
+    allow_non_square: true
+
+  texture.vram_budget:
+    enabled: true
+    severity: warning
+    max_vram_mb: 128.0
+    bytes_per_pixel: 1.0
+
+  texture.color_space_role:
+    enabled: true
+    severity: error
+    rules:
+      - suffix_pattern: "(_N|_Normal|_NRM)$"
+        expected_colorspace: Non-Color
+      - suffix_pattern: "(_ORM|_ARM|_MRA|_R|_Roughness|_M|_Metallic|_AO)$"
+        expected_colorspace: Non-Color
+      - suffix_pattern: "(_BC|_BaseColor|_Albedo|_D|_Diffuse)$"
+        expected_colorspace: sRGB
+
+gate:
+  fail_on: error
+  fail_on_incomplete_required_checks: true
+
+report:
+  include_measurements: true
+  include_evidence_paths: true
+  include_fix_hints: true
+  render_thumbnails_on_error: true

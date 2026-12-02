@@ -1,0 +1,34 @@
+schema_version: 1
+
+includes:
+  - generic-static-prop
+  - pack-ai-3d-qa
+
+profile:
+  id: ai-3d-intake
+  name: AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -> Engine)
+  description: >
+    Ready-to-use acceptance gate for AI-generated 3D props before entering Unreal,
+    Unity, or Godot production pipelines. Catches floating debris shells, shattered
+    UV soup, inconsistent texel density, baked Albedo shadows, and non-manifold soup.
+  asset_type: ai_3d_prop
+  target_engine: generic
+
+rules:
+  geometry.triangle_budget:
+    enabled: true
+    severity: error
+    max_triangles: 50000
+  geometry.inverted_normals:
+    enabled: true
+    severity: error
+  geometry.non_manifold_edges:
+    enabled: true
+    severity: error
+    include_wire_edges: true
+    include_multi_face_edges: true
+    include_boundary_edges: false
+  uv.overlap:
+    enabled: true
+    severity: warning
+    max_overlap_ratio: 0.02

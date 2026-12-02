@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blendgate.dev/schemas/batch-report.schema.json",
+  "title": "BlendGate Batch Delivery Audit Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "root_directory",
+    "policy_id",
+    "policy_hash",
+    "status",
+    "exit_code",
+    "summary",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "generated_at": { "type": "string" },
+    "blender_version": { "type": "string" },
+    "root_directory": { "type": "string" },
+    "policy_id": { "type": "string" },
+    "policy_hash": { "type": "string" },
+    "resolved_policy": { "type": "object" },
+    "incremental": { "type": "boolean" },
+    "status": { "type": "string", "enum": ["pass", "fail", "incomplete", "error"] },
+    "exit_code": { "type": "integer", "enum": [0, 1, 2, 3, 4] },
+    "duration_ms": { "type": "number" },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total_assets": { "type": "integer" },
+        "passed_assets": { "type": "integer" },
+        "failed_assets": { "type": "integer" },
+        "error_assets": { "type": "integer" },
+        "incomplete_assets": { "type": "integer" },
+        "cached_assets": { "type": "integer" },
+        "pass_rate_pct": { "type": "number" },
+        "total_errors": { "type": "integer" },
+        "total_warnings": { "type": "integer" },
+        "total_not_checked": { "type": "integer" },
+        "total_waived": { "type": "integer" },
+        "average_quality_score": { "type": "number" },
+        "total_estimated_vram_mb": { "type": "number" }
+      }
+    },
+    "assets": { "type": "array", "items": { "type": "object" } }
+  }
+}

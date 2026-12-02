@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine) (ai-3d-intake) — BlendGate 3D QA Profile</title>
+<meta name="description" content="BlendGate built-in policy profile &#x27;ai-3d-intake&#x27; (AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine)) targeting generic: 28 enabled deterministic rules with ready-to-use YAML and CLI commands." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://waterdolphinkiller.github.io/blendgate/profiles/ai-3d-intake/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BlendGate" />
+<meta property="og:title" content="AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine) (ai-3d-intake) — BlendGate 3D QA Profile" />
+<meta property="og:description" content="BlendGate built-in policy profile &#x27;ai-3d-intake&#x27; (AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine)) targeting generic: 28 enabled deterministic rules with ready-to-use YAML and CLI commands." />
+<meta property="og:url" content="https://waterdolphinkiller.github.io/blendgate/profiles/ai-3d-intake/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine) (ai-3d-intake) — BlendGate 3D QA Profile" />
+<meta name="twitter:description" content="BlendGate built-in policy profile &#x27;ai-3d-intake&#x27; (AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine)) targeting generic: 28 enabled deterministic rules with ready-to-use YAML and CLI commands." />
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0f1216;
+  --surface: #161b22;
+  --surface-2: #1c222b;
+  --border: #2a313c;
+  --text: #e6edf3;
+  --muted: #9aa6b4;
+  --dim: #6e7b8b;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --pass: #2ea043;
+  --warn: #d29922;
+  --fail: #f85149;
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #2f3744 transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #2c3340;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #465064;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner { background: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+}
+a { color: #79b8ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.88em;
+}
+pre {
+  background: #0b0e12;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 14px 0;
+}
+pre code { background: none; border: none; padding: 0; font-size: inherit; }
+.nav-bar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(15, 18, 22, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-weight: 700; color: var(--text); font-size: 16px; letter-spacing: -0.01em;
+}
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 4px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-family: ui-monospace, monospace; font-size: 12px; color: var(--text);
+}
+.nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); text-decoration: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
+.hero { padding: 12px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.eyebrow {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 12px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+  border: 1px solid var(--border); background: var(--surface);
+  padding: 3px 9px; border-radius: 4px; margin-bottom: 14px;
+}
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 16px; }
+h2 { font-size: 23px; line-height: 1.28; letter-spacing: -0.015em; margin: 36px 0 12px; padding-top: 8px; }
+h3 { font-size: 17px; margin: 22px 0 8px; }
+p { margin: 0 0 14px; color: #d0d7de; }
+.story-lead {
+  font-size: 18px; line-height: 1.6; color: var(--text);
+  border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 0 0 20px;
+}
+.answer-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  padding: 16px 18px; margin: 18px 0 22px;
+}
+.answer-box strong.kicker {
+  display: block; font-size: 12px; font-family: ui-monospace, monospace;
+  text-transform: uppercase; letter-spacing: 0.06em; color: #79b8ff; margin-bottom: 6px;
+}
+.cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.btn {
+  display: inline-block; padding: 9px 15px; border-radius: 5px; font-size: 14px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.btn:hover { background: var(--surface-2); text-decoration: none; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: #2563eb; }
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px; margin: 24px 0;
+}
+.metric {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px;
+}
+.metric .num { font-family: ui-monospace, monospace; font-size: 24px; font-weight: 700; color: var(--text); }
+.metric .lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.story-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px; margin: 18px 0;
+}
+.shot-hero {
+  margin: 22px 0 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+}
+.shot-hero img, .shot-card img { display: block; width: 100%; height: auto; }
+.shot-hero figcaption, .shot-card figcaption {
+  padding: 10px 14px; font-size: 13px; color: var(--muted);
+  border-top: 1px solid var(--border); background: var(--surface-2);
+}
+.shot-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px; margin: 0 0 24px;
+}
+.shot-card {
+  margin: 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px;
+}
+.card h3 { margin-top: 0; }
+.tag {
+  display: inline-block; font-family: ui-monospace, monospace; font-size: 11.5px;
+  padding: 2px 7px; border-radius: 3px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); margin-right: 4px;
+}
+.tag-error { color: #ff9492; border-color: rgba(248,81,73,0.4); }
+.tag-warning { color: #f0c05a; border-color: rgba(210,153,34,0.4); }
+.tag-pass { color: #7ee787; border-color: rgba(46,160,67,0.4); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 600; color: var(--text); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.faq-item {
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+  padding: 15px 18px; margin-bottom: 12px;
+}
+.faq-item h3 { margin: 0 0 8px; font-size: 16px; }
+.faq-item p { margin: 0; }
+.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 14px; font-family: ui-monospace, monospace; }
+footer {
+  border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 20px;
+  color: var(--dim); font-size: 13px;
+}
+.footer-inner {
+  max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -\u003e Engine) (ai-3d-intake) — BlendGate Policy Profile",
+  "description": "BlendGate built-in policy profile 'ai-3d-intake' (AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -\u003e Engine)) targeting generic: 28 enabled deterministic rules with ready-to-use YAML and CLI commands.",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "BlendGate Contributors"
+  },
+  "url": "https://waterdolphinkiller.github.io/blendgate/profiles/ai-3d-intake/"
+}
+</script>
+</head>
+<body>
+<header class="nav-bar">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark">BG</span>
+      <span>BlendGate</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="../../index.html">Overview</a><a href="../../profiles/index.html" aria-current="page">14 Profiles</a><a href="../../rules/index.html">55 Rules</a><a href="../../compare/index.html">Compare Tools</a><a href="../../llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">14 Profiles</a> / ai-3d-intake</div>
+<h1>AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine)</h1>
+<p>
+  <span class="tag">profile id: ai-3d-intake</span>
+  <span class="tag">engine: generic</span>
+  <span class="tag tag-pass">28 active rules</span>
+</p>
+<div class="answer-box">
+  <strong class="kicker">Profile Summary</strong>
+  <p style="margin:0">BlendGate built-in policy profile &#x27;ai-3d-intake&#x27; (AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine)) targeting generic: 28 enabled deterministic rules with ready-to-use YAML and CLI commands.</p>
+</div>
+
+<h2>CLI Usage</h2>
+<pre><code># Single asset check
+blendgate scan ./MyAsset.blend --profile ai-3d-intake --format json,html,badge --out ./out/
+
+# Batch folder audit with incremental cache
+blendgate batch ./Assets/ --profile ai-3d-intake --incremental --report-dir ./report/</code></pre>
+
+<h2>Active Rules (28)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Rule ID</th><th>Severity</th></tr></thead>
+    <tbody><tr><td><a href="../../rules/geometry-degenerate-faces/index.html"><code>geometry.degenerate_faces</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/geometry-empty-mesh/index.html"><code>geometry.empty_mesh</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/geometry-floating-fragments/index.html"><code>geometry.floating_fragments</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/geometry-inverted-normals/index.html"><code>geometry.inverted_normals</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/geometry-loose-elements/index.html"><code>geometry.loose_elements</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/geometry-ngons/index.html"><code>geometry.ngons</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/geometry-non-manifold-edges/index.html"><code>geometry.non_manifold_edges</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/geometry-triangle-budget/index.html"><code>geometry.triangle_budget</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/material-empty-slots/index.html"><code>material.empty_slots</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/material-unassigned-faces/index.html"><code>material.unassigned_faces</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/modifiers-unapplied-modifiers/index.html"><code>modifiers.unapplied_modifiers</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/naming-duplicate-names-in-scope/index.html"><code>naming.duplicate_names_in_scope</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/naming-object-regex/index.html"><code>naming.object_regex</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/scene-missing-linked-libraries/index.html"><code>scene.missing_linked_libraries</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/scene-unit-system/index.html"><code>scene.unit_system</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/texture-albedo-lighting-pollution/index.html"><code>texture.albedo_lighting_pollution</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/texture-color-space-role/index.html"><code>texture.color_space_role</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/texture-max-dimension/index.html"><code>texture.max_dimension</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/texture-missing-files/index.html"><code>texture.missing_files</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/transform-negative-scale/index.html"><code>transform.negative_scale</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/transform-unapplied-scale/index.html"><code>transform.unapplied_scale</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/uv-active-layer/index.html"><code>uv.active_layer</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/uv-island-fragmentation/index.html"><code>uv.island_fragmentation</code></a></td><td><code>error</code></td></tr><tr><td><a href="../../rules/uv-out-of-bounds/index.html"><code>uv.out_of_bounds</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/uv-overlap/index.html"><code>uv.overlap</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/uv-packing-efficiency/index.html"><code>uv.packing_efficiency</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/uv-texel-density/index.html"><code>uv.texel_density</code></a></td><td><code>warning</code></td></tr><tr><td><a href="../../rules/uv-zero-area-faces/index.html"><code>uv.zero_area_faces</code></a></td><td><code>warning</code></td></tr></tbody>
+  </table>
+</div>
+
+<h2>Resolved Policy YAML</h2>
+<pre><code>schema_version: 1
+profile:
+  id: ai-3d-intake
+  name: AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -&gt; Engine)
+  description: &#x27;Ready-to-use acceptance gate for AI-generated 3D props before entering
+    Unreal, Unity, or Godot production pipelines. Catches floating debris shells,
+    shattered UV soup, inconsistent texel density, baked Albedo shadows, and non-manifold
+    soup.
+
+    &#x27;
+  asset_type: ai_3d_prop
+  target_engine: generic
+scope:
+  include_objects:
+    object_types:
+    - MESH
+    collections: []
+  exclude_objects:
+    name_patterns:
+    - ^_
+    - .*_TEMP$
+    collections:
+    - QA_HELPERS
+    - REFERENCE
+  allow_uninspected_object_types:
+  - POINTCLOUD
+  - GAUSSIAN_SPLAT
+rules:
+  naming.object_regex:
+    enabled: true
+    severity: warning
+    pattern: ^[A-Za-z][A-Za-z0-9_]*$
+    message: Object names should use ASCII alphanumeric characters and underscores.
+  naming.duplicate_names_in_scope:
+    enabled: true
+    severity: error
+  geometry.empty_mesh:
+    enabled: true
+    severity: error
+  geometry.triangle_budget:
+    enabled: true
+    severity: error
+    max_triangles: 50000
+  geometry.degenerate_faces:
+    enabled: true
+    severity: error
+    area_epsilon: 1.0e-07
+  geometry.loose_elements:
+    enabled: true
+    severity: warning
+    check_vertices: true
+    check_edges: true
+  geometry.non_manifold_edges:
+    enabled: true
+    severity: error
+    include_boundary_edges: false
+    include_wire_edges: true
+    include_multi_face_edges: true
+  geometry.inverted_normals:
+    enabled: true
+    severity: error
+  modifiers.unapplied_modifiers:
+    enabled: true
+    severity: warning
+    allowed_modifier_types:
+    - WEIGHTED_NORMAL
+    - TRIANGULATE
+  scene.missing_linked_libraries:
+    enabled: true
+    severity: error
+  transform.unapplied_scale:
+    enabled: true
+    severity: error
+    expected_scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    tolerance: 0.0001
+  transform.negative_scale:
+    enabled: true
+    severity: error
+  scene.unit_system:
+    enabled: true
+    severity: warning
+    expected_system: METRIC
+    expected_scale_length: 1.0
+  uv.active_layer:
+    enabled: true
+    severity: error
+  uv.out_of_bounds:
+    enabled: true
+    severity: warning
+    allowed_range:
+    - 0.0
+    - 1.0
+    allow_udims: false
+  uv.zero_area_faces:
+    enabled: true
+    severity: warning
+    area_epsilon: 1.0e-08
+  uv.overlap:
+    enabled: true
+    severity: warning
+    max_overlap_ratio: 0.02
+  uv.lightmap_channel:
+    enabled: false
+    severity: warning
+    channel_index: 1
+    require_in_bounds: true
+    max_overlap_ratio: 0.0
+  material.empty_slots:
+    enabled: true
+    severity: error
+  material.unassigned_faces:
+    enabled: true
+    severity: error
+  texture.missing_files:
+    enabled: true
+    severity: error
+  texture.max_dimension:
+    enabled: true
+    severity: warning
+    max_dimension: 2048
+  texture.color_space_role:
+    enabled: true
+    severity: warning
+    rules:
+    - suffix_pattern: (_BC|_BaseColor|_Albedo|_D)$
+      expected_colorspace: sRGB
+    - suffix_pattern: (_N|_Normal|_ORM|_R|_M|_Roughness|_Metallic|_AO)$
+      expected_colorspace: Non-Color
+  export.expected_lods:
+    enabled: false
+    severity: warning
+    levels:
+    - LOD0
+    - LOD1
+  geometry.ngons:
+    enabled: true
+    severity: warning
+    max_ngons: 0
+  geometry.floating_fragments:
+    enabled: true
+    severity: error
+    max_fragment_faces: 16
+    max_fragment_ratio: 0.01
+    max_floating_fragments: 0
+  uv.texel_density:
+    enabled: true
+    severity: warning
+    reference_texture_size: 2048
+    min_px_per_cm: 1.0
+    max_variance_ratio: 3.0
+  uv.packing_efficiency:
+    enabled: true
+    severity: warning
+    min_coverage: 0.35
+  uv.island_fragmentation:
+    enabled: true
+    severity: error
+    max_islands: 64
+    min_faces_per_island: 4.0
+    min_faces_for_ratio: 32
+  texture.albedo_lighting_pollution:
+    enabled: true
+    severity: warning
+    max_dark_pixel_ratio: 0.15
+    max_bright_pixel_ratio: 0.12
+    max_dynamic_range: 0.9
+regression:
+  max_triangle_growth_pct: 15.0
+  max_vertex_growth_pct: 20.0
+  max_pivot_shift: 0.05
+  max_bbox_delta_pct: 10.0
+  fail_on_texture_upsize: true
+  fail_on_colorspace_change: true
+  fail_on_uv_layer_loss: true
+  fail_on_new_uv_oob: true
+  fail_on_removed_objects: true
+  fail_on_lod_or_collision_loss: true
+  fail_on_material_slot_change: false
+gate:
+  fail_on: error
+  fail_on_incomplete_required_checks: true
+report:
+  include_measurements: true
+  include_evidence_paths: true
+  include_fix_hints: true
+  render_thumbnails_on_error: true
+</code></pre>
+
+</main>
+<footer>
+  <div class="footer-inner">
+    <div><strong>BlendGate v0.1.0</strong> — Apache-2.0 Local-First 3D Asset Quality Gate.</div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../sitemap.xml">sitemap.xml</a> ·
+      <a href="../../robots.txt">robots.txt</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

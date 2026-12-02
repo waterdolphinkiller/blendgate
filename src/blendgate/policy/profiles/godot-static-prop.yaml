@@ -1,0 +1,31 @@
+# BlendGate Policy Profile — Godot 4 Static Prop (glTF / GLB preferred)
+schema_version: 1
+extends: generic-static-prop
+
+profile:
+  id: godot-static-prop
+  name: Godot 4 Static Prop
+  description: >
+    Acceptance gate for Godot 4 static props supporting Godot import suffix conventions (-col, -colonly, -convcol).
+  asset_type: static_prop
+  target_engine: godot
+
+rules:
+  naming.object_regex:
+    enabled: true
+    severity: error
+    pattern: '^[A-Za-z][A-Za-z0-9_]*(-col|-colonly|-convcol|-convcolonly|-noimp)?$'
+    message: "Godot meshes should use valid identifiers with optional Godot import suffixes (-col, -colonly, -convcol)."
+
+  geometry.triangle_budget:
+    enabled: true
+    severity: error
+    max_triangles: 15000
+    exclude_name_patterns:
+      - '(-colonly|-convcolonly)$'
+
+  uv.active_layer:
+    enabled: true
+    severity: error
+    exclude_name_patterns:
+      - '(-colonly|-convcolonly)$'

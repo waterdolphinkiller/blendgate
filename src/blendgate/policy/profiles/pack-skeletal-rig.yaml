@@ -1,0 +1,31 @@
+schema_version: 1
+
+profile:
+  id: pack-skeletal-rig
+  name: Composable Pack — Skeletal Mesh & Skinning QA
+  description: >
+    Reusable policy pack enforcing bone influence caps (<=4 for mobile/standard),
+    zero unweighted vertices, normalized skin weights, and clean Armature hierarchy.
+  asset_type: policy_pack
+  target_engine: generic
+
+scope:
+  include_objects:
+    object_types: [MESH, ARMATURE]
+
+rules:
+  rig.max_bone_influences:
+    enabled: true
+    severity: error
+    max_influences: 4
+  rig.unweighted_vertices:
+    enabled: true
+    severity: error
+  rig.unnormalized_weights:
+    enabled: true
+    severity: warning
+  rig.armature_integrity:
+    enabled: true
+    severity: error
+    max_bones: 120
+    require_single_root: true

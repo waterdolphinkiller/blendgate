@@ -1,0 +1,31 @@
+# BlendGate Policy Profile — Unity Static Prop
+schema_version: 1
+extends: generic-static-prop
+
+profile:
+  id: unity-static-prop
+  name: Unity Static Prop
+  description: >
+    Acceptance gate for Unity static game props (FBX / glTF) with LOD naming and 2K texture budgets.
+  asset_type: static_prop
+  target_engine: unity
+
+rules:
+  naming.object_regex:
+    enabled: true
+    severity: error
+    pattern: '^[A-Z][A-Za-z0-9_]*(_LOD[0-4]|_Collider)?$'
+    message: "Unity props should use PascalCase with optional _LOD# or _Collider suffix."
+
+  geometry.triangle_budget:
+    enabled: true
+    severity: error
+    max_triangles: 12000
+    exclude_name_patterns:
+      - '_Collider$'
+
+  uv.active_layer:
+    enabled: true
+    severity: error
+    exclude_name_patterns:
+      - '_Collider$'

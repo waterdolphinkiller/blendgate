@@ -1,0 +1,28 @@
+# Example Studio Policy inheriting from built-in `unreal-static-prop`
+# Test with: blendgate profile explain ./examples/studio-unreal-prop.yaml
+
+schema_version: 1
+extends: unreal-static-prop
+
+profile:
+  id: studio-unreal-hero-prop
+  name: Studio Unreal Hero Prop
+  description: >
+    Project-specific override tightening triangle budgets and enabling strict LOD0-LOD2 enforcement.
+
+rules:
+  geometry.triangle_budget:
+    max_triangles: 10000
+
+  texture.max_dimension:
+    severity: error
+    max_dimension: 2048
+
+  export.expected_lods:
+    enabled: true
+    severity: warning
+    levels: [LOD0, LOD1, LOD2]
+
+regression:
+  max_triangle_growth_pct: 10.0
+  max_pivot_shift: 0.02

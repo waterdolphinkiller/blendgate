@@ -1,0 +1,18 @@
+schema_version: 1
+
+profile:
+  id: pack-lods-strict
+  name: Composable Pack — Strict LOD Chain
+  description: Reusable policy pack enforcing LOD0/LOD1 presence and regression protection against LOD loss.
+  asset_type: policy_pack
+  target_engine: generic
+
+rules:
+  export.expected_lods:
+    enabled: true
+    severity: error
+    required: true
+    levels: ["LOD0", "LOD1"]
+
+regression:
+  fail_on_lod_or_collision_loss: true

@@ -1,0 +1,45 @@
+schema_version: 1
+
+profile:
+  id: pack-ai-3d-qa
+  name: Composable Pack — AI 3D Asset Intake QA (Meshy / Tripo / Hunyuan3D)
+  description: >
+    Reusable policy pack targeting failure modes common in AI-generated 3D assets:
+    floating reconstruction debris, fragmented UV soup, wild texel-density variance,
+    baked lighting/shadow pollution in Albedo maps, and N-gons.
+  asset_type: policy_pack
+  target_engine: generic
+
+rules:
+  geometry.ngons:
+    enabled: true
+    severity: warning
+    max_ngons: 0
+  geometry.floating_fragments:
+    enabled: true
+    severity: error
+    max_fragment_faces: 16
+    max_fragment_ratio: 0.01
+    max_floating_fragments: 0
+  uv.texel_density:
+    enabled: true
+    severity: warning
+    reference_texture_size: 2048
+    min_px_per_cm: 1.0
+    max_variance_ratio: 3.0
+  uv.packing_efficiency:
+    enabled: true
+    severity: warning
+    min_coverage: 0.35
+  uv.island_fragmentation:
+    enabled: true
+    severity: error
+    max_islands: 64
+    min_faces_per_island: 4.0
+    min_faces_for_ratio: 32
+  texture.albedo_lighting_pollution:
+    enabled: true
+    severity: warning
+    max_dark_pixel_ratio: 0.15
+    max_bright_pixel_ratio: 0.12
+    max_dynamic_range: 0.90

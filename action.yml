@@ -1,0 +1,156 @@
+name: 'BlendGate 3D Asset Quality Gate'
+description: 'Deterministic offline-first 3D asset QA gate for .blend, .fbx, .glb/.gltf, OpenUSD, and 3DGS (.ply/.spz) with SARIF, HTML, and SVG badges.'
+author: 'BlendGate Contributors'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Directory or single 3D asset file to audit.'
+    required: false
+    default: '.'
+  profile:
+    description: 'Built-in policy slug or path to YAML policy (leave empty to auto-route via .blendgate.yaml path_profiles).'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Override blocking severity threshold (error or warning).'
+    required: false
+    default: ''
+  changed-since:
+    description: 'Only audit 3D assets modified since a Git ref (e.g. origin/main).'
+    required: false
+    default: ''
+  incremental:
+    description: 'Enable SQLite WAL incremental caching for unchanged assets.'
+    required: false
+    default: 'true'
+  formats:
+    description: 'Comma-separated output formats (json,html,sarif,badge).'
+    required: false
+    default: 'json,html,sarif,badge'
+  report-dir:
+    description: 'Output directory for BlendGate reports and badges.'
+    required: false
+    default: './blendgate-report'
+  lang:
+    description: 'HTML report & PR summary language (en or zh).'
+    required: false
+    default: 'en'
+  python-version:
+    description: 'Python version for running BlendGate.'
+    required: false
+    default: '3.12'
+  install-ref:
+    description: 'Package spec to install (defaults to current action repository; set to "blendgate" once published on PyPI).'
+    required: false
+    default: ''
+  upload-sarif:
+    description: 'Upload generated SARIF 2.1.0 report to GitHub Code Scanning.'
+    required: false
+    default: 'false'
+  write-summary:
+    description: 'Append executive BlendGate Markdown summary to $GITHUB_STEP_SUMMARY.'
+    required: false
+    default: 'true'
+  extra-args:
+    description: 'Additional CLI arguments forwarded to blendgate batch/scan.'
+    required: false
+    default: ''
+
+outputs:
+  exit-code:
+    description: 'BlendGate exit code (0=PASS, 1=FAIL, 2=CONFIG_ERROR, 3=BLENDER_ERROR, 4=INCOMPLETE, 5=REGRESSION_FAIL).'
+    value: ${{ steps.audit.outputs.exit_code }}
+  report-dir:
+    description: 'Directory containing generated BlendGate reports.'
+    value: ${{ inputs.report-dir }}
+  json-report:
+    description: 'Path to the generated JSON report.'
+    value: ${{ steps.audit.outputs.json_report }}
+  sarif-report:
+    description: 'Path to the generated SARIF 2.1.0 report.'
+    value: ${{ steps.audit.outputs.sarif_report }}
+  badge-svg:
+    description: 'Path to the generated SVG quality badge.'
+    value: ${{ steps.audit.outputs.badge_svg }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install BlendGate
+      shell: bash
+      env:
+        BG_INSTALL_REF: ${{ inputs.install-ref }}
+      run: |
+        python -m pip install --upgrade pip
+        if [ -n "$BG_INSTALL_REF" ]; then
+          python -m pip install "$BG_INSTALL_REF"
+        else
+          python -m pip install "${{ github.action_path }}"
+        fi
+
+    - name: Run BlendGate 3D Quality Gate
+      id: audit
+      shell: bash
+      env:
+        BG_PATH: ${{ inputs.path }}
+        BG_PROFILE: ${{ inputs.profile }}
+        BG_FAIL_ON: ${{ inputs.fail-on }}
+        BG_CHANGED_SINCE: ${{ inputs.changed-since }}
+        BG_INCREMENTAL: ${{ inputs.incremental }}
+        BG_FORMATS: ${{ inputs.formats }}
+        BG_REPORT_DIR: ${{ inputs.report-dir }}
+        BG_LANG: ${{ inputs.lang }}
+        BG_WRITE_SUMMARY: ${{ inputs.write-summary }}
+        BG_EXTRA_ARGS: ${{ inputs.extra-args }}
+      run: |
+        mkdir -p "$BG_REPORT_DIR"
+        set +e
+        if [ -f "$BG_PATH" ]; then
+          CMD=(blendgate scan "$BG_PATH" --format "$BG_FORMATS" --out "$BG_REPORT_DIR" --lang "$BG_LANG")
+          [ -n "$BG_PROFILE" ] && CMD+=(--profile "$BG_PROFILE")
+          [ -n "$BG_FAIL_ON" ] && CMD+=(--fail-on "$BG_FAIL_ON")
+        else
+          CMD=(blendgate batch "$BG_PATH" --format "$BG_FORMATS" --report-dir "$BG_REPORT_DIR" --lang "$BG_LANG")
+          [ -n "$BG_PROFILE" ] && CMD+=(--profile "$BG_PROFILE")
+          [ -n "$BG_FAIL_ON" ] && CMD+=(--fail-on "$BG_FAIL_ON")
+          [ -n "$BG_CHANGED_SINCE" ] && CMD+=(--changed-since "$BG_CHANGED_SINCE")
+          [ "$BG_INCREMENTAL" = "true" ] && CMD+=(--incremental)
+        fi
+        if [ -n "$BG_EXTRA_ARGS" ]; then
+          # shellcheck disable=SC2206
+          EXTRA_ARR=($BG_EXTRA_ARGS)
+          CMD+=("${EXTRA_ARR[@]}")
+        fi
+        echo "Running: ${CMD[*]}"
+        "${CMD[@]}"
+        EXIT_CODE=$?
+        set -e
+
+        JSON_REP="$(find "$BG_REPORT_DIR" -maxdepth 1 -name '*.json' | head -n 1 || true)"
+        SARIF_REP="$(find "$BG_REPORT_DIR" -maxdepth 1 -name '*.sarif' | head -n 1 || true)"
+        BADGE_SVG="$(find "$BG_REPORT_DIR" -maxdepth 1 -name '*.svg' | head -n 1 || true)"
+
+        echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+        echo "json_report=$JSON_REP" >> "$GITHUB_OUTPUT"
+        echo "sarif_report=$SARIF_REP" >> "$GITHUB_OUTPUT"
+        echo "badge_svg=$BADGE_SVG" >> "$GITHUB_OUTPUT"
+
+        if [ "$BG_WRITE_SUMMARY" = "true" ] && [ -n "$JSON_REP" ] && [ -f "$JSON_REP" ]; then
+          blendgate notify "$JSON_REP" --pr-comment --lang "$BG_LANG" >> "$GITHUB_STEP_SUMMARY" || true
+        fi
+
+        exit "$EXIT_CODE"
+
+    - name: Upload SARIF to GitHub Code Scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' && steps.audit.outputs.sarif_report != '' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ steps.audit.outputs.sarif_report }}

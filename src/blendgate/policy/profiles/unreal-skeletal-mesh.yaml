@@ -1,0 +1,37 @@
+schema_version: 1
+
+includes:
+  - unreal-static-prop
+  - pack-skeletal-rig
+
+profile:
+  id: unreal-skeletal-mesh
+  name: Unreal Engine Skeletal Mesh & Character Rig
+  description: >
+    Acceptance gate for Unreal Engine 5 skeletal meshes (characters, weapons, rigs),
+    enforcing SK_ naming, 4-bone mobile/standard skinning limits, zero unweighted vertices,
+    and single-root Armature integrity.
+  asset_type: skeletal_mesh
+  target_engine: unreal
+
+rules:
+  naming.object_regex:
+    enabled: true
+    severity: error
+    pattern: '^(SK|SM)_[A-Z][A-Za-z0-9_]*$'
+    message: "Skeletal meshes must start with SK_ (or SM_ for attached rigid parts)."
+  geometry.triangle_budget:
+    enabled: true
+    severity: error
+    max_triangles: 60000
+  geometry.ngons:
+    enabled: true
+    severity: error
+    max_ngons: 0
+  modifiers.unapplied_modifiers:
+    enabled: true
+    severity: warning
+    allowed_modifier_types:
+      - ARMATURE
+      - WEIGHTED_NORMAL
+      - TRIANGULATE

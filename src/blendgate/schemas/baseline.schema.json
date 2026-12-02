@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blendgate.dev/schemas/baseline.schema.json",
+  "title": "BlendGate Approved Asset Baseline",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "created_at",
+    "asset_name",
+    "asset_path",
+    "source_sha256",
+    "policy_id",
+    "policy_hash",
+    "objects"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "created_at": { "type": "string" },
+    "blender_version": { "type": "string" },
+    "asset_name": { "type": "string" },
+    "asset_path": { "type": "string" },
+    "source_sha256": { "type": "string" },
+    "source_bytes": { "type": "integer", "minimum": 0 },
+    "policy_id": { "type": "string" },
+    "policy_hash": { "type": "string" },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "objects": { "type": "integer" },
+        "vertices": { "type": "integer" },
+        "faces": { "type": "integer" },
+        "triangles": { "type": "integer" },
+        "evaluated_triangles": { "type": "integer" }
+      }
+    },
+    "thumbnails": { "type": "array", "items": { "type": "object" } },
+    "objects": { "type": "array", "items": { "type": "object" } }
+  }
+}

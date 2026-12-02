@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# BlendGate artifacts
+.blendgate-cache/
+.blendgate-backups/
+blendgate-report/
+benchmark-output/
+demo-output/
+*.blend1
+*.blend2
+
+# Generated test outputs
+tests/fixtures/generated/
+tmp/

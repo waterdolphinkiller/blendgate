@@ -1,0 +1,72 @@
+# Drop-in GitHub Actions PR Quality Gate for 3D Asset Repositories
+name: BlendGate 3D Asset Quality Gate
+
+on:
+  pull_request:
+    paths:
+      - "**/*.blend"
+      - "**/*.glb"
+      - "**/*.gltf"
+      - "**/*.fbx"
+      - "blendgate*.yaml"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  asset-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v4
+
+      - name: Detect changed 3D assets in PR
+        id: changed
+        run: |
+          git diff --name-only --diff-filter=ACM origin/${{ github.base_ref }}...HEAD \
+            -- '*.blend' '*.glb' '*.gltf' '*.fbx' > changed_assets.txt
+          cat changed_assets.txt
+          if [ -s changed_assets.txt ]; then
+            echo "has_assets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_assets=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Blender 5.3 (headless)
+        if: steps.changed.outputs.has_assets == 'true'
+        run: |
+          curl -fSL https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          mkdir -p /tmp/blender
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          echo "BLENDER_EXECUTABLE=/tmp/blender/blender" >> "$GITHUB_ENV"
+
+      - name: Install BlendGate
+        if: steps.changed.outputs.has_assets == 'true'
+        run: uv tool install blendgate
+
+      - name: Run BlendGate Batch Audit on Repository Assets
+        if: steps.changed.outputs.has_assets == 'true'
+        run: |
+          blendgate batch ./Assets \
+            --profile ./unreal-static-prop.yaml \
+            --report-dir ./blendgate-report \
+            --format json,html,sarif \
+            --incremental \
+            --render-thumbs
+
+      - name: Upload HTML & JSON Delivery Acceptance Report
+        if: always() && steps.changed.outputs.has_assets == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: blendgate-delivery-report
+          path: ./blendgate-report/
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && hashFiles('blendgate-report/blendgate-report.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ./blendgate-report/blendgate-report.sarif

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blendgate.dev/schemas/policy-profile.schema.json",
+  "title": "BlendGate Policy Profile",
+  "description": "Versioned policy profile governing BlendGate asset quality gates and regression thresholds.",
+  "type": "object",
+  "required": ["schema_version", "profile", "rules"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "extends": { "type": "string" },
+    "includes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "asset_type": { "type": "string" },
+        "target_engine": { "type": "string" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "include_objects": {
+          "type": "object",
+          "properties": {
+            "object_types": { "type": "array", "items": { "type": "string" } },
+            "collections": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "exclude_objects": {
+          "type": "object",
+          "properties": {
+            "name_patterns": { "type": "array", "items": { "type": "string" } },
+            "collections": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "allow_uninspected_object_types": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "severity": { "type": "string", "enum": ["error", "warning", "info"] },
+          "required": { "type": "boolean" },
+          "exclude_name_patterns": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "regression": {
+      "type": "object",
+      "properties": {
+        "max_triangle_growth_pct": { "type": "number", "minimum": 0 },
+        "max_vertex_growth_pct": { "type": "number", "minimum": 0 },
+        "max_pivot_shift": { "type": "number", "minimum": 0 },
+        "max_bbox_delta_pct": { "type": "number", "minimum": 0 },
+        "fail_on_texture_upsize": { "type": "boolean" },
+        "fail_on_colorspace_change": { "type": "boolean" },
+        "fail_on_uv_layer_loss": { "type": "boolean" },
+        "fail_on_new_uv_oob": { "type": "boolean" },
+        "fail_on_removed_objects": { "type": "boolean" },
+        "fail_on_lod_or_collision_loss": { "type": "boolean" },
+        "fail_on_material_slot_change": { "type": "boolean" }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "fail_on": { "type": "string", "enum": ["error", "warning"] },
+        "fail_on_incomplete_required_checks": { "type": "boolean" }
+      }
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "include_measurements": { "type": "boolean" },
+        "include_evidence_paths": { "type": "boolean" },
+        "include_fix_hints": { "type": "boolean" },
+        "render_thumbnails_on_error": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["en", "zh"] },
+        "studio_name": { "type": "string" }
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "reason"],
+        "properties": {
+          "rule_id": { "type": "string", "minLength": 1 },
+          "asset_glob": { "type": "string" },
+          "object_pattern": { "type": "string" },
+          "reason": { "type": "string", "minLength": 1 },
+          "approved_by": { "type": "string" },
+          "expires": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+# Copy to `.github/workflows/blendgate.yml` in your 3D asset / game repository.
+name: 3D Asset Quality Gate (BlendGate)
+
+on:
+  pull_request:
+    paths:
+      - '**.blend'
+      - '**.fbx'
+      - '**.glb'
+      - '**.gltf'
+      - '**.usd'
+      - '**.usda'
+      - '**.usdc'
+      - '**.usdz'
+      - '**.ply'
+      - '**.spz'
+      - '.blendgate.yaml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  asset-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (with Git history for --changed-since)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Restore BlendGate incremental SQLite cache
+        uses: actions/cache@v4
+        with:
+          path: .blendgate-cache
+          key: blendgate-${{ runner.os }}-${{ hashFiles('.blendgate.yaml') }}
+          restore-keys: |
+            blendgate-${{ runner.os }}-
+
+      - name: Run BlendGate Quality Gate
+        id: bg
+        uses: blendgate/blendgate@v1
+        with:
+          path: ./assets
+          # Leave `profile` empty to auto-route per folder via `.blendgate.yaml` `path_profiles`
+          profile: ''
+          changed-since: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+          incremental: 'true'
+          formats: 'json,html,sarif,badge'
+          report-dir: './blendgate-report'
+          upload-sarif: 'true'
+          write-summary: 'true'
+
+      - name: Upload HTML Acceptance Sheet & SVG Badge
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blendgate-report
+          path: ./blendgate-report
+          retention-days: 14

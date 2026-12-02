@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+id = "blendgate_panel"
+version = "0.1.0"
+name = "BlendGate QA Panel"
+tagline = "Thin N-Panel bridge to run local BlendGate quality gates with zero duplicated logic"
+maintainer = "BlendGate Contributors"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:Apache-2.0"]
+website = "https://github.com/waterdolphinkiller/blendgate"
+
+[permissions]
+files = "Reads local BlendGate JSON/HTML reports generated in temporary or report directories"

@@ -1,0 +1,19 @@
+schema_version: 1
+
+profile:
+  id: pack-lightmap-uv2
+  name: Composable Pack — Lightmap UV2 Strict
+  description: Reusable policy pack enforcing a clean, non-overlapping second UV channel for baked lighting (Unreal/Unity).
+  asset_type: policy_pack
+  target_engine: generic
+
+rules:
+  uv.lightmap_channel:
+    enabled: true
+    severity: error
+    required: true
+    channel_index: 1
+    require_in_bounds: true
+    max_overlap_ratio: 0.01
+    exclude_name_patterns:
+      - "^(UCX|UBX|USP|UCP)_"

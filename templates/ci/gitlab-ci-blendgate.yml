@@ -1,0 +1,40 @@
+# Include or copy into `.gitlab-ci.yml` for GitLab CI/CD 3D asset gating.
+stages:
+  - qa
+
+blendgate_3d_gate:
+  stage: qa
+  image: python:3.12-slim
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+    GIT_DEPTH: "0"
+  cache:
+    key: "blendgate-${CI_COMMIT_REF_SLUG}"
+    paths:
+      - .cache/pip
+      - .blendgate-cache
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - "**/*.{blend,fbx,glb,gltf,usd,usda,usdc,usdz,ply,spz}"
+        - ".blendgate.yaml"
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  before_script:
+    - python -m pip install --upgrade pip blendgate
+  script:
+    - |
+      DIFF_ARG=""
+      if [ -n "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" ]; then
+        git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" --depth=50 || true
+        DIFF_ARG="--changed-since origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+      fi
+      blendgate batch ./assets \
+        --incremental \
+        $DIFF_ARG \
+        --format json,html,sarif,badge \
+        --report-dir ./blendgate-report
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - blendgate-report/

@@ -1,0 +1,126 @@
+# BlendGate v0.1.0 — Complete Technical Reference (Updated 2026-12-02)
+
+Canonical URL: https://waterdolphinkiller.github.io/blendgate/
+License: Apache-2.0 (100% local-first, offline, zero telemetry)
+
+## Executive Summary
+BlendGate is an open-source deterministic 3D asset quality gate that runs 55 built-in rules across 6 3D formats (.blend, .fbx, .glb/.gltf, .usd/.usdc/.usdz, .ply/.spz 3DGS) using 14 composable YAML policy profiles. It prevents broken transforms, bad normals, lightmap UV2 errors, VRAM/texture bloat, skinning/blendshape/Blender 5.3 Slotted Action defects, and 3DGS NaN/floater crashes before assets reach Unreal Engine, Unity, Godot, WebGPU, or Apple visionOS.
+
+## Key Differentiators vs Competing Tools
+- Hybrid Engine: Zero-Blender pure-Python + NumPy adapters for glTF/GLB and 3D Gaussian Splatting (.ply/.spz), plus a warm Blender 5.2 LTS / 5.3+ worker pool for .blend/.fbx/OpenUSD.
+- Strictly Read-Only Inspection: Blender runs with `--background --factory-startup` and `use_scripts=False`; source file SHA-256 integrity is verified before and after every scan.
+- Reversible R2 Safe Auto-Repairs: 8 deterministic low-risk repairs (`apply_scale`, `remove_empty_material_slots`, `clean_loose_elements`, `recalculate_normals`, `fix_texture_colorspace`, `triangulate_ngons`, `normalize_skin_weights`, `limit_bone_influences`) with mandatory timestamped backup and post-repair re-scan.
+- 3-Tier v1 vs v2 Structural + Visual Regression Diff: Matches objects via `bg_uid`, hierarchy+topology signature, or bounding-box heuristic; detects triangle spikes, pivot shifts, UV loss, and texture upsizes without false-failing on binary hash noise.
+- Studio Governance: `.blendgate.yaml` glob `path_profiles` routing, auditable time-bound waivers, Git `--staged` / `--changed-since` auditing, Git LFS pointer detection, SQLite WAL incremental caching.
+- Four Delivery Surfaces: CLI (`blendgate`), offline drag-and-drop Studio Workbench (`blendgate ui`), thin zero-`bmesh` Blender N-Panel addon, and strict read-only MCP server (`blendgate mcp serve` with 7 whitelisted tools and zero `execute_bpy`).
+
+## Stable CI Exit Codes
+- 0 PASS: All blocking checks passed.
+- 1 FAIL: Blocking rule failure.
+- 2 CONFIG_ERROR: Invalid CLI flags, missing path, or invalid YAML config/policy.
+- 3 BLENDER_ERROR: Missing/crashed Blender, corrupt asset, or Git LFS pointer.
+- 4 INCOMPLETE: Required rule returned `not_checked` under strict policy.
+- 5 REGRESSION_FAIL: Structural regression detected in v1 vs v2 comparison.
+
+## CLI Quick Reference
+- `blendgate ui` — Launch local Studio Workbench web app.
+- `blendgate scan <asset> --profile <slug> --format json,html,sarif,badge --out <dir>`
+- `blendgate batch <dir> --incremental --staged --report-dir <dir>`
+- `blendgate baseline create <v1> -o base.json && blendgate compare <v2> --against base.json`
+- `blendgate repair plan <asset.blend>` / `blendgate repair apply <asset.blend> --yes`
+- `blendgate judge <asset> --dry-run` — Opt-in Frontier VLM 4-view visual rubric (`gemini-4-neon`, `gpt-6.2-sol`, `claude-sonnet-5-5`, or local `qwen3-vl` via `--base-url`).
+- `blendgate mcp serve` — Strict read-only JSON-RPC 2.0 MCP server.
+- `blendgate build-site --out ./site` — Generate static SEO/GEO/AEO docs + llms.txt.
+
+## All 14 Built-in Profiles
+- `ai-3d-intake` (AI 3D Asset Intake Gate (Meshy / Tripo / Hunyuan3D -> Engine)): engine=`generic` — https://waterdolphinkiller.github.io/blendgate/profiles/ai-3d-intake/
+- `gaussian-splat-3dgs` (3D Gaussian Splatting (3DGS .ply / .spz -> WebGPU / UE / Unity)): engine=`webgpu` — https://waterdolphinkiller.github.io/blendgate/profiles/gaussian-splat-3dgs/
+- `generic-static-prop` (Generic Static Prop): engine=`generic` — https://waterdolphinkiller.github.io/blendgate/profiles/generic-static-prop/
+- `godot-static-prop` (Godot 4 Static Prop): engine=`godot` — https://waterdolphinkiller.github.io/blendgate/profiles/godot-static-prop/
+- `pack-ai-3d-qa` (Composable Pack — AI 3D Asset Intake QA (Meshy / Tripo / Hunyuan3D)): engine=`generic` — https://waterdolphinkiller.github.io/blendgate/profiles/pack-ai-3d-qa/
+- `pack-lightmap-uv2` (Composable Pack — Lightmap UV2 Strict): engine=`generic` — https://waterdolphinkiller.github.io/blendgate/profiles/pack-lightmap-uv2/
+- `pack-lods-strict` (Composable Pack — Strict LOD Chain): engine=`generic` — https://waterdolphinkiller.github.io/blendgate/profiles/pack-lods-strict/
+- `pack-skeletal-rig` (Composable Pack — Skeletal Mesh & Skinning QA): engine=`generic` — https://waterdolphinkiller.github.io/blendgate/profiles/pack-skeletal-rig/
+- `spatial-visionos` (Spatial Computing (Apple visionOS / RealityKit / USDZ)): engine=`visionos` — https://waterdolphinkiller.github.io/blendgate/profiles/spatial-visionos/
+- `unity-static-prop` (Unity Static Prop): engine=`unity` — https://waterdolphinkiller.github.io/blendgate/profiles/unity-static-prop/
+- `unreal-nanite-asset` (Unreal Engine 5.5+ Nanite Static Mesh): engine=`unreal` — https://waterdolphinkiller.github.io/blendgate/profiles/unreal-nanite-asset/
+- `unreal-skeletal-mesh` (Unreal Engine Skeletal Mesh & Character Rig): engine=`unreal` — https://waterdolphinkiller.github.io/blendgate/profiles/unreal-skeletal-mesh/
+- `unreal-static-prop` (Unreal Engine Static Prop): engine=`unreal` — https://waterdolphinkiller.github.io/blendgate/profiles/unreal-static-prop/
+- `web-mobile-glb` (WebGPU / <model-viewer> & Mobile GLB Delivery): engine=`webgpu` — https://waterdolphinkiller.github.io/blendgate/profiles/web-mobile-glb/
+
+## All 55 Built-in Rules
+- `animation.clip_hygiene` [scope=scene, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: animation (https://waterdolphinkiller.github.io/blendgate/rules/animation-clip-hygiene/)
+- `blendshape.max_count` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: blendshape (https://waterdolphinkiller.github.io/blendgate/rules/blendshape-max-count/)
+- `blendshape.modifier_conflict` [scope=object, severity=error, formats=(blend)]: blendshape (https://waterdolphinkiller.github.io/blendgate/rules/blendshape-modifier-conflict/)
+- `blendshape.naming_regex` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: blendshape (https://waterdolphinkiller.github.io/blendgate/rules/blendshape-naming-regex/)
+- `collision.convex_hull` [scope=object, severity=error, formats=(blend, fbx, usd)]: collision (https://waterdolphinkiller.github.io/blendgate/rules/collision-convex-hull/)
+- `export.expected_lods` [scope=scene, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: export (https://waterdolphinkiller.github.io/blendgate/rules/export-expected-lods/)
+- `export.file_size_budget` [scope=scene, severity=warning, formats=(blend, fbx, glb, gltf, usd, ply, spz)]: export (https://waterdolphinkiller.github.io/blendgate/rules/export-file-size-budget/)
+- `geometry.degenerate_faces` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-degenerate-faces/)
+- `geometry.empty_mesh` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-empty-mesh/)
+- `geometry.floating_fragments` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-floating-fragments/)
+- `geometry.inverted_normals` [scope=object, severity=error, formats=(blend, fbx, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-inverted-normals/)
+- `geometry.loose_elements` [scope=object, severity=warning, formats=(blend, fbx, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-loose-elements/)
+- `geometry.ngons` [scope=object, severity=warning, formats=(blend, fbx, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-ngons/)
+- `geometry.non_manifold_edges` [scope=object, severity=warning, formats=(blend, fbx, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-non-manifold-edges/)
+- `geometry.triangle_budget` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: geometry (https://waterdolphinkiller.github.io/blendgate/rules/geometry-triangle-budget/)
+- `gltf.extensions_compatibility` [scope=scene, severity=warning, formats=(glb, gltf)]: gltf (https://waterdolphinkiller.github.io/blendgate/rules/gltf-extensions-compatibility/)
+- `gltf.missing_buffer` [scope=scene, severity=error, formats=(glb, gltf)]: gltf (https://waterdolphinkiller.github.io/blendgate/rules/gltf-missing-buffer/)
+- `material.empty_slots` [scope=object, severity=error, formats=(blend, fbx, usd)]: material (https://waterdolphinkiller.github.io/blendgate/rules/material-empty-slots/)
+- `material.max_slots` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: material (https://waterdolphinkiller.github.io/blendgate/rules/material-max-slots/)
+- `material.naming_regex` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: material (https://waterdolphinkiller.github.io/blendgate/rules/material-naming-regex/)
+- `material.unassigned_faces` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: material (https://waterdolphinkiller.github.io/blendgate/rules/material-unassigned-faces/)
+- `modifiers.unapplied_modifiers` [scope=object, severity=warning, formats=(blend)]: modifiers (https://waterdolphinkiller.github.io/blendgate/rules/modifiers-unapplied-modifiers/)
+- `naming.duplicate_names_in_scope` [scope=scene, severity=error, formats=(blend, fbx, glb, gltf, usd)]: naming (https://waterdolphinkiller.github.io/blendgate/rules/naming-duplicate-names-in-scope/)
+- `naming.object_regex` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: naming (https://waterdolphinkiller.github.io/blendgate/rules/naming-object-regex/)
+- `rig.armature_integrity` [scope=object, severity=error, formats=(blend, fbx, usd)]: rig (https://waterdolphinkiller.github.io/blendgate/rules/rig-armature-integrity/)
+- `rig.max_bone_influences` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: rig (https://waterdolphinkiller.github.io/blendgate/rules/rig-max-bone-influences/)
+- `rig.unnormalized_weights` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: rig (https://waterdolphinkiller.github.io/blendgate/rules/rig-unnormalized-weights/)
+- `rig.unweighted_vertices` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: rig (https://waterdolphinkiller.github.io/blendgate/rules/rig-unweighted-vertices/)
+- `scene.empty_scope` [scope=scene, severity=warning, formats=(blend, fbx, usd)]: scene (https://waterdolphinkiller.github.io/blendgate/rules/scene-empty-scope/)
+- `scene.missing_linked_libraries` [scope=scene, severity=error, formats=(blend)]: scene (https://waterdolphinkiller.github.io/blendgate/rules/scene-missing-linked-libraries/)
+- `scene.uninspected_object_type` [scope=scene, severity=info, formats=(blend, fbx, glb, gltf, usd)]: scene (https://waterdolphinkiller.github.io/blendgate/rules/scene-uninspected-object-type/)
+- `scene.unit_system` [scope=scene, severity=warning, formats=(blend, fbx, usd)]: scene (https://waterdolphinkiller.github.io/blendgate/rules/scene-unit-system/)
+- `splat.corrupt_values` [scope=object, severity=error, formats=(ply, spz)]: splat (https://waterdolphinkiller.github.io/blendgate/rules/splat-corrupt-values/)
+- `splat.opacity_bloat` [scope=object, severity=warning, formats=(ply, spz)]: splat (https://waterdolphinkiller.github.io/blendgate/rules/splat-opacity-bloat/)
+- `splat.point_budget` [scope=object, severity=error, formats=(ply, spz)]: splat (https://waterdolphinkiller.github.io/blendgate/rules/splat-point-budget/)
+- `splat.scale_anomalies` [scope=object, severity=warning, formats=(ply, spz)]: splat (https://waterdolphinkiller.github.io/blendgate/rules/splat-scale-anomalies/)
+- `splat.sh_degree_budget` [scope=object, severity=warning, formats=(ply, spz)]: splat (https://waterdolphinkiller.github.io/blendgate/rules/splat-sh-degree-budget/)
+- `texture.albedo_lighting_pollution` [scope=object, severity=warning, formats=(blend, fbx, usd)]: texture (https://waterdolphinkiller.github.io/blendgate/rules/texture-albedo-lighting-pollution/)
+- `texture.color_space_role` [scope=object, severity=warning, formats=(blend, fbx, usd)]: texture (https://waterdolphinkiller.github.io/blendgate/rules/texture-color-space-role/)
+- `texture.max_dimension` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: texture (https://waterdolphinkiller.github.io/blendgate/rules/texture-max-dimension/)
+- `texture.missing_files` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: texture (https://waterdolphinkiller.github.io/blendgate/rules/texture-missing-files/)
+- `texture.power_of_two` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: texture (https://waterdolphinkiller.github.io/blendgate/rules/texture-power-of-two/)
+- `texture.vram_budget` [scope=scene, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: texture (https://waterdolphinkiller.github.io/blendgate/rules/texture-vram-budget/)
+- `transform.negative_scale` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: transform (https://waterdolphinkiller.github.io/blendgate/rules/transform-negative-scale/)
+- `transform.unapplied_rotation` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: transform (https://waterdolphinkiller.github.io/blendgate/rules/transform-unapplied-rotation/)
+- `transform.unapplied_scale` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: transform (https://waterdolphinkiller.github.io/blendgate/rules/transform-unapplied-scale/)
+- `uv.active_layer` [scope=object, severity=error, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-active-layer/)
+- `uv.distortion` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-distortion/)
+- `uv.island_fragmentation` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-island-fragmentation/)
+- `uv.lightmap_channel` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-lightmap-channel/)
+- `uv.out_of_bounds` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-out-of-bounds/)
+- `uv.overlap` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-overlap/)
+- `uv.packing_efficiency` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-packing-efficiency/)
+- `uv.texel_density` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-texel-density/)
+- `uv.zero_area_faces` [scope=object, severity=warning, formats=(blend, fbx, glb, gltf, usd)]: uv (https://waterdolphinkiller.github.io/blendgate/rules/uv-zero-area-faces/)
+
+## Frequently Asked Questions
+### What is BlendGate and how is it different from Khronos glTF-Validator or Unreal DataValidation?
+BlendGate is an Apache-2.0, local-first 3D asset quality gate that runs 55 deterministic rules across 6 formats (.blend, .fbx, .glb/.gltf, .usd/.usdc/.usdz, and 3D Gaussian Splatting .ply/.spz) from one unified SceneIR engine. Unlike Khronos glTF-Validator (which only checks glTF schema validity) or Unreal DataValidation (which runs after import inside Unreal Editor), BlendGate catches engine-breaking art defects before import, diffs v1 vs v2 baselines, offers reversible R2 auto-repairs with mandatory backups, and works offline on Windows, macOS, and Linux.
+
+### Does BlendGate require Blender to validate .glb, .gltf, .ply, or .spz files?
+No. BlendGate ships zero-Blender pure-Python adapters (accelerated with NumPy when present) for glTF/GLB and 3D Gaussian Splatting (.ply and Niantic .spz). You only need Blender 4.2+ / 5.2 LTS / 5.3+ when auditing native .blend, .fbx, or OpenUSD files or rendering multi-angle thumbnails.
+
+### Can BlendGate validate AI-generated 3D assets from Meshy, Tripo, Rodin, or Hunyuan3D?
+Yes. BlendGate includes a built-in `ai-3d-intake` policy profile specifically engineered for generative 3D intake. It deterministically catches floating disconnected fragments, extreme UV island fragmentation, non-manifold shells, triangle/VRAM bloat, and pairs with an optional pluggable VLM-as-a-Judge (`blendgate judge`) connecting natively to Gemini 4 (`gemini-4-neon` / `gemini-4-carbon`), OpenAI GPT-6.2 (`gpt-6.2-sol` / `gpt-6.2-astra`), Claude 5 (`claude-sonnet-5-5` / `claude-fable-5-2`), or self-hosted `qwen3-vl` via Ollama/vLLM.
+
+### Does BlendGate ever overwrite or corrupt artist .blend files?
+No. Scanning (`blendgate scan` and `blendgate batch`) is strictly read-only, opens Blender with `--factory-startup` and `use_scripts=False`, and verifies SHA-256 file hashes before and after inspection. Auto-repair (`blendgate repair apply --yes`) is strictly opt-in, limited to 8 deterministic low-risk R2 actions, creates a timestamped backup first, skips multi-user/locked/parent objects safely, and runs a mandatory post-repair verification scan.
+
+### How does BlendGate integrate with Git, Perforce, CI/CD, and AI coding agents?
+BlendGate runs in GitHub Actions, GitLab CI, Perforce shelves, or NAS drop folders (`blendgate watch`). It supports Git diff-only auditing (`--staged` and `--changed-since`), Git LFS pointer detection, SQLite WAL incremental caching, SARIF 2.1.0 for GitHub Code Scanning, PR Markdown comments, a local interactive Studio Workbench (`blendgate ui`), a thin Blender N-Panel addon, and a strict read-only MCP server (`blendgate mcp serve`) with zero arbitrary code execution.
+
+### Is BlendGate free for commercial game studios and outsourcing teams?
+Yes. BlendGate is licensed under Apache-2.0 with no telemetry, no cloud upload requirement, and no per-seat fees—making it safe for NDA game productions, defense/industrial digital twins, and studio outsourcing QA pipelines.
+

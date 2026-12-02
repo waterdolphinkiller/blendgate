@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blendgate"
+version = "0.1.0"
+description = "Deterministic Asset Quality Gate, Regression Diff & Delivery Report Engine for Blender and 3D Pipelines."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "BlendGate Contributors" },
+]
+keywords = [
+    "blender",
+    "3d",
+    "asset-qa",
+    "quality-gate",
+    "gltf",
+    "fbx",
+    "unreal-engine",
+    "regression-testing",
+    "mcp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+schema = [
+    "jsonschema>=4.20.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "jsonschema>=4.20.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+blendgate = "blendgate.cli:app"
+blendgate-mcp = "blendgate.mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/waterdolphinkiller/blendgate"
+Repository = "https://github.com/waterdolphinkiller/blendgate"
+Issues = "https://github.com/waterdolphinkiller/blendgate/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blendgate"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/blendgate/schemas" = "blendgate/schemas"
+"src/blendgate/policy/profiles" = "blendgate/policy/profiles"
+"src/blendgate/mcp/SKILL.md" = "blendgate/mcp/SKILL.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+markers = [
+    "blender: tests requiring a local Blender executable",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

@@ -1,0 +1,147 @@
+schema_version: 1
+profile:
+  id: spatial-visionos
+  name: Spatial Computing (Apple visionOS / RealityKit / USDZ)
+  description: Spatial computing asset gate for Apple visionOS, Reality Composer Pro, and Quick Look USDZ enforcing real-world metric scale, clean manifold geometry, Po2 textures, 32 MB VRAM & 25 MB payload budgets.
+  asset_type: spatial_asset
+  target_engine: visionos
+
+scope:
+  include_objects:
+    object_types: [MESH]
+    collections: []
+  exclude_objects:
+    name_patterns: ["^_REF_", "^_TEMP_", "^_WIP_"]
+    collections: ["Reference", "Guides", "Helpers"]
+  allow_uninspected_object_types: [CAMERA, LIGHT, EMPTY]
+
+rules:
+  scene.unit_system:
+    enabled: true
+    severity: error
+    expected_system: METRIC
+    expected_scale_length: 1.0
+
+  naming.duplicate_names_in_scope:
+    enabled: true
+    severity: error
+    case_insensitive: true
+    detect_blender_numeric_suffix: true
+
+  geometry.empty_mesh:
+    enabled: true
+    severity: error
+
+  geometry.triangle_budget:
+    enabled: true
+    severity: error
+    max_triangles: 100000
+    check_evaluated: true
+
+  geometry.degenerate_faces:
+    enabled: true
+    severity: error
+    area_epsilon: 1.0e-7
+
+  geometry.ngons:
+    enabled: true
+    severity: warning
+    max_ngons: 0
+
+  geometry.loose_elements:
+    enabled: true
+    severity: error
+    check_vertices: true
+    check_edges: true
+
+  geometry.non_manifold_edges:
+    enabled: true
+    severity: warning
+    include_wire_edges: true
+    include_multi_face_edges: true
+
+  geometry.inverted_normals:
+    enabled: true
+    severity: error
+
+  transform.unapplied_scale:
+    enabled: true
+    severity: error
+    expected_scale: [1.0, 1.0, 1.0]
+    tolerance: 0.0001
+
+  transform.negative_scale:
+    enabled: true
+    severity: error
+
+  uv.active_layer:
+    enabled: true
+    severity: error
+
+  uv.out_of_bounds:
+    enabled: true
+    severity: warning
+    allowed_range: [0.0, 1.0]
+
+  uv.zero_area_faces:
+    enabled: true
+    severity: warning
+
+  uv.distortion:
+    enabled: true
+    severity: warning
+    max_stretch_ratio: 3.0
+    max_stretched_face_ratio: 0.05
+
+  material.empty_slots:
+    enabled: true
+    severity: error
+
+  material.unassigned_faces:
+    enabled: true
+    severity: error
+
+  material.max_slots:
+    enabled: true
+    severity: error
+    max_slots: 4
+
+  material.naming_regex:
+    enabled: true
+    severity: warning
+    forbid_default_names: true
+
+  texture.missing_files:
+    enabled: true
+    severity: error
+
+  texture.max_dimension:
+    enabled: true
+    severity: error
+    max_dimension: 2048
+
+  texture.power_of_two:
+    enabled: true
+    severity: error
+    allow_non_square: true
+
+  texture.vram_budget:
+    enabled: true
+    severity: error
+    max_vram_mb: 32.0
+    bytes_per_pixel: 1.0
+
+  export.file_size_budget:
+    enabled: true
+    severity: error
+    max_size_mb: 25.0
+
+gate:
+  fail_on: error
+  fail_on_incomplete_required_checks: true
+
+report:
+  include_measurements: true
+  include_evidence_paths: true
+  include_fix_hints: true
+  render_thumbnails_on_error: true

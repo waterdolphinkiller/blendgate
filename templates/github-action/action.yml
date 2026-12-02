@@ -1,0 +1,71 @@
+name: "BlendGate 3D Asset Quality Gate"
+description: "Deterministic CI/CD quality gate for .blend, .fbx, .glb, .gltf, and .usd 3D assets with HTML, SARIF, and PR comment output."
+
+inputs:
+  directory:
+    description: "Directory of 3D assets to audit"
+    required: false
+    default: "assets"
+  profile:
+    description: "Policy profile slug or path to studio YAML (e.g. unreal-static-prop, ai-3d-intake, unreal-skeletal-mesh)"
+    required: false
+    default: "unreal-static-prop"
+  rules-dir:
+    description: "Optional path to custom studio Python rule plugins (--rules-dir)"
+    required: false
+    default: ""
+  workers:
+    description: "Parallel warm Blender worker count"
+    required: false
+    default: "2"
+  report-dir:
+    description: "Directory for generated JSON, HTML, and SARIF reports"
+    required: false
+    default: "./blendgate-report"
+  lang:
+    description: "Report language: en or zh"
+    required: false
+    default: "en"
+  incremental:
+    description: "Enable SQLite WAL incremental cache"
+    required: false
+    default: "true"
+
+outputs:
+  json-report:
+    description: "Path to generated JSON report"
+    value: "${{ inputs.report-dir }}/blendgate-report.json"
+  html-report:
+    description: "Path to generated single-file HTML report"
+    value: "${{ inputs.report-dir }}/blendgate-report.html"
+  sarif-report:
+    description: "Path to generated SARIF 2.1.0 report"
+    value: "${{ inputs.report-dir }}/blendgate-report.sarif"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run BlendGate Batch Audit
+      id: audit
+      shell: bash
+      run: |
+        set +e
+        CMD=(blendgate batch "${{ inputs.directory }}" \
+          --profile "${{ inputs.profile }}" \
+          --report-dir "${{ inputs.report-dir }}" \
+          --format json,html,sarif \
+          --lang "${{ inputs.lang }}" \
+          --workers "${{ inputs.workers }}")
+        if [ "${{ inputs.incremental }}" = "true" ]; then
+          CMD+=(--incremental)
+        fi
+        if [ -n "${{ inputs.rules-dir }}" ]; then
+          CMD+=(--rules-dir "${{ inputs.rules-dir }}")
+        fi
+        "${CMD[@]}"
+        EXIT_CODE=$?
+        if [ -f "${{ inputs.report-dir }}/blendgate-report.json" ]; then
+          blendgate notify "${{ inputs.report-dir }}/blendgate-report.json" \
+            --pr-comment --lang "${{ inputs.lang }}" >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit $EXIT_CODE

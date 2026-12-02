@@ -1,0 +1,53 @@
+name: BlendGate CI Matrix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-tests:
+    name: Python Unit Tests (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Install Python & dependencies
+        run: |
+          uv python install ${{ matrix.python-version }}
+          uv sync --extra dev
+      - name: Run unit & glTF/regression/MCP test suite
+        run: uv run pytest -m "not blender"
+
+  blender-integration:
+    name: Headless Blender Integration (Blender ${{ matrix.blender-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        blender-version: ["5.2.0", "5.3.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Download & extract Blender ${{ matrix.blender-version }}
+        env:
+          BLENDER_VER: ${{ matrix.blender-version }}
+        run: |
+          SERIES="${BLENDER_VER%.*}"
+          TARBALL="blender-${BLENDER_VER}-linux-x64.tar.xz"
+          URL="https://download.blender.org/release/Blender${SERIES}/${TARBALL}"
+          curl -fSL "$URL" -o "/tmp/${TARBALL}"
+          mkdir -p /tmp/blender
+          tar -xf "/tmp/${TARBALL}" -C /tmp/blender --strip-components=1
+          echo "BLENDER_EXECUTABLE=/tmp/blender/blender" >> "$GITHUB_ENV"
+      - name: Verify BlendGate doctor
+        run: uv run blendgate doctor
+      - name: Run full 25+ real .blend/.fbx/.glb fixture suite
+        run: uv run pytest -v
