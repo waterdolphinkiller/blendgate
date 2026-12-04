@@ -166,17 +166,34 @@ def _render_evidence_thumbnails(
     light_obj.rotation_euler = (math.radians(45.0), math.radians(15.0), math.radians(35.0))
     scene.collection.objects.link(light_obj)
 
-    available_engines = {item.identifier for item in scene.render.bl_rna.properties["engine"].enum_items}
-    if "CYCLES" in available_engines:
-        scene.render.engine = "CYCLES"
+    # NOTE: In Blender 5.x, `scene.render.bl_rna.properties["engine"].enum_items` is a
+    # dynamic RNA enum whose static inspection only returns `['BLENDER_EEVEE']`, hiding
+    # `CYCLES`. Leaving `BLENDER_EEVEE` active crashes headless Linux CI runners without
+    # a GPU/display (SIGABRT, exit -6). Try assigning `CYCLES` (CPU) directly first.
+    selected_engine: str | None = None
+    for candidate in ("CYCLES", "BLENDER_WORKBENCH", "BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+        try:
+            scene.render.engine = candidate
+            selected_engine = candidate
+            break
+        except TypeError:
+            if candidate == "CYCLES":
+                try:
+                    import addon_utils
+
+                    addon_utils.enable("cycles", default_set=False, persistent=False)
+                    scene.render.engine = "CYCLES"
+                    selected_engine = "CYCLES"
+                    break
+                except Exception:  # noqa: BLE001
+                    continue
+            continue
+
+    if selected_engine == "CYCLES":
         scene.cycles.device = "CPU"
         scene.cycles.samples = 8
         scene.cycles.use_denoising = False
         scene.cycles.max_bounces = 2
-    elif "BLENDER_WORKBENCH" in available_engines:
-        scene.render.engine = "BLENDER_WORKBENCH"
-    elif "BLENDER_EEVEE_NEXT" in available_engines:
-        scene.render.engine = "BLENDER_EEVEE_NEXT"
 
     scene.render.resolution_x = 384
     scene.render.resolution_y = 288
